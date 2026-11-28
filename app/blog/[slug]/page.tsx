@@ -8,7 +8,7 @@ import { PLACEHOLDER_POSTS } from '../../../lib/placeholder-posts';
 import { sanitizePostHtml } from '@/lib/sanitize';
 import { cld, cldAll } from '@/lib/img';
 import { gasesteArticolStatic } from '@/lib/articole-statice';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { SHARE_IMAGE } from '@/lib/site';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 import { JsonLd } from '@/components/site/jsonld';
 
@@ -69,7 +69,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/blog/${post.slug}`;
   const title = stripEmoji(post.title);
   const description = stripEmoji(post.excerpt) || undefined;
-  const image = post.featured?.url ? cld(post.featured.url) : DEFAULT_OG_IMAGE;
+  const image = post.featured?.url ? cld(post.featured.url) : SHARE_IMAGE;
   const publishedTime =
     post.publishedAt instanceof Date
       ? post.publishedAt.toISOString()

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { prisma } from '@/lib/prisma';
 import { CAMPAIGNS } from '@/lib/campaigns';
 import { PLACEHOLDER_POSTS } from '@/lib/placeholder-posts';
+import { ARTICOLE_STATICE } from '@/lib/articole-statice';
 import { absoluteUrl } from '@/lib/site';
 
 export const revalidate = 3600; // refresh hourly
@@ -88,5 +89,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }));
 
-  return [...dynamicEntries, ...evergreenEntries, ...campaignEntries, ...postEntries];
+  // Parish-written articles live in code, not the DB — list them too.
+  const known = new Set(postEntries.map((e) => e.url));
+  const staticArticleEntries: MetadataRoute.Sitemap = ARTICOLE_STATICE.map((a) => ({
+    url: absoluteUrl(`/blog/${a.slug}`),
+    lastModified: a.publishedAt,
+    changeFrequency: 'monthly' as Freq,
+    priority: 0.7,
+  })).filter((e) => !known.has(e.url));
+
+  return [
+    ...dynamicEntries,
+    ...evergreenEntries,
+    ...campaignEntries,
+    ...staticArticleEntries,
+    ...postEntries,
+  ];
 }

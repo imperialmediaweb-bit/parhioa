@@ -22,6 +22,12 @@ export const DEFAULT_OG_IMAGE =
   'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 /**
+ * 1200×630 share image (Facebook, WhatsApp, X, LinkedIn) — project render of
+ * the church. The square patron icon above stays the logo in JSON-LD.
+ */
+export const SHARE_IMAGE = `${SITE_URL}/og-image.jpg`;
+
+/**
  * Build per-page metadata with a unique description that also flows into
  * og:description and twitter:description, plus a canonical URL. Keeps every
  * page's SEO description distinct instead of inheriting the site default.
