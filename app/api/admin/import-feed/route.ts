@@ -7,6 +7,7 @@ import { rewriteAsArticle } from '@/lib/ai-rewriter';
 import { uploadRemoteImage } from '@/lib/image-upload';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { notifyNewPosts } from '@/lib/push';
+import { submitToIndexNow } from '@/lib/indexnow';
 import { syncPostEvents } from '@/lib/events';
 
 export const dynamic = 'force-dynamic';
@@ -212,6 +213,16 @@ export async function POST(req: NextRequest) {
   }
 
   await notifyNewPosts(newPosts);
+
+  // Tell Bing/IndexNow about the new posts + the pages that list them, so they
+  // get re-crawled in minutes. Non-blocking: a failed ping never fails import.
+  if (newPosts.length > 0) {
+    await submitToIndexNow([
+      '/',
+      '/blog',
+      ...newPosts.map((p) => `/blog/${p.slug}`),
+    ]);
+  }
 
   return NextResponse.json({
     ok: true,

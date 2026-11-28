@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import sitemap from '@/app/sitemap';
 import { SITE_URL } from '@/lib/site';
+import { submitToIndexNow } from '@/lib/indexnow';
 
 export const dynamic = 'force-dynamic';
 
@@ -15,9 +16,6 @@ export const dynamic = 'force-dynamic';
  *   GET /api/indexnow?key=CRON_SECRET          → submit every sitemap URL
  *   GET /api/indexnow?key=CRON_SECRET&url=/x   → submit just one path
  */
-const INDEXNOW_KEY = '666c338f8ff8714238079de9ec0ed773';
-const HOST = new URL(SITE_URL).host;
-
 function authorized(req: NextRequest): boolean {
   const secret = process.env.CRON_SECRET;
   if (!secret) return false;
@@ -39,23 +37,8 @@ export async function GET(req: NextRequest) {
   }
   try {
     const urlList = await collectUrls(req);
-    const res = await fetch('https://api.indexnow.org/indexnow', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({
-        host: HOST,
-        key: INDEXNOW_KEY,
-        keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
-        urlList,
-      }),
-    });
-    // IndexNow returns 200/202 on success; it has no response body.
-    return NextResponse.json({
-      ok: res.ok,
-      status: res.status,
-      submitted: urlList.length,
-      urls: urlList,
-    });
+    const result = await submitToIndexNow(urlList);
+    return NextResponse.json({ ...result, urls: urlList });
   } catch (err: any) {
     return NextResponse.json({ error: err?.message || 'IndexNow failed' }, { status: 500 });
   }
