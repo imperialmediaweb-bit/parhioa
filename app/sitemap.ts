@@ -7,45 +7,38 @@ import { absoluteUrl } from '@/lib/site';
 export const revalidate = 3600; // refresh hourly
 
 /**
- * Static, hand-maintained public routes. Admin (/admin/**), API (/api/**),
- * and the post-payment thank-you page are intentionally excluded — they
- * either require auth or shouldn't be indexed.
+ * Date the evergreen pages (despre, misiune, contact…) were last reviewed.
+ * Bump it when their copy actually changes, so <lastmod> stays honest instead
+ * of claiming a change on every build.
  */
-const STATIC_ROUTES: Array<{ path: string; priority: number; changeFreq: MetadataRoute.Sitemap[number]['changeFrequency'] }> = [
-  { path: '/', priority: 1.0, changeFreq: 'daily' },
+const CONTENT_REVIEWED = new Date('2026-11-28T00:00:00Z');
+
+type Freq = MetadataRoute.Sitemap[number]['changeFrequency'];
+
+/** Evergreen routes — their lastmod tracks CONTENT_REVIEWED, not the build. */
+const EVERGREEN_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq }> = [
   { path: '/despre', priority: 0.7, changeFreq: 'monthly' },
   { path: '/misiune', priority: 0.6, changeFreq: 'monthly' },
   { path: '/cronologie', priority: 0.5, changeFreq: 'monthly' },
-  { path: '/evenimente', priority: 0.7, changeFreq: 'weekly' },
-  { path: '/blog', priority: 0.8, changeFreq: 'daily' },
-  { path: '/campanii', priority: 0.8, changeFreq: 'weekly' },
-  { path: '/doneaza', priority: 0.9, changeFreq: 'monthly' },
   { path: '/contact', priority: 0.6, changeFreq: 'yearly' },
+  { path: '/instaleaza', priority: 0.4, changeFreq: 'yearly' },
   { path: '/redirectioneaza-3-5', priority: 0.5, changeFreq: 'yearly' },
   { path: '/termeni-si-conditii', priority: 0.2, changeFreq: 'yearly' },
   { path: '/politica-de-confidentialitate', priority: 0.2, changeFreq: 'yearly' },
 ];
 
+/** Pages whose content tracks live data (posts/campaigns) — lastmod = freshest content. */
+const DYNAMIC_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq }> = [
+  { path: '/', priority: 1.0, changeFreq: 'daily' },
+  { path: '/blog', priority: 0.8, changeFreq: 'daily' },
+  { path: '/campanii', priority: 0.8, changeFreq: 'weekly' },
+  { path: '/doneaza', priority: 0.9, changeFreq: 'weekly' },
+];
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
-
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((r) => ({
-    url: absoluteUrl(r.path),
-    lastModified: now,
-    changeFrequency: r.changeFreq,
-    priority: r.priority,
-  }));
-
-  // Campaign detail pages.
-  const campaignEntries: MetadataRoute.Sitemap = CAMPAIGNS.map((c) => ({
-    url: absoluteUrl(`/donations/${c.slug}`),
-    lastModified: now,
-    changeFrequency: 'weekly',
-    priority: 0.8,
-  }));
-
-  // Published blog posts from the DB. If the DB is unreachable at build/ISR
-  // time, fall back to the placeholder set so the sitemap is never empty.
+  // Freshest published-post date drives the lastmod of the content-tracking
+  // pages; fall back to the review date if the DB is unreachable.
+  let latestContent = CONTENT_REVIEWED;
   let postEntries: MetadataRoute.Sitemap = [];
   try {
     const posts = await prisma.post.findMany({
@@ -56,18 +49,44 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
     postEntries = posts.map((p) => ({
       url: absoluteUrl(`/blog/${p.slug}`),
-      lastModified: p.updatedAt || p.publishedAt || now,
-      changeFrequency: 'monthly',
+      lastModified: p.updatedAt || p.publishedAt || CONTENT_REVIEWED,
+      changeFrequency: 'monthly' as Freq,
       priority: 0.6,
     }));
+    const newest = posts
+      .map((p) => p.updatedAt || p.publishedAt)
+      .filter(Boolean)
+      .sort((a, b) => +new Date(b as Date) - +new Date(a as Date))[0];
+    if (newest) latestContent = new Date(newest);
   } catch {
     postEntries = PLACEHOLDER_POSTS.map((p) => ({
       url: absoluteUrl(`/blog/${p.slug}`),
-      lastModified: p.publishedAt ?? now,
-      changeFrequency: 'monthly',
+      lastModified: p.publishedAt ?? CONTENT_REVIEWED,
+      changeFrequency: 'monthly' as Freq,
       priority: 0.6,
     }));
   }
 
-  return [...staticEntries, ...campaignEntries, ...postEntries];
+  const dynamicEntries: MetadataRoute.Sitemap = DYNAMIC_ROUTES.map((r) => ({
+    url: absoluteUrl(r.path),
+    lastModified: latestContent,
+    changeFrequency: r.changeFreq,
+    priority: r.priority,
+  }));
+
+  const evergreenEntries: MetadataRoute.Sitemap = EVERGREEN_ROUTES.map((r) => ({
+    url: absoluteUrl(r.path),
+    lastModified: CONTENT_REVIEWED,
+    changeFrequency: r.changeFreq,
+    priority: r.priority,
+  }));
+
+  const campaignEntries: MetadataRoute.Sitemap = CAMPAIGNS.map((c) => ({
+    url: absoluteUrl(`/donations/${c.slug}`),
+    lastModified: latestContent,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
+
+  return [...dynamicEntries, ...evergreenEntries, ...campaignEntries, ...postEntries];
 }

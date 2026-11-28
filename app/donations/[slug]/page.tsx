@@ -21,6 +21,8 @@ import { LandingHero } from '@/components/site/landing-hero';
 import { LandingImpact } from '@/components/site/landing-impact';
 import { LandingTrust } from '@/components/site/landing-trust';
 import { LandingStickyCta } from '@/components/site/landing-sticky-cta';
+import { Faq } from '@/components/site/faq';
+import { PARISH_FAQ } from '@/lib/jsonld';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FloatingEmbers } from '@/components/site/floating-embers';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
@@ -304,6 +306,8 @@ export default async function DonationCampaignPage({
           </FadeIn>
         </div>
       </section>
+
+      {isConstruction && <Faq items={PARISH_FAQ} />}
 
       {/* ── BOTTOM CTA (premium, cu jar plutitor) ───────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#4f120d] to-[#2c0a07] text-cream py-16 sm:py-20">

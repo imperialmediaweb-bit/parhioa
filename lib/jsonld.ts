@@ -41,7 +41,10 @@ const WEEKLY_SERVICES: Array<{ dow: string; opens: string; name: string }> = [
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'ReligiousOrganization',
+    // Church is the most specific type for a parish (a place of worship that is
+    // also a religious organization); we keep both so crawlers get the richer
+    // local-place signals AND the organization identity.
+    '@type': ['Church', 'ReligiousOrganization'],
     '@id': `${SITE_URL}/#organization`,
     name: PARISH_NAME,
     alternateName: 'Parohia Sf. Teodora',
@@ -114,6 +117,47 @@ export function blogPostingJsonLd(post: {
     publisher: { '@id': `${SITE_URL}/#organization` },
   };
 }
+
+/**
+ * FAQPage — lets Google show FAQ rich results and gives AI assistants
+ * ready-to-cite question/answer pairs. Only mark up Q&A that is actually
+ * visible on the page.
+ */
+export function faqPageJsonLd(items: Array<{ q: string; a: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a },
+    })),
+  };
+}
+
+/** Reusable, defensible FAQ for the parish + building campaign (real facts). */
+export const PARISH_FAQ: Array<{ q: string; a: string }> = [
+  {
+    q: 'Unde se află Parohia „Sfânta Cuvioasă Teodora de la Sihla”?',
+    a: 'În municipiul Botoșani, județul Botoșani, pe Strada Pacea nr. 45B. Este o parohie creștin-ortodoxă aflată sub ocrotirea Sfintei Cuvioase Teodora de la Sihla.',
+  },
+  {
+    q: 'Cum pot dona pentru construirea bisericii?',
+    a: 'Online, cu cardul bancar (procesare securizată prin Stripe) sau prin transfer bancar, direct pe site. Se poate dona de la 29 lei (10 cărămizi). Numele tău este pomenit la Sfânta Liturghie.',
+  },
+  {
+    q: 'Cât costă o cărămidă pentru biserică?',
+    a: 'O cărămidă costă aproximativ 2,90 lei. Suma este orientativă — fiecare dar contribuie la zidirea bisericii în ansamblu, nu la un element anume.',
+  },
+  {
+    q: 'Când este hramul parohiei?',
+    a: 'Hramul este pe 7 august, de pomenirea Sfintei Cuvioase Teodora de la Sihla, prima sfântă canonizată de neam românesc.',
+  },
+  {
+    q: 'Pot redirecționa 3,5% din impozit către parohie?',
+    a: 'Da. Poți redirecționa 3,5% din impozitul pe venit către parohie, fără niciun cost pentru tine, completând formularul de pe pagina dedicată.',
+  },
+];
 
 export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
   return {

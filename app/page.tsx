@@ -7,6 +7,8 @@ import { PostCard } from '@/components/site/post-card';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { type Testimonial } from '@/components/site/testimonials';
 import { ShieldCheck, ReceiptText, Church } from 'lucide-react';
+import { Faq } from '@/components/site/faq';
+import { PARISH_FAQ } from '@/lib/jsonld';
 
 // Heavier interactive blocks are loaded only after the hero/above-the-fold
 // content paints — keeps mobile LCP/INP fast.
@@ -950,6 +952,8 @@ export default async function HomePage() {
           </FadeIn>
         </div>
       </section>
+
+      <Faq items={PARISH_FAQ} />
     </>
   );
 }

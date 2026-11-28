@@ -11,7 +11,7 @@ import { ParchmentFrame } from '@/components/site/parchment-frame';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Despre',
+  title: 'Despre parohia ortodoxă din Botoșani',
   path: '/despre',
   description:
     'Află povestea Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani: nașterea comunității, parohul și drumul spre ridicarea primei biserici.',
@@ -36,8 +36,11 @@ export default async function DesprePage() {
               Sub ocrotirea <em className="italic text-burgundy">Sfintei Cuvioase Teodora</em> de la Sihla
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
-              Parohia noastră se află încă în zidire, dar comunitatea s-a adunat deja în jurul
-              rugăciunii, al slujbelor de întărire sufletească și al ajutorării celor aflați în nevoi.
+              <strong className="text-ink">Parohia „Sfânta Cuvioasă Teodora de la Sihla”</strong> este o
+              parohie creștin-ortodoxă din municipiul <strong className="text-ink">Botoșani</strong> (Strada
+              Pacea nr. 45B), aflată sub ocrotirea Sfintei Cuvioase Teodora de la Sihla. Comunitatea își
+              ridică acum prima biserică și se adună în jurul Sfintei Liturghii, al slujbelor de întărire
+              sufletească și al ajutorării celor în nevoi.
             </p>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
               Credința este dar de la Dumnezeu și se trăiește în comuniune. Misiunea parohiei este

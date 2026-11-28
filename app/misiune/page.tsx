@@ -12,7 +12,7 @@ import { ParchmentFrame } from '@/components/site/parchment-frame';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Misiune',
+  title: 'Misiunea parohiei — slujire, rugăciune și milostenie',
   path: '/misiune',
   description:
     'Misiunea Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani: slujire liturgică, milostenie și rugăciune, trăite împreună ca o familie duhovnicească.',
@@ -37,10 +37,11 @@ export default async function MisiunePage() {
               Fiecare suflet e o piatră vie în <em className="italic text-burgundy">lucrarea lui Hristos</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; își împlinește misiunea prin rugăciune,
-              zidirea bisericii, sprijinirea celor în suferință și apropierea de fiecare inimă.
-              Fiecare gest de susținere întărește acest drum: o comunitate vie, în slujba lui Dumnezeu
-              și a aproapelui.
+              Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; este o comunitate creștin-ortodoxă din
+              Botoșani care își împlinește misiunea prin rugăciune, zidirea primei sale biserici,
+              sprijinirea celor în suferință și apropierea de fiecare inimă. Fiecare gest de susținere —
+              de la o rugăciune la o donație — întărește acest drum: o comunitate vie, în slujba lui
+              Dumnezeu și a aproapelui.
             </p>
             <Link href="/contact"><Button size="lg">Implică-te</Button></Link>
             <div className="flex flex-wrap gap-3 mt-6 text-sm text-ink-muted">
