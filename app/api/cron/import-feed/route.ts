@@ -8,6 +8,7 @@ import { rewriteAsArticle } from '@/lib/ai-rewriter';
 import { uploadRemoteImage } from '@/lib/image-upload';
 import { isAdminKeyValid } from '@/lib/admin-auth';
 import { notifyNewPosts } from '@/lib/push';
+import { notifyIndexNow } from '@/lib/indexnow';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -161,6 +162,8 @@ async function runImport(maxAgeHours: number = 24) {
 
   // Push a notification to subscribers for the newly published posts.
   await notifyNewPosts(newPosts);
+  // Anunță Bing (IndexNow) imediat: articolele noi + lista de pe blog.
+  if (newPosts.length) notifyIndexNow([...newPosts.map((p) => `/blog/${p.slug}`), '/blog']);
 
   console.log(
     `[cron import-feed] total=${items.length} recent=${recent.length} imported=${imported} skipped=${skipped} failed=${failed}`,

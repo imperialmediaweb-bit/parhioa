@@ -10,11 +10,11 @@ import { SITE_URL, DEFAULT_OG_IMAGE } from './site';
  * Inject by passing the returned object to <JsonLd> (components/site/jsonld.tsx).
  */
 
-const PARISH_NAME = 'Parohia Sf. Cuvioasă Teodora de la Sihla';
-const PARISH_PHONE = '+40754857903';
-const PARISH_EMAIL = 'contact@parohiasfteodoradelasihla.ro';
+export const PARISH_NAME = 'Parohia Sf. Cuvioasă Teodora de la Sihla';
+export const PARISH_PHONE = '+40754857903';
+export const PARISH_EMAIL = 'contact@parohiasfteodoradelasihla.ro';
 const PARISH_LOGO = DEFAULT_OG_IMAGE;
-const PARISH_ADDRESS = {
+export const PARISH_ADDRESS = {
   street: 'Strada Pacea, Nr. 45B',
   city: 'Botoșani',
   region: 'Botoșani',
@@ -28,7 +28,7 @@ const PARISH_ADDRESS = {
  * the parish actually edits it) and reproducing it here for the crawler
  * avoided a bigger refactor; in practice the schedule changes ~once a year.
  */
-const WEEKLY_SERVICES: Array<{ dow: string; opens: string; name: string }> = [
+export const WEEKLY_SERVICES: Array<{ dow: string; opens: string; name: string }> = [
   { dow: 'Monday', opens: '08:00', name: 'Acatistul Sf. Arhangheli' },
   { dow: 'Tuesday', opens: '08:00', name: 'Acatistul Sf. Ioan Botezătorul' },
   { dow: 'Wednesday', opens: '08:00', name: 'Acatistul Maicii Domnului' },
@@ -110,8 +110,17 @@ export function blogPostingJsonLd(post: {
     image: [post.imageUrl || PARISH_LOGO],
     datePublished: published,
     dateModified: modified || published,
-    author: { '@id': `${SITE_URL}/#organization` },
-    publisher: { '@id': `${SITE_URL}/#organization` },
+    inLanguage: 'ro-RO',
+    // Autorul și editorul sunt scrise complet (nu doar @id): Google și
+    // asistenții AI citesc fiecare pagină separat, fără nodul Organization.
+    author: { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: PARISH_NAME, url: SITE_URL },
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: PARISH_NAME,
+      url: SITE_URL,
+      logo: { '@type': 'ImageObject', url: PARISH_LOGO },
+    },
   };
 }
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isAdminAuthorized } from '@/lib/admin-auth';
+import { notifyIndexNow } from '@/lib/indexnow';
 import { sanitizePostHtml, sanitizeText } from '@/lib/sanitize';
 
 export const dynamic = 'force-dynamic';
@@ -100,6 +101,8 @@ export async function POST(req: NextRequest) {
         },
       });
     }
+    // Articol publicat sau modificat → anunță Bing (IndexNow) imediat.
+    if (status === 'publish') notifyIndexNow([`/blog/${slug}`, '/blog']);
     return NextResponse.json({ ok: true });
   } catch (err: any) {
     if (err?.code === 'P2002') {

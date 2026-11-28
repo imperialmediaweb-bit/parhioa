@@ -7,6 +7,7 @@ import { rewriteAsArticle } from '@/lib/ai-rewriter';
 import { uploadRemoteImage } from '@/lib/image-upload';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { notifyNewPosts } from '@/lib/push';
+import { notifyIndexNow } from '@/lib/indexnow';
 import { syncPostEvents } from '@/lib/events';
 
 export const dynamic = 'force-dynamic';
@@ -212,6 +213,7 @@ export async function POST(req: NextRequest) {
   }
 
   await notifyNewPosts(newPosts);
+  if (newPosts.length) notifyIndexNow([...newPosts.map((p) => `/blog/${p.slug}`), '/blog']);
 
   return NextResponse.json({
     ok: true,
