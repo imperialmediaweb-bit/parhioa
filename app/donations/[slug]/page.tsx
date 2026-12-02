@@ -132,7 +132,7 @@ export default async function DonationCampaignPage({
         <section className="container pt-10 sm:pt-14">
           <div className="max-w-5xl mx-auto">
             <FadeIn>
-              <ChurchRising percent={Math.max(18, progress.percent)} donors={progress.donors} />
+              <ChurchRising src={IMG.churchRendering} percent={Math.max(18, progress.percent)} donors={progress.donors} />
             </FadeIn>
           </div>
         </section>
