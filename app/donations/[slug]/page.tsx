@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { DonateForm, type PresetTier } from '@/components/site/donate-form';
 import { ChurchProgress } from '@/components/site/church-progress';
 import { ChurchRising3D } from '@/components/site/church-rising-3d';
+import { ChurchRising } from '@/components/site/church-rising';
 import { CosturiZidire } from '@/components/site/costuri-zidire';
 import { prisma } from '@/lib/prisma';
 import { CtitoriList } from '@/components/site/ctitori-list';
@@ -126,39 +127,16 @@ export default async function DonationCampaignPage({
 
       {isConstruction && <LandingTrust />}
 
-      {/* ── CENTERPIECE: the church rising ───────────────────────────────────── */}
-      <section id="biserica-3d" className="container py-12 sm:py-16 scroll-mt-24">
-        <div className="max-w-5xl mx-auto">
-          <FadeIn>
-            <div className="text-center mb-8">
-              <SectionEyebrow align="center">Împreună zidim</SectionEyebrow>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">
-                {isConstruction ? 'Biserica se ridică, bucată cu bucată' : 'Lumina se ridică odată cu noi'}
-              </h2>
-              <p className="text-ink-muted mt-3 max-w-2xl mx-auto leading-relaxed">
-                {isConstruction
-                  ? 'Cu fiecare dar, se ridică mai mult din casa Domnului. Așa am ajuns până acum:'
-                  : 'Fiecare jertfă adusă cu inima curată ridică lumina de la temelie spre cer.'}
-              </p>
-            </div>
-          </FadeIn>
-
-          <FadeIn delay={0.1}>
-            {isConstruction && progress ? (
-              <ChurchRising3D percent={progress.percent} donors={progress.donors} />
-            ) : (
-              <ChurchProgress campaign={campaign.slug} goalRon={campaign.goalRon} />
-            )}
-          </FadeIn>
-
-          {/* Construction stages — parchment-style list of seven phases. */}
-          <FadeIn delay={0.2}>
-            <div className="mt-10 sm:mt-12 max-w-3xl mx-auto">
-              <ConstructionProgress label="Stadiul zidirii bisericii" />
-            </div>
-          </FadeIn>
-        </div>
-      </section>
+      {/* ── POZA REALĂ A BISERICII + progres (ușoară, înaintea donațiilor) ─── */}
+      {isConstruction && progress && (
+        <section className="container pt-10 sm:pt-14">
+          <div className="max-w-5xl mx-auto">
+            <FadeIn>
+              <ChurchRising percent={Math.max(18, progress.percent)} donors={progress.donors} />
+            </FadeIn>
+          </div>
+        </section>
+      )}
 
       {/* ── CE ZIDEȘTI CU DARUL TĂU + CÂT COSTĂ (doar construcție) ──────────── */}
       {isConstruction && <LandingImpact />}
@@ -308,6 +286,40 @@ export default async function DonationCampaignPage({
       </section>
 
       {isConstruction && <Faq items={PARISH_FAQ} />}
+
+      {/* ── CENTERPIECE: the church rising ───────────────────────────────────── */}
+      <section id="biserica-3d" className="container py-12 sm:py-16 scroll-mt-24">
+        <div className="max-w-5xl mx-auto">
+          <FadeIn>
+            <div className="text-center mb-8">
+              <SectionEyebrow align="center">Împreună zidim</SectionEyebrow>
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">
+                {isConstruction ? 'Biserica se ridică, bucată cu bucată' : 'Lumina se ridică odată cu noi'}
+              </h2>
+              <p className="text-ink-muted mt-3 max-w-2xl mx-auto leading-relaxed">
+                {isConstruction
+                  ? 'Cu fiecare dar, se ridică mai mult din casa Domnului. Așa am ajuns până acum:'
+                  : 'Fiecare jertfă adusă cu inima curată ridică lumina de la temelie spre cer.'}
+              </p>
+            </div>
+          </FadeIn>
+
+          <FadeIn delay={0.1}>
+            {isConstruction && progress ? (
+              <ChurchRising3D percent={progress.percent} donors={progress.donors} />
+            ) : (
+              <ChurchProgress campaign={campaign.slug} goalRon={campaign.goalRon} />
+            )}
+          </FadeIn>
+
+          {/* Construction stages — parchment-style list of seven phases. */}
+          <FadeIn delay={0.2}>
+            <div className="mt-10 sm:mt-12 max-w-3xl mx-auto">
+              <ConstructionProgress label="Stadiul zidirii bisericii" />
+            </div>
+          </FadeIn>
+        </div>
+      </section>
 
       {/* ── BOTTOM CTA (premium, cu jar plutitor) ───────────────────────────── */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#4f120d] to-[#2c0a07] text-cream py-16 sm:py-20">

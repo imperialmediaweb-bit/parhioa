@@ -40,6 +40,8 @@ export function ChurchRising3D({
   const pct = Math.max(floor, Math.min(100, Math.round(percent)));
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  // Încărcăm 3D-ul (JS + WebGL) abia când macheta se apropie de ecran.
+  const near = useInView(ref, { once: true, margin: '400px' });
 
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-2xl">
@@ -51,7 +53,11 @@ export function ChurchRising3D({
           boxShadow: '0 30px 60px -34px rgba(101,26,20,0.5)',
         }}
       >
-        <Church3D percent={pct} />
+        {near ? (
+          <Church3D percent={pct} />
+        ) : (
+          <div style={{ height: 'min(68vh, 440px)' }} aria-hidden />
+        )}
         <div
           className="pointer-events-none absolute inset-0"
           style={{ boxShadow: 'inset 0 0 50px 4px rgba(61,15,10,0.1)' }}

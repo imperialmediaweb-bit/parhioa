@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, ContactShadows, Environment, Float } from '@react-three/drei';
 import * as THREE from 'three';
@@ -240,23 +240,42 @@ function Church({ percent }: { percent: number }) {
 }
 
 export default function Church3D({ percent = 0 }: { percent?: number }) {
+  // Performanță: desenăm doar cât macheta e pe ecran, iar pe telefon fără
+  // umbre și la rezoluție mai mică (altfel telefoanele slabe se blochează).
+  const wrap = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(true);
+  const [light, setLight] = useState(false);
+  useEffect(() => {
+    setLight(window.matchMedia('(max-width: 768px), (pointer: coarse)').matches);
+    const el = wrap.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '100px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="relative w-full" style={{ height: 'min(68vh, 440px)' }}>
-      <Canvas shadows camera={{ position: [5.8, 3.4, 6.4], fov: 40 }} dpr={[1, 2]}>
+    <div ref={wrap} className="relative w-full" style={{ height: 'min(68vh, 440px)' }}>
+      <Canvas
+        shadows={!light}
+        frameloop={visible ? 'always' : 'never'}
+        camera={{ position: [5.8, 3.4, 6.4], fov: 40 }}
+        dpr={light ? [1, 1.5] : [1, 2]}
+        gl={{ antialias: !light, powerPreference: 'low-power' }}
+      >
         <color attach="background" args={['#f7edd9']} />
         <fog attach="fog" args={['#f7edd9', 11, 22]} />
         <ambientLight intensity={0.7} />
         <directionalLight
           position={[6, 10, 5]}
           intensity={1.6}
-          castShadow
+          castShadow={!light}
           shadow-mapSize={[1024, 1024]}
         />
         <directionalLight position={[-6, 4, -4]} intensity={0.4} color="#ffe9c4" />
         <Float speed={1.2} rotationIntensity={0} floatIntensity={0.25} floatingRange={[-0.04, 0.04]}>
           <Church percent={percent} />
         </Float>
-        <ContactShadows position={[0, -1.18, 0]} opacity={0.38} scale={14} blur={2.6} far={6} />
+        <ContactShadows frames={light ? 1 : Infinity} resolution={light ? 256 : 512} position={[0, -1.18, 0]} opacity={0.38} scale={14} blur={2.6} far={6} />
         <Environment preset="sunset" />
         <OrbitControls
           enablePan={false}
