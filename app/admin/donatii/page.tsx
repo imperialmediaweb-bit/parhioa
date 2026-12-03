@@ -2,6 +2,9 @@ import { prisma } from '@/lib/prisma';
 import { CopyEmailsButton } from './copy-emails-button';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { AdminGate } from '../admin-gate';
+import Link from 'next/link';
+import { STATUS_LABEL } from '@/lib/firme';
+import { StatusActions } from '../firme/status-actions';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Donații' };
@@ -181,6 +184,24 @@ export default async function DonationsAdminPage({
     ),
   ].join('\n');
 
+  // Contractele de sponsorizare ale firmelor (pagina /firme) — apar și aici.
+  const contracte = await prisma.sponsorshipContract
+    .findMany({
+      where: { status: { not: 'anulat' } },
+      orderBy: { createdAt: 'desc' },
+      include: { signedFile: { select: { id: true } } },
+      take: 50,
+    })
+    .catch(() => []);
+  const kq = provided ? `?key=${encodeURIComponent(provided)}` : '';
+  const sumaPromisa = contracte.filter((c) => c.status !== 'platit').reduce((t, c) => t + c.suma, 0);
+  const sumaPlatita = contracte.filter((c) => c.status === 'platit').reduce((t, c) => t + c.suma, 0);
+  const CONTRACT_BADGE: Record<string, string> = {
+    generat: 'bg-amber-50 text-amber-800 ring-amber-200',
+    semnat: 'bg-sky-50 text-sky-800 ring-sky-200',
+    platit: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
+  };
+
   return (
     <div className="container py-10 max-w-6xl">
       <div className="mb-6">
@@ -194,6 +215,56 @@ export default async function DonationsAdminPage({
         </p>
         <div className="mt-3 h-px w-full bg-gradient-to-r from-gold/50 via-gold/20 to-transparent" />
       </div>
+
+      {/* Contracte firme (sponsorizări din impozitul pe profit) */}
+      <section className="mb-8 rounded-2xl border border-gold/40 bg-gradient-to-br from-white to-cream-card p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 className="font-display text-xl text-burgundy">Contracte firme</h2>
+            <p className="text-xs text-ink-soft">
+              {contracte.length} active · {sumaPromisa.toLocaleString('ro-RO')} lei de primit · {sumaPlatita.toLocaleString('ro-RO')} lei plătiți
+            </p>
+          </div>
+          <Link href={`/admin/firme${kq}`} className="text-xs font-medium text-gold-dark hover:text-burgundy">
+            Vezi toate contractele →
+          </Link>
+        </div>
+        {contracte.length === 0 ? (
+          <p className="text-sm text-ink-soft">Niciun contract de la firme încă.</p>
+        ) : (
+          <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
+            {contracte.map((c) => (
+              <div key={c.id} className="flex flex-col gap-2 px-4 py-3 text-sm lg:flex-row lg:items-center lg:justify-between">
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-navy">
+                    {c.denumire} <span className="font-mono text-[11px] text-ink-soft">· {c.nr} · CUI {c.cui}</span>
+                  </p>
+                  <p className="text-[11px] text-ink-soft">
+                    {c.createdAt.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Bucharest' })}
+                    {c.reprezentant ? ` · ${c.reprezentant}` : ''} · {c.email}
+                    {c.telefon ? ` · ${c.telefon}` : ''}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-burgundy whitespace-nowrap">{c.suma.toLocaleString('ro-RO')} RON</span>
+                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${CONTRACT_BADGE[c.status] || ''}`}>
+                    {STATUS_LABEL[c.status] || c.status}
+                  </span>
+                  <a href={`/api/admin/firme/${c.id}/pdf${kq}`} target="_blank" className="rounded-full bg-cream-card px-2.5 py-0.5 text-[12px] text-navy ring-1 ring-gold/40">
+                    📄 PDF
+                  </a>
+                  {c.signedFile && (
+                    <a href={`/api/admin/firme/${c.id}/semnat${kq}`} target="_blank" className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[12px] text-emerald-800 ring-1 ring-emerald-200">
+                      ✍️ Semnat
+                    </a>
+                  )}
+                  <StatusActions id={c.id} status={c.status} adminKey={provided} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
