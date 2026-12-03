@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
-import { Heart, FileText, Image as ImageIcon, Users, Mail, ExternalLink, CalendarDays, BellRing } from 'lucide-react';
+import { Heart, FileText, Image as ImageIcon, Users, Mail, ExternalLink, CalendarDays, BellRing, Building2 } from 'lucide-react';
 import { MigrateImagesButton } from './migrate-images-button';
 import { ImportFeedButton } from './import-feed-button';
 import { RefetchImagesButton } from './refetch-images-button';
@@ -78,6 +78,12 @@ export default async function AdminDashboard({
     { label: 'Articole', value: postCount.toLocaleString('ro-RO'), sub: `${mediaCount} imagini` },
   ];
 
+  const firme = await prisma.sponsorshipContract
+    .groupBy({ by: ['status'], _count: { _all: true }, _sum: { suma: true } })
+    .catch(() => [] as any[]);
+  const firmeCount = (st: string) => firme.find((x: any) => x.status === st)?._count._all ?? 0;
+  const firmeTotal = firme.reduce((s: number, x: any) => s + (x._count?._all ?? 0), 0);
+
   const cards = [
     {
       title: 'Donații & ctitori',
@@ -86,6 +92,14 @@ export default async function AdminDashboard({
       icon: Heart,
       stat: `${totalRaised.toLocaleString('ro-RO')} RON · ${totalDonations} donații · ${donorCount} ctitori`,
       accent: 'burgundy',
+    },
+    {
+      title: 'Contracte firme',
+      desc: 'Sponsorizări din impozitul pe profit — contracte completate și semnate',
+      href: `/admin/firme${keyParam}`,
+      icon: Building2,
+      stat: `${firmeTotal} contracte · ${firmeCount('semnat')} semnate · ${firmeCount('platit')} plătite`,
+      accent: 'gold',
     },
     {
       title: 'Agenda părintelui',

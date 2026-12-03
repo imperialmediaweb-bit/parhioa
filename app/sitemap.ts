@@ -23,6 +23,7 @@ const EVERGREEN_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq
   { path: '/contact', priority: 0.6, changeFreq: 'yearly' },
   { path: '/instaleaza', priority: 0.4, changeFreq: 'yearly' },
   { path: '/redirectioneaza-3-5', priority: 0.5, changeFreq: 'yearly' },
+  { path: '/firme', priority: 0.8, changeFreq: 'monthly' },
   { path: '/termeni-si-conditii', priority: 0.2, changeFreq: 'yearly' },
   { path: '/politica-de-confidentialitate', priority: 0.2, changeFreq: 'yearly' },
 ];

@@ -221,3 +221,49 @@ model Event {
   @@index([startAt])
   @@index([sourceGuid])
 }
+
+// Contracte de sponsorizare pentru firme (pagina /firme). Firma completează
+// CUI-ul (datele vin de la ANAF), descarcă contractul PDF completat, îl
+// semnează/ștampilează și îl trimite înapoi (urcare pe site, WhatsApp sau
+// e-mail). Părintele vede totul în admin → Contracte firme.
+model SponsorshipContract {
+  id           Int       @id @default(autoincrement())
+  nr           String?   @unique // ex. F-2026-001
+  token        String    @unique // link personal al firmei (fără parolă)
+  cui          String
+  denumire     String
+  localitate   String?
+  judet        String?
+  strada       String?
+  numar        String?
+  regCom       String?
+  iban         String?
+  banca        String?
+  email        String
+  telefon      String?
+  reprezentant String?
+  functie      String?
+  suma         Int
+  // generat → semnat (contract urcat) → platit; sau anulat
+  status       String    @default("generat")
+  sursaSemnat  String? // site | whatsapp | email (marcat de admin)
+  signedAt     DateTime?
+  paidAt       DateTime?
+  note         String?
+  signedFile   SponsorshipSignedFile?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model SponsorshipSignedFile {
+  id         Int                 @id @default(autoincrement())
+  contract   SponsorshipContract @relation(fields: [contractId], references: [id], onDelete: Cascade)
+  contractId Int                 @unique
+  filename   String
+  mime       String
+  size       Int
+  data       Bytes
+  createdAt  DateTime            @default(now())
+}

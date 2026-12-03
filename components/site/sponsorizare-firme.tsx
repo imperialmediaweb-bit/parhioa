@@ -76,12 +76,18 @@ export function SponsorizareFirme() {
               <div className="flex flex-wrap gap-2">
                 <CopyButton value={IBAN} label="Copiază IBAN" />
                 <a
+                  href="/firme#contract"
+                  className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-sm font-semibold text-cream hover:bg-burgundy-dark transition-colors"
+                >
+                  <Building2 className="h-4 w-4" /> Contractul completat automat (CUI)
+                </a>
+                <a
                   href={CONTRACT_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-sm font-semibold text-cream hover:bg-burgundy-dark transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
                 >
-                  <Building2 className="h-4 w-4" /> Descarcă contractul de sponsorizare
+                  Contractul gol (PDF)
                 </a>
               </div>
             </div>

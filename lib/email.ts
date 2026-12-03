@@ -282,3 +282,109 @@ Dacă nu mai dorești să primești aceste emailuri, <a href="${escape(opts.unsu
     console.error('[email] newsletter welcome failed:', err);
   }
 }
+
+// ── Contracte de sponsorizare (firme) ───────────────────────────────────────
+function emailShell(title: string, inner: string, footerNote: string): string {
+  return `<!doctype html><html lang="ro"><head><meta charset="utf-8"/></head>
+<body style="margin:0;padding:0;background:#f3ead8;font-family:Georgia,serif;color:#2c1810;">
+<table width="100%" cellpadding="0" cellspacing="0" style="padding:24px 0;background:#f3ead8;"><tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fdf6e8;border:1px solid #c9a961;border-radius:16px;overflow:hidden;">
+<tr><td style="background:linear-gradient(135deg,#6b1f2b,#4a1620);padding:24px;text-align:center;color:#fdf6e8;">
+<img src="${LOGO_URL}" alt="Parohia Sf. Teodora" width="56" height="56" style="display:block;margin:0 auto 8px;width:56px;height:56px;border-radius:8px;" />
+<h1 style="margin:6px 0 0;font-size:20px;">${escape(title)}</h1>
+</td></tr>
+<tr><td style="padding:24px;font-size:15px;line-height:1.6;">${inner}</td></tr>
+<tr><td style="background:#f3ead8;padding:14px 24px;text-align:center;font-size:12px;color:#6b5544;border-top:1px solid #d6c4a0;">${footerNote}</td></tr>
+</table></td></tr></table></body></html>`;
+}
+
+const PAROHIE_INBOX = 'parohiasfantateodora@gmail.com';
+
+function parishRecipients(): string[] {
+  const set = new Set([PAROHIE_INBOX, adminEmail()]);
+  return [...set];
+}
+
+type ContractEmailInfo = {
+  nr: string;
+  denumire: string;
+  cui: string;
+  suma: number;
+  email: string;
+  telefon?: string | null;
+  reprezentant?: string | null;
+  link: string; // linkul personal al firmei
+};
+
+/** Către firmă: contractul completat (PDF atașat) + linkul personal pentru încărcarea celui semnat. */
+export async function sendContractToFirm(c: ContractEmailInfo, pdf: Uint8Array, filename: string) {
+  if (!resend) {
+    console.log('[email] RESEND_API_KEY missing — contract email not sent to firm', c.nr);
+    return;
+  }
+  const inner = `
+<p style="margin:0 0 14px;">Bună ziua,</p>
+<p style="margin:0 0 14px;">Vă mulțumim că doriți să deveniți ctitor al Bisericii „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani. Atașat găsiți <strong>Contractul de sponsorizare nr. ${escape(c.nr)}</strong>, completat cu datele firmei <strong>${escape(c.denumire)}</strong>, pentru suma de <strong>${c.suma.toLocaleString('ro-RO')} lei</strong>.</p>
+<p style="margin:0 0 8px;"><strong>Pașii următori:</strong></p>
+<ol style="margin:0 0 16px;padding-left:20px;">
+<li>Tipăriți, semnați și ștampilați contractul.</li>
+<li>Trimiteți-l înapoi: îl încărcați pe pagina dumneavoastră, sau pe WhatsApp la 0754 857 903, sau pe e-mail la ${PAROHIE_INBOX}.</li>
+<li>Virați suma în contul parohiei: <strong>RO13CECEB00030RON2913441</strong> (CEC Bank).</li>
+<li>Contabilul firmei îndeplinește formalitățile fiscale la ANAF.</li>
+</ol>
+<p style="margin:0 0 20px;text-align:center;"><a href="${c.link}" style="display:inline-block;background:#6b1f2b;color:#fdf6e8;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;">Pagina contractului dumneavoastră</a></p>
+<p style="margin:0;font-size:13px;color:#6b5544;">Pe această pagină puteți descărca oricând contractul și puteți încărca exemplarul semnat. Linkul este personal — nu îl distribuiți.</p>
+<p style="margin:16px 0 0;">Cu binecuvântare,<br/>Pr. Paroh Ailenei Cătălin</p>`;
+  try {
+    await resend.emails.send({
+      from: FROM,
+      to: c.email,
+      replyTo: PAROHIE_INBOX,
+      subject: `Contract de sponsorizare nr. ${c.nr} — Parohia Sf. Cuv. Teodora de la Sihla`,
+      html: emailShell('Contractul de sponsorizare', inner, 'Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani'),
+      attachments: [{ filename, content: Buffer.from(pdf) }],
+    });
+  } catch (err) {
+    console.error('[email] contract to firm failed:', err);
+  }
+}
+
+/** Către părinte: o firmă a completat contractul, sau l-a încărcat semnat. */
+export async function notifyParishContract(
+  kind: 'nou' | 'semnat',
+  c: ContractEmailInfo & { adminLink: string },
+  attachment?: { filename: string; content: Uint8Array },
+) {
+  if (!resend) {
+    console.log('[email] RESEND_API_KEY missing — parish contract notice not sent', kind, c.nr);
+    return;
+  }
+  const title = kind === 'nou' ? 'Contract nou de sponsorizare' : 'Contract semnat primit';
+  const inner = `
+<p style="margin:0 0 14px;">${
+    kind === 'nou'
+      ? 'O firmă a completat pe site contractul de sponsorizare:'
+      : 'Firma a încărcat pe site contractul <strong>semnat și ștampilat</strong> (atașat):'
+  }</p>
+<table cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;background:#f3ead8;border-radius:8px;margin-bottom:14px;">
+<tr><td style="font-weight:bold;width:140px;">Contract nr.</td><td>${escape(c.nr)}</td></tr>
+<tr><td style="font-weight:bold;">Firma</td><td>${escape(c.denumire)} (CUI ${escape(c.cui)})</td></tr>
+<tr><td style="font-weight:bold;">Suma</td><td><strong>${c.suma.toLocaleString('ro-RO')} lei</strong></td></tr>
+${c.reprezentant ? `<tr><td style="font-weight:bold;">Reprezentant</td><td>${escape(c.reprezentant)}</td></tr>` : ''}
+<tr><td style="font-weight:bold;">E-mail</td><td><a href="mailto:${escape(c.email)}" style="color:#6b1f2b;">${escape(c.email)}</a></td></tr>
+${c.telefon ? `<tr><td style="font-weight:bold;">Telefon</td><td>${escape(c.telefon)}</td></tr>` : ''}
+</table>
+<p style="margin:0;text-align:center;"><a href="${c.adminLink}" style="display:inline-block;background:#6b1f2b;color:#fdf6e8;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:bold;">Vezi în admin → Contracte firme</a></p>`;
+  try {
+    await resend.emails.send({
+      from: FROM,
+      to: parishRecipients(),
+      replyTo: c.email,
+      subject: `${title}: ${c.denumire} — ${c.suma.toLocaleString('ro-RO')} lei (nr. ${c.nr})`,
+      html: emailShell(title, inner, 'Notificare automată de pe site — pagina „Pentru firme”'),
+      attachments: attachment ? [{ filename: attachment.filename, content: Buffer.from(attachment.content) }] : undefined,
+    });
+  } catch (err) {
+    console.error('[email] parish contract notice failed:', err);
+  }
+}

@@ -1,0 +1,476 @@
+import { readFileSync } from 'fs';
+import path from 'path';
+import { PDFDocument, rgb, PDFFont, PDFPage, degrees, type RGB } from 'pdf-lib';
+import fontkit from '@pdf-lib/fontkit';
+
+/*
+ * Contractul de sponsorizare al parohiei, ca PDF frumos (A4, 2 pagini):
+ * chenar auriu dublu cu cruci în colțuri, logoul cu Sfânta Teodora sus,
+ * textul EXACT din contractul părintelui, completat automat cu datele firmei.
+ * Câmpurile lipsă rămân linie punctată, de completat de mână.
+ */
+
+const LOGO_URL =
+  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+
+const BURGUNDY = rgb(0.47, 0.1, 0.08);
+const GOLD = rgb(0.72, 0.56, 0.3);
+const GOLD_SOFT = rgb(0.86, 0.75, 0.52);
+const INK = rgb(0.16, 0.11, 0.09);
+const VALUE = rgb(0.1, 0.16, 0.36); // datele completate (albastru-cerneală)
+const PAPER = rgb(0.992, 0.976, 0.94);
+
+const W = 595.28;
+const H = 841.89;
+
+export type ContractFirma = {
+  denumire: string;
+  localitate: string;
+  judet?: string;
+  strada: string;
+  numar: string;
+  regCom: string;
+  cif: string;
+  iban: string;
+  banca: string;
+  email: string;
+  reprezentant: string;
+  functie?: string;
+};
+
+export type ContractData = {
+  nr: string;
+  data: Date;
+  suma: number;
+  firma: ContractFirma;
+};
+
+const fontPath = (f: string) => path.join(process.cwd(), 'assets', 'fonts', f);
+
+export function formatLei(n: number): string {
+  return `${new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 }).format(n)} lei`;
+}
+export function formatData(d: Date): string {
+  return d.toLocaleDateString('ro-RO', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Bucharest' });
+}
+
+type Fonts = { reg: PDFFont; bold: PDFFont; ital: PDFFont; cz: PDFFont; czb: PDFFont; corm: PDFFont };
+type Run = { t: string; v?: boolean }; // v = valoare completată
+
+// ── Ornamente ───────────────────────────────────────────────────────────────
+/** Cruce ortodoxă cu trei brațe (centrată în x,y). */
+function cross(page: PDFPage, x: number, y: number, s: number, color: RGB) {
+  const t = Math.max(0.8, s * 0.11);
+  page.drawRectangle({ x: x - t / 2, y: y - s / 2, width: t, height: s, color });
+  page.drawRectangle({ x: x - s * 0.36, y: y + s * 0.12 - t / 2, width: s * 0.72, height: t, color });
+  page.drawRectangle({ x: x - s * 0.2, y: y + s * 0.32 - t / 2, width: s * 0.4, height: t * 0.85, color });
+  page.drawLine({
+    start: { x: x - s * 0.2, y: y - s * 0.3 },
+    end: { x: x + s * 0.2, y: y - s * 0.18 },
+    thickness: t * 0.85,
+    color,
+  });
+}
+
+function diamond(page: PDFPage, x: number, y: number, r: number, color: RGB) {
+  page.drawSquare({ x: x, y: y - r * 0.7, size: r * 1.4, color, rotate: degrees(45) });
+}
+
+/** Chenarul paginii: dublu auriu, lanț de romburi, cruci în colțuri și la mijloc. */
+function frame(page: PDFPage) {
+  page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: PAPER });
+  const o = 22, i = 30, inner = 40;
+  page.drawRectangle({ x: o, y: o, width: W - 2 * o, height: H - 2 * o, borderColor: GOLD, borderWidth: 2.2 });
+  page.drawRectangle({ x: i, y: i, width: W - 2 * i, height: H - 2 * i, borderColor: BURGUNDY, borderWidth: 0.7 });
+  page.drawRectangle({ x: inner, y: inner, width: W - 2 * inner, height: H - 2 * inner, borderColor: GOLD_SOFT, borderWidth: 0.5 });
+  // lanț de romburi mici între chenare
+  const mid = (o + i) / 2 + 1;
+  for (let x = 70; x < W - 70; x += 13) {
+    diamond(page, x, mid + 3, 1.3, GOLD);
+    diamond(page, x, H - mid - 3 + 0.6, 1.3, GOLD);
+  }
+  for (let y = 70; y < H - 70; y += 13) {
+    diamond(page, mid + 3 - 0.6, y, 1.3, GOLD);
+    diamond(page, W - mid - 3, y, 1.3, GOLD);
+  }
+  // colțuri: pătrat auriu cu cruce burgundă
+  const cs = 26;
+  for (const [cx, cy] of [
+    [o + 4, o + 4],
+    [W - o - 4, o + 4],
+    [o + 4, H - o - 4],
+    [W - o - 4, H - o - 4],
+  ]) {
+    page.drawRectangle({ x: cx - cs / 2, y: cy - cs / 2, width: cs, height: cs, color: PAPER, borderColor: GOLD, borderWidth: 1.6 });
+    page.drawRectangle({ x: cx - cs / 2 + 3, y: cy - cs / 2 + 3, width: cs - 6, height: cs - 6, borderColor: BURGUNDY, borderWidth: 0.5 });
+    cross(page, cx, cy, 14, BURGUNDY);
+  }
+  // cruci mici la mijlocul laturilor
+  for (const [cx, cy] of [
+    [W / 2, o + 4],
+    [W / 2, H - o - 4],
+    [o + 4, H / 2],
+    [W - o - 4, H / 2],
+  ]) {
+    page.drawCircle({ x: cx, y: cy, size: 9, color: PAPER, borderColor: GOLD, borderWidth: 1.2 });
+    cross(page, cx, cy, 10, GOLD);
+  }
+  // filigran: cruce mare, foarte palidă
+  const wm = rgb(0.975, 0.955, 0.91);
+  cross(page, W / 2, H / 2 - 20, 260, wm);
+}
+
+function divider(page: PDFPage, y: number, width = 180) {
+  const x0 = W / 2 - width / 2;
+  page.drawLine({ start: { x: x0, y }, end: { x: W / 2 - 12, y }, thickness: 0.7, color: GOLD });
+  page.drawLine({ start: { x: W / 2 + 12, y }, end: { x: x0 + width, y }, thickness: 0.7, color: GOLD });
+  diamond(page, x0, y, 1.8, GOLD);
+  diamond(page, x0 + width, y, 1.8, GOLD);
+  cross(page, W / 2, y + 0.5, 12, BURGUNDY);
+}
+
+function center(page: PDFPage, text: string, y: number, font: PDFFont, size: number, color: RGB, spacing = 0) {
+  const w = font.widthOfTextAtSize(text, size) + spacing * (text.length - 1);
+  if (!spacing) return page.drawText(text, { x: (W - w) / 2, y, size, font, color });
+  let x = (W - w) / 2;
+  for (const ch of text) {
+    page.drawText(ch, { x, y, size, font, color });
+    x += font.widthOfTextAtSize(ch, size) + spacing;
+  }
+}
+
+// ── Text cu valori completate, pe rânduri, aliniat stânga-dreapta ───────────
+const DOTS = '..............................';
+
+function layoutParagraph(
+  page: PDFPage,
+  runs: Run[],
+  f: Fonts,
+  x: number,
+  y: number,
+  maxW: number,
+  size: number,
+  lead: number,
+  indent = 0,
+): number {
+  type Word = { t: string; v: boolean; w: number; font: PDFFont };
+  const words: Word[] = [];
+  for (const r of runs) {
+    const text = r.v ? (r.t.trim() ? r.t.trim() : DOTS) : r.t;
+    const font = r.v && r.t.trim() ? f.bold : f.reg;
+    const parts = text.split(/(\s+)/).filter((p) => p.length);
+    for (const p of parts) {
+      if (/^\s+$/.test(p)) {
+        words.push({ t: ' ', v: false, w: 0, font });
+      } else {
+        words.push({ t: p, v: !!r.v && !!r.t.trim(), w: font.widthOfTextAtSize(p, size), font });
+      }
+    }
+  }
+  // grupăm în „token-uri” lipite (fără spațiu între ele) ca să nu rupem „nr.12,”
+  type Tok = { pieces: Word[]; w: number };
+  const toks: Tok[] = [];
+  let cur: Tok | null = null;
+  for (const w of words) {
+    if (w.t === ' ') {
+      cur = null;
+      continue;
+    }
+    if (!cur) {
+      cur = { pieces: [], w: 0 };
+      toks.push(cur);
+    }
+    cur.pieces.push(w);
+    cur.w += w.w;
+  }
+  const space = f.reg.widthOfTextAtSize(' ', size);
+  const lines: Tok[][] = [];
+  let line: Tok[] = [];
+  let lw = indent;
+  for (const t of toks) {
+    const need = line.length ? lw + space + t.w : lw + t.w;
+    if (need > maxW && line.length) {
+      lines.push(line);
+      line = [t];
+      lw = t.w;
+    } else {
+      line.push(t);
+      lw = need;
+    }
+  }
+  if (line.length) lines.push(line);
+
+  lines.forEach((ln, li) => {
+    const startX = x + (li === 0 ? indent : 0);
+    const avail = maxW - (li === 0 ? indent : 0);
+    const natural = ln.reduce((s, t) => s + t.w, 0) + space * (ln.length - 1);
+    const last = li === lines.length - 1;
+    const extra = ln.length > 1 ? (avail - natural) / (ln.length - 1) : 0;
+    // justificăm doar când golurile rămân mici (altfel arată rupt)
+    const gap = !last && ln.length > 1 && extra < space * 2.2 ? space + extra : space;
+    let cx = startX;
+    for (const t of ln) {
+      for (const p of t.pieces) {
+        page.drawText(p.t, { x: cx, y, size, font: p.font, color: p.v ? VALUE : INK });
+        if (p.v) {
+          page.drawLine({ start: { x: cx, y: y - 2 }, end: { x: cx + p.w, y: y - 2 }, thickness: 0.4, color: GOLD });
+        }
+        cx += p.w;
+      }
+      cx += gap;
+    }
+    y -= lead;
+  });
+  return y;
+}
+
+function sectionTitle(page: PDFPage, text: string, f: Fonts, x: number, y: number): number {
+  page.drawText(text, { x, y, size: 11, font: f.czb, color: BURGUNDY });
+  const w = f.czb.widthOfTextAtSize(text, 11);
+  page.drawLine({ start: { x: x + w + 8, y: y + 3.5 }, end: { x: W - 64, y: y + 3.5 }, thickness: 0.5, color: GOLD_SOFT });
+  return y - 18;
+}
+
+function footer(page: PDFPage, f: Fonts, n: number) {
+  center(page, `Pagina ${n} din 2`, 50, f.cz, 8.5, GOLD, 0.6);
+}
+
+// ── Contractul ──────────────────────────────────────────────────────────────
+export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  doc.registerFontkit(fontkit);
+  doc.setTitle(`Contract de sponsorizare nr. ${d.nr} — ${d.firma.denumire || 'firmă'}`);
+  doc.setAuthor('Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani');
+  const emb = (file: string) => doc.embedFont(readFileSync(fontPath(file)), { subset: true });
+  const f: Fonts = {
+    reg: await emb('Lora-Regular.ttf'),
+    bold: await emb('Lora-Bold.ttf'),
+    ital: await emb('Lora-Italic.ttf'),
+    cz: await emb('Cinzel-Regular.ttf'),
+    czb: await emb('Cinzel-Bold.ttf'),
+    corm: await emb('Lora-Italic.ttf'),
+  };
+  let logo: any = null;
+  try {
+    const res = await fetch(LOGO_URL);
+    if (res.ok) logo = await doc.embedPng(new Uint8Array(await res.arrayBuffer()));
+  } catch {}
+
+  const F = d.firma;
+  const suma = d.suma > 0 ? formatLei(d.suma) : '';
+  const dataStr = formatData(d.data);
+  const X = 66;
+  const MAXW = W - 2 * X;
+  const SZ = 10.6;
+  const LEAD = 15.4;
+
+  // ── Pagina 1 ──
+  const p1 = doc.addPage([W, H]);
+  frame(p1);
+  let y = H - 58;
+  if (logo) {
+    const lw = 78;
+    const lh = (logo.height / logo.width) * lw;
+    const cy = y - lh / 2;
+    p1.drawCircle({ x: W / 2, y: cy, size: lw / 2 + 9, color: PAPER, borderColor: GOLD, borderWidth: 1.6 });
+    p1.drawCircle({ x: W / 2, y: cy, size: lw / 2 + 5, borderColor: BURGUNDY, borderWidth: 0.5 });
+    p1.drawImage(logo, { x: W / 2 - lw / 2, y: cy - lh / 2, width: lw, height: lh });
+    y = cy - lh / 2 - 26;
+  }
+  center(p1, 'PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA” – BOTOȘANI', y, f.cz, 9, BURGUNDY, 0.8);
+  y -= 22;
+  divider(p1, y, 200);
+  y -= 34;
+  center(p1, 'CONTRACT DE SPONSORIZARE', y, f.czb, 21, BURGUNDY, 1.2);
+  y -= 22;
+  center(p1, `Nr. ${d.nr} din ${dataStr}`, y, f.corm, 14, INK);
+  y -= 34;
+
+  y = sectionTitle(p1, 'I. PĂRȚILE CONTRACTANTE:', f, X, y);
+  y = layoutParagraph(p1, [{ t: 'Între:' }], f, X, y, MAXW, SZ, LEAD, 14);
+  y -= 2;
+  y = layoutParagraph(
+    p1,
+    [
+      { t: '1. PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI, situată în str. Pacea, nr. 45B, mun. Botoșani, județ Botoșani, cod de înregistrare fiscală (C.I.F.): 48801453, având contul bancar: RO13CECEB00030RON2913441, deschis la CEC Bank, e-mail: parohiasfantateodora@gmail.com, reprezentată legal prin pr. Ailenei Cătălin (paroh), numită în continuare ' },
+      { t: 'BENEFICIAR,' },
+    ],
+    f,
+    X + 10,
+    y,
+    MAXW - 10,
+    SZ,
+    LEAD,
+  );
+  y -= 2;
+  y = layoutParagraph(p1, [{ t: 'și' }], f, X, y, MAXW, SZ, LEAD, 14);
+  y -= 2;
+  y = layoutParagraph(
+    p1,
+    [
+      { t: '2. ' },
+      { t: F.denumire, v: true },
+      { t: ', situată în localitatea ' },
+      { t: F.localitate + (F.judet ? `, jud. ${F.judet}` : ''), v: true },
+      { t: ', Strada ' },
+      { t: F.strada, v: true },
+      { t: ', nr. ' },
+      { t: F.numar, v: true },
+      { t: ', înregistrată la Registrul Comerțului cu nr. ' },
+      { t: F.regCom, v: true },
+      { t: ', cod de înregistrare fiscală (C.I.F.): ' },
+      { t: F.cif, v: true },
+      { t: ', având contul bancar: ' },
+      { t: F.iban, v: true },
+      { t: ', deschis la ' },
+      { t: F.banca, v: true },
+      { t: ', e-mail: ' },
+      { t: F.email, v: true },
+      { t: ', reprezentată legal prin ' },
+      { t: F.reprezentant + (F.reprezentant && F.functie ? ` (${F.functie})` : ''), v: true },
+      { t: ', numită în continuare SPONSOR.' },
+    ],
+    f,
+    X + 10,
+    y,
+    MAXW - 10,
+    SZ,
+    LEAD,
+  );
+  y -= 14;
+
+  y = sectionTitle(p1, 'II. OBIECTUL CONTRACTULUI:', f, X, y);
+  y = layoutParagraph(
+    p1,
+    [
+      { t: 'Prezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de ' },
+      { t: suma, v: true },
+      { t: ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.' },
+    ],
+    f,
+    X,
+    y,
+    MAXW,
+    SZ,
+    LEAD,
+    18,
+  );
+  y -= 14;
+
+  y = sectionTitle(p1, 'III. DURATA CONTRACTULUI:', f, X, y);
+  y = layoutParagraph(
+    p1,
+    [{ t: 'Prezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.' }],
+    f,
+    X,
+    y,
+    MAXW,
+    SZ,
+    LEAD,
+    18,
+  );
+  y -= 14;
+
+  y = sectionTitle(p1, 'IV. OBLIGAȚIILE PĂRȚILOR:', f, X, y);
+  y = layoutParagraph(
+    p1,
+    [{ t: 'a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de ' }, { t: suma, v: true }, { t: '.' }],
+    f,
+    X + 10,
+    y,
+    MAXW - 10,
+    SZ,
+    LEAD,
+  );
+  footer(p1, f, 1);
+
+  // ── Pagina 2 ──
+  const p2 = doc.addPage([W, H]);
+  frame(p2);
+  y = H - 78;
+  center(p2, 'CONTRACT DE SPONSORIZARE', y, f.cz, 9, BURGUNDY, 1);
+  y -= 16;
+  divider(p2, y, 140);
+  y -= 30;
+  const items: Run[][] = [
+    [{ t: 'b. BENEFICIARUL va prezenta SPONSORULUI un raport de activitate și/sau documente justificative referitoare la obiectul contractului, în termen de 30 de zile de la utilizarea sumei ce face obiectul sponsorizării.' }],
+    [{ t: 'c. BENEFICIARUL se obligă să facă public sponsorizarea, prin orice formă legală, enoriașilor și locuitorilor municipiului Botoșani, precum și prin alte mijloace oficiale de promovare ale parohiei (rețele de socializare).' }],
+    [{ t: 'd. BENEFICIARUL se angajează să folosească sprijinul financiar obținut în activitățile religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.' }],
+    [{ t: 'e. Contractul de față întră în vigoare din momentul semnării celor în drept.' }],
+    [{ t: 'f. Sponsorizarea se face în temeiul Legii nr. 32/1994 și a Instrucțiunilor pentru aplicare aprobate de Ministerul Finanțelor prin ordinal nr. 994/1994, precum şi cu prevederile Legii nr. 571/2003 cu modificările și completările la zi (Codul Fiscal în vigoare).' }],
+    [{ t: 'g. Ambele părți contractante (SPONSOR și BENEFICIAR) sunt obligate să consemneze în evidențele lor contabile suma de bani ce formează obiectul prezentului contract.' }],
+  ];
+  for (const it of items) {
+    y = layoutParagraph(p2, it, f, X + 10, y, MAXW - 10, SZ, LEAD);
+    y -= 6;
+  }
+  y -= 14;
+  y = layoutParagraph(
+    p2,
+    [
+      { t: 'Prezentul contract de sponsorizare a fost încheiat astăzi, ' },
+      { t: dataStr, v: true },
+      { t: ', în două exemplare, câte unul pentru fiecare parte.' },
+    ],
+    f,
+    X,
+    y,
+    MAXW,
+    SZ,
+    LEAD,
+    18,
+  );
+  y -= 40;
+
+  // semnături
+  const colW = (MAXW - 30) / 2;
+  const cols = [X, X + colW + 30];
+  const heads = ['SPONSOR,', 'BENEFICIAR,'];
+  const names = [
+    [F.denumire || DOTS, F.reprezentant ? `prin ${F.reprezentant}` : ''],
+    ['PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI', 'PR. AILENEI CĂTĂLIN'],
+  ];
+  const boxTops: number[] = [];
+  cols.forEach((cx, i) => {
+    const mid = cx + colW / 2;
+    const tw = f.czb.widthOfTextAtSize(heads[i], 11);
+    p2.drawText(heads[i], { x: mid - tw / 2, y, size: 11, font: f.czb, color: BURGUNDY });
+    let yy = y - 18;
+    for (const ln of names[i]) {
+      if (!ln) continue;
+      const fnt = i === 0 && ln === F.denumire ? f.bold : i === 0 ? f.reg : f.cz;
+      const size = i === 1 ? 8.6 : 9.6;
+      // rupem pe două rânduri dacă e prea lung
+      const wordsArr = ln.split(' ');
+      let cur = '';
+      const rows: string[] = [];
+      for (const w of wordsArr) {
+        const tryS = cur ? `${cur} ${w}` : w;
+        if (fnt.widthOfTextAtSize(tryS, size) > colW - 6 && cur) {
+          rows.push(cur);
+          cur = w;
+        } else cur = tryS;
+      }
+      if (cur) rows.push(cur);
+      for (const r of rows) {
+        const rw = fnt.widthOfTextAtSize(r, size);
+        p2.drawText(r, { x: mid - rw / 2, y: yy, size, font: fnt, color: i === 0 && ln === F.denumire ? VALUE : INK });
+        yy -= 13;
+      }
+    }
+    boxTops.push(yy);
+  });
+  // casetele pentru semnătură și ștampilă, aliniate
+  const top = Math.min(...boxTops) - 8;
+  cols.forEach((cx) => {
+    const mid = cx + colW / 2;
+    const bx = cx + 8, bw = colW - 16, bh = 96, by = top - bh;
+    p2.drawRectangle({ x: bx, y: by, width: bw, height: bh, borderColor: GOLD, borderWidth: 0.8, borderDashArray: [3, 3] });
+    const lab = 'semnătura și ștampila';
+    const lw2 = f.corm.widthOfTextAtSize(lab, 11);
+    p2.drawText(lab, { x: mid - lw2 / 2, y: by + 8, size: 11, font: f.corm, color: GOLD });
+  });
+
+  footer(p2, f, 2);
+  return doc.save();
+}

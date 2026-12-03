@@ -44,7 +44,7 @@ const AI_AND_SEARCH_BOTS = [
   'YandexBot',
 ];
 
-const COMMON_DISALLOW = ['/admin', '/api', '/doneaza/multumim'];
+const COMMON_DISALLOW = ['/admin', '/api', '/doneaza/multumim', '/firme/contract/'];
 
 export default function robots(): MetadataRoute.Robots {
   return {
