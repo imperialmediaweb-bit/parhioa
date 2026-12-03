@@ -51,7 +51,7 @@ export default async function ContractFirmaPage({
         <div className="overflow-hidden rounded-3xl border border-gold/40 bg-white shadow-[0_40px_90px_-50px_rgba(101,26,20,0.6)]">
           <div className="bg-gradient-to-br from-burgundy-dark via-burgundy to-[#4a1620] p-6 text-cream sm:p-8">
             <p className="font-ceremonial text-[11px] uppercase tracking-[0.22em] text-gold">Contract de sponsorizare</p>
-            <h1 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl leading-tight sm:text-4xl !text-cream">
               Nr. {c.nr} <span className="text-cream/70">din {formatData(c.createdAt)}</span>
             </h1>
             <p className="mt-2 text-cream/85">
