@@ -50,7 +50,7 @@ export function SiteHeader() {
 
           {/* Desktop nav — active page marked with a steady gold underline;
               hover grows the same underline from the centre. */}
-          <nav className="hidden xl:flex items-center gap-6 2xl:gap-9">
+          <nav className="hidden xl:flex items-center gap-4 2xl:gap-6">
             {NAV.map((item) => {
               const active = isActive(item.href);
               return (
@@ -59,7 +59,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'group relative font-nav uppercase text-[12.5px] font-medium tracking-[0.18em] whitespace-nowrap py-1 transition-colors',
+                    'group relative font-nav uppercase text-[12px] 2xl:text-[12.5px] font-medium tracking-[0.1em] 2xl:tracking-[0.13em] whitespace-nowrap py-1 transition-colors',
                     active ? 'text-burgundy' : 'text-burgundy-dark/80 hover:text-burgundy',
                   )}
                 >
