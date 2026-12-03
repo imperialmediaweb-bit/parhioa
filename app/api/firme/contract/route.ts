@@ -6,6 +6,7 @@ import { newToken, contractNr, toContractData, contractFileName } from '@/lib/fi
 import { buildSponsorshipContractPdf } from '@/lib/contract-sponsorizare-pdf';
 import { sendContractToFirm, notifyParishContract } from '@/lib/email';
 import { SITE_URL } from '@/lib/site';
+import { bancaDinIban } from '@/lib/banci';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -49,7 +50,7 @@ export async function POST(req: NextRequest) {
       numar: s(b.numar, 40) || null,
       regCom: s(b.regCom, 60) || null,
       iban: s(b.iban, 40).replace(/\s+/g, '').toUpperCase() || null,
-      banca: s(b.banca, 80) || null,
+      banca: s(b.banca, 80) || bancaDinIban(String(b.iban || '')) || null,
       email,
       telefon: s(b.telefon, 40) || null,
       reprezentant: s(b.reprezentant, 120) || null,

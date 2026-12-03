@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Loader2, CheckCircle2, AlertTriangle, FileSignature } from 'lucide-react';
+import { bancaDinIban } from '@/lib/banci';
 
 /** Prețul cărămizii și al paletului, ca în anunțul parohiei. */
 export const PRET_CARAMIDA = 2.8;
@@ -220,8 +221,26 @@ export function ContractForm() {
           <Field label="Județul" value={f.judet} onChange={set('judet')} auto={fromAnaf} />
           <Field label="Strada" value={f.strada} onChange={set('strada')} auto={fromAnaf} />
           <Field label="Număr" value={f.numar} onChange={set('numar')} auto={fromAnaf} />
-          <Field label="Contul bancar al firmei (IBAN)" value={f.iban} onChange={set('iban')} placeholder="RO.." />
-          <Field label="Banca" value={f.banca} onChange={set('banca')} placeholder="ex. Banca Transilvania" />
+          <Field
+            label="Contul bancar al firmei (IBAN)"
+            value={f.iban}
+            onChange={(val) =>
+              setF((p) => {
+                // banca se completează singură din IBAN (dacă nu a scris-o deja altfel)
+                const b = bancaDinIban(val);
+                const prevAuto = !p.banca || p.banca === bancaDinIban(p.iban);
+                return { ...p, iban: val, banca: b && prevAuto ? b : p.banca };
+              })
+            }
+            placeholder="RO.."
+          />
+          <Field
+            label="Banca"
+            value={f.banca}
+            onChange={set('banca')}
+            placeholder="se completează din IBAN"
+            hint={f.banca && f.banca === bancaDinIban(f.iban) ? 'Completată automat din IBAN.' : undefined}
+          />
         </div>
       </div>
 
