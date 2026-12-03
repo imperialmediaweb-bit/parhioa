@@ -56,6 +56,9 @@ export function AdminGate() {
           placeholder="Cod de acces"
           autoFocus
           autoComplete="current-password"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           className="w-full rounded-xl border border-border px-4 py-3 text-center tracking-widest outline-none focus:border-gold text-navy"
         />
         {error && <p className="text-sm text-red-600 mt-3">{error}</p>}

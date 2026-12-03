@@ -22,7 +22,8 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json().catch(() => ({}) as any);
-  const code = String(body.code || '');
+  // telefonul pune uneori spații la capete — le ignorăm
+  const code = String(body.code || '').trim();
   const token = adminCookieToken();
 
   if (!token || !isAdminKeyValid(code)) {
