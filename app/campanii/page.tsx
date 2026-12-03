@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FirmeBanner } from '@/components/site/firme-banner';
 import { Brau } from '@/components/site/brau';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
@@ -124,6 +125,7 @@ export default async function CampaniiPage() {
           </FadeIn>
         </div>
       </section>
+      <FirmeBanner />
     </>
   );
 }

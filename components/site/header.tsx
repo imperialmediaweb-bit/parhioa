@@ -13,6 +13,7 @@ const NAV = [
   { label: 'Misiune', href: '/misiune' },
   { label: 'Cronologie', href: '/cronologie' },
   { label: 'Campanii', href: '/campanii' },
+  { label: 'Firme', href: '/firme' },
   { label: 'Noutăți', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
@@ -49,7 +50,7 @@ export function SiteHeader() {
 
           {/* Desktop nav — active page marked with a steady gold underline;
               hover grows the same underline from the centre. */}
-          <nav className="hidden xl:flex items-center gap-7 xl:gap-9">
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-9">
             {NAV.map((item) => {
               const active = isActive(item.href);
               return (

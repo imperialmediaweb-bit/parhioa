@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { FirmeBanner } from '@/components/site/firme-banner';
 import { Brau } from '@/components/site/brau';
 import dynamic from 'next/dynamic';
 import { prisma } from '@/lib/prisma';
@@ -432,6 +433,9 @@ export default async function HomePage() {
 
       {/* ============= 6a. CÂT COSTĂ ZIDIREA (transparență) ============= */}
       <CosturiZidire />
+
+      {/* ============= 6a+. PENTRU FIRME (sponsorizare din impozit) ============= */}
+      <FirmeBanner />
 
       {/* ============= 6a·. VIDEO SFINȚIREA LOCULUI ============= */}
       <section className="container py-10 sm:py-14">

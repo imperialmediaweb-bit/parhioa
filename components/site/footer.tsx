@@ -17,6 +17,7 @@ const INFO = [
 const RESURSE = [
   { label: 'Donează', href: '/donations/strangere-de-fonduri-pentru-construirea-bisericii' },
   { label: 'Redirecționează 3,5%', href: '/redirectioneaza-3-5' },
+  { label: 'Pentru firme (sponsorizare)', href: '/firme' },
   { label: 'Voluntariat', href: '/contact' },
 ];
 

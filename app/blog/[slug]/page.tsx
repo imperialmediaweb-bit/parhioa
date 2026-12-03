@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { FirmeBanner } from '@/components/site/firme-banner';
 import type { Metadata } from 'next';
 import { prisma } from '../../../lib/prisma';
 import { Hero } from '../../../components/site/hero';
@@ -151,6 +152,7 @@ export default async function PostPage({ params }: Props) {
           </div>
         )}
       </article>
+      <FirmeBanner compact />
     </>
   );
 }
