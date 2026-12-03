@@ -234,30 +234,45 @@ export default async function DonationsAdminPage({
         ) : (
           <div className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-white">
             {contracte.map((c) => (
-              <div key={c.id} className="flex flex-col gap-2 px-4 py-3 text-sm lg:flex-row lg:items-center lg:justify-between">
-                <div className="min-w-0">
-                  <p className="truncate font-medium text-navy">
-                    {c.denumire} <span className="font-mono text-[11px] text-ink-soft">· {c.nr} · CUI {c.cui}</span>
-                  </p>
-                  <p className="text-[11px] text-ink-soft">
-                    {c.createdAt.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Bucharest' })}
-                    {c.reprezentant ? ` · ${c.reprezentant}` : ''} · {c.email}
-                    {c.telefon ? ` · ${c.telefon}` : ''}
-                  </p>
+              <div key={c.id} className="px-4 py-4 text-sm">
+                {/* sus: firma + suma */}
+                <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                  <div className="min-w-0">
+                    <p className="font-medium text-navy break-words">{c.denumire}</p>
+                    <p className="mt-0.5 text-[11.5px] text-ink-soft">
+                      <span className="font-mono">{c.nr}</span> · CUI {c.cui} ·{' '}
+                      {c.createdAt.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Bucharest' })}
+                    </p>
+                    <p className="text-[11.5px] text-ink-soft break-words">
+                      {c.reprezentant ? `${c.reprezentant} · ` : ''}
+                      {c.email}
+                      {c.telefon ? ` · ${c.telefon}` : ''}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
+                    <span className="font-display text-xl leading-none text-burgundy whitespace-nowrap">{c.suma.toLocaleString('ro-RO')} RON</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${CONTRACT_BADGE[c.status] || ''}`}>
+                      {STATUS_LABEL[c.status] || c.status}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-burgundy whitespace-nowrap">{c.suma.toLocaleString('ro-RO')} RON</span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${CONTRACT_BADGE[c.status] || ''}`}>
-                    {STATUS_LABEL[c.status] || c.status}
-                  </span>
-                  <a href={`/api/admin/firme/${c.id}/pdf${kq}`} target="_blank" className="rounded-full bg-cream-card px-2.5 py-0.5 text-[12px] text-navy ring-1 ring-gold/40">
-                    📄 PDF
-                  </a>
-                  {c.signedFile && (
-                    <a href={`/api/admin/firme/${c.id}/semnat${kq}`} target="_blank" className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[12px] text-emerald-800 ring-1 ring-emerald-200">
-                      ✍️ Semnat
+                {/* jos: documente + butoane de status */}
+                <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-wrap gap-2">
+                    <a href={`/api/admin/firme/${c.id}/pdf${kq}`} target="_blank" className="rounded-full bg-cream-card px-3 py-1 text-[12px] text-navy ring-1 ring-gold/40">
+                      📄 Contract PDF
                     </a>
-                  )}
+                    <a href={`/api/admin/firme/${c.id}/docx${kq}`} className="rounded-full bg-cream-card px-3 py-1 text-[12px] text-navy ring-1 ring-gold/40">
+                      📝 Word
+                    </a>
+                    {c.signedFile ? (
+                      <a href={`/api/admin/firme/${c.id}/semnat${kq}`} target="_blank" className="rounded-full bg-emerald-50 px-3 py-1 text-[12px] text-emerald-800 ring-1 ring-emerald-200">
+                        ✍️ Contract semnat
+                      </a>
+                    ) : (
+                      <span className="rounded-full px-3 py-1 text-[12px] text-ink-soft ring-1 ring-border">Semnat: neîncărcat încă</span>
+                    )}
+                  </div>
                   <StatusActions id={c.id} status={c.status} adminKey={provided} />
                 </div>
               </div>
