@@ -131,6 +131,18 @@ export function ChurchRising3D({
           style={{ boxShadow: 'inset 0 0 50px 4px rgba(61,15,10,0.1)' }}
           aria-hidden
         />
+        {/* legenda: ce e construit și ce urmează */}
+        <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1 rounded-lg bg-white/85 px-3 py-2 text-[11px] leading-tight text-ink shadow-sm backdrop-blur-sm">
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-3 w-3 rounded-sm border border-[#1c1c1c] bg-[#dcd8cc]" /> Plin = construit
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-3 w-3 rounded-sm border border-[#1c1c1c] bg-[#a85a35]" /> Cărămidă = se zidește acum
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="inline-block h-3 w-3 rounded-sm border border-dashed border-[#6e5a40]" /> Contur = urmează
+          </span>
+        </div>
       </div>
 
       {myBricks > 0 && (

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, ContactShadows, Environment } from '@react-three/drei';
+import { OrbitControls, ContactShadows, Environment, Edges } from '@react-three/drei';
 import * as THREE from 'three';
 
 /*
@@ -23,9 +23,9 @@ export const STAGE_AT = { temelie: 18, ziduri: 55, acoperis: 75, turla: 90, cruc
 
 const WHITE = '#f4f1ea';
 const WHITE_SHADE = '#e8e3d8';
-const ROOF = '#303236';
+const ROOF = '#47484b';
 const ROOF_EDGE = '#26282b';
-const CONCRETE = '#9b9a95';
+const CONCRETE = '#dcd8cc'; // beton turnat, deschis ca să se vadă că e gata
 const WOOD = '#6b4426';
 const GLASS = '#3d4a5c';
 const IRON = '#2b2b2b';
@@ -112,7 +112,16 @@ function makeFriezeTexture() {
 
 // ── Piese ───────────────────────────────────────────────────────────────────
 function Ghost({ color = WHITE_SHADE }: { color?: string }) {
-  return <meshStandardMaterial color={color} transparent opacity={0.07} depthWrite={false} roughness={1} />;
+  return <meshStandardMaterial color={color} transparent opacity={0.05} depthWrite={false} roughness={1} />;
+}
+
+/** Conturul piesei, ca liniile din schița de arhitect. Plin = construit, palid = urmează. */
+function Outline({ built }: { built: boolean }) {
+  return (
+    <Edges threshold={28}>
+      <lineBasicMaterial color={built ? '#1c1c1c' : '#6e5a40'} transparent opacity={built ? 0.8 : 0.42} depthWrite={false} />
+    </Edges>
+  );
 }
 
 /** O piesă care e fie construită (solidă), fie „fantomă”. */
@@ -120,8 +129,9 @@ function Part({ built, color, roughness = 0.9, metalness = 0, ghostColor, childr
   return (
     <mesh castShadow={built} receiveShadow {...props}>
       {children}
+      <Outline built={built} />
       {built ? (
-        <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} />
+        <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} envMapIntensity={color === ROOF || color === ROOF_EDGE ? 0.35 : 1} />
       ) : (
         <Ghost color={ghostColor} />
       )}
@@ -269,6 +279,7 @@ function Walls({ frac, finished, clip }: { frac: number; finished: boolean; clip
           {finished ? (
             <mesh castShadow receiveShadow>
               <WallGeo w={w} height={H} />
+              <Outline built />
               {w.kind === 'cyl' ? (
                 <meshStandardMaterial map={archCyl} roughness={0.85} />
               ) : (
@@ -282,6 +293,7 @@ function Walls({ frac, finished, clip }: { frac: number; finished: boolean; clip
               )}
               <mesh>
                 <WallGeo w={w} height={H} />
+                <Outline built={false} />
                 <Ghost />
               </mesh>
             </>
@@ -504,7 +516,7 @@ function Church({
       </mesh>
       <mesh receiveShadow position={[-0.4, 0.0, 0]}>
         <boxGeometry args={[4.6, 0.04, 3.9]} />
-        <meshStandardMaterial color="#8f9a6a" roughness={1} />
+        <meshStandardMaterial color="#7d8852" roughness={1} />
       </mesh>
 
       {/* temelia — beton, gata */}
@@ -519,7 +531,7 @@ function Church({
             color={CONCRETE}
             position={[w.pos[0], Y0 / 2, w.pos[1]]}
           >
-            <cylinderGeometry args={[(w as any).r + 0.07, (w as any).r + 0.07, Y0, 28]} />
+            <cylinderGeometry args={[(w as any).r + 0.07, (w as any).r + 0.07, Y0, 20, 1, false, (w as any).theta, Math.PI]} />
           </Part>
         ))}
       </group>
