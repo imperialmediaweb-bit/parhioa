@@ -81,13 +81,13 @@ export function SponsorizareFirme() {
                   <Building2 className="h-4 w-4" /> Contractul completat automat (CUI)
                 </a>
                 <a
-                  href="/api/firme/model?format=pdf"
+                  href="/firme/contract.pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
                 >
                   Contract gol PDF (de mână)
                 </a>
                 <a
-                  href="/api/firme/model?format=docx"
+                  href="/firme/contract.docx"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
                 >
                   Word (la calculator)
