@@ -32,34 +32,34 @@ const HEAD = 'Georgia';
 const DOTS = '..............................';
 
 const t = (text: string, o: Partial<{ bold: boolean; italics: boolean; color: string; size: number; font: string }> = {}) =>
-  new TextRun({ text, font: o.font || BODY, size: o.size ?? 23, bold: o.bold, italics: o.italics, color: o.color || INK });
+  new TextRun({ text, font: o.font || BODY, size: o.size ?? 22, bold: o.bold, italics: o.italics, color: o.color || INK });
 
 /** Valoare completată: îngroșată, burgundy, subliniată; lipsă → linie punctată. */
 const v = (text: string, n = 30) =>
   text.trim()
-    ? new TextRun({ text: text.trim(), font: BODY, size: 23, bold: true, color: BURG, underline: { color: GOLD } })
-    : new TextRun({ text: '.'.repeat(n), font: BODY, size: 23, color: INK });
+    ? new TextRun({ text: text.trim(), font: BODY, size: 22, bold: true, color: BURG, underline: { color: GOLD } })
+    : new TextRun({ text: '.'.repeat(n), font: BODY, size: 22, color: INK });
 
 const para = (children: TextRun[], o: { indent?: number; first?: number; after?: number; line?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType] } = {}) =>
   new Paragraph({
     children,
-    alignment: o.align ?? ((o.line ?? 300) > 300 ? AlignmentType.LEFT : AlignmentType.JUSTIFIED),
-    spacing: { after: o.after ?? 120, line: o.line ?? 300 },
+    alignment: o.align ?? ((o.line ?? 276) > 300 ? AlignmentType.LEFT : AlignmentType.JUSTIFIED),
+    spacing: { after: o.after ?? 80, line: o.line ?? 276 },
     indent: { left: o.indent ?? 0, firstLine: o.first ?? 0 },
   });
 
 /** Paragraf cu inițială mare, roșie (ca în cărțile de slujbă). */
-const dropPara = (first: string, rest: TextRun[], line = 300) =>
+const dropPara = (first: string, rest: TextRun[], line = 276) =>
   new Paragraph({
     // contractul gol: aliniat la stânga, ca punctele să nu se întindă
     alignment: line > 300 ? AlignmentType.LEFT : AlignmentType.JUSTIFIED,
-    spacing: { after: 160, line },
+    spacing: { after: 100, line },
     children: [new TextRun({ text: first, font: HEAD, size: 50, color: BURG, bold: true }), ...rest],
   });
 
 const sectionTitle = (text: string) =>
   new Paragraph({
-    spacing: { before: 200, after: 100 },
+    spacing: { before: 140, after: 80 },
     border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'E3CFA4', space: 2 } },
     children: [new TextRun({ text, font: HEAD, size: 23, color: BURG, bold: true, characterSpacing: 20 })],
   });
@@ -82,7 +82,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
   const suma = d.suma > 0 ? formatLei(d.suma) : '';
   const dataStr = d.gol ? '' : formatData(d.data);
   // rânduri aerisite unde se completează de mână
-  const L = d.gol ? 600 : 300;
+  const L = d.gol ? 470 : 276;
 
   let logo: Buffer | null = null;
   try {
@@ -96,7 +96,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
       new Paragraph({
         alignment: AlignmentType.CENTER,
         spacing: { after: 80 },
-        children: [new ImageRun({ type: 'png', data: logo, transformation: { width: 92, height: 92 } })],
+        children: [new ImageRun({ type: 'png', data: logo, transformation: { width: 76, height: 76 } })],
       }),
     );
   }
@@ -140,7 +140,8 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
         ],
       }),
       new TableRow({
-        height: { value: 1700, rule: 'atLeast' as any },
+        cantSplit: true,
+        height: { value: 1450, rule: 'atLeast' as any },
         children: [0, 1].map(
           () =>
             new TableCell({
@@ -152,7 +153,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
                 right: { style: BorderStyle.DASHED, size: 6, color: GOLD },
               },
               children: [
-                new Paragraph({ spacing: { before: 1200 } }),
+                new Paragraph({ spacing: { before: 950 } }),
                 center([t('semnătura și ștampila', { italics: true, color: GOLD, size: 20 })]),
               ],
             }),
@@ -267,12 +268,12 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
   const doc = new Document({
     creator: 'Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani',
     title: `Contract de sponsorizare nr. ${d.nr}`,
-    styles: { default: { document: { run: { font: BODY, size: 23, color: INK } } } },
+    styles: { default: { document: { run: { font: BODY, size: 22, color: INK } } } },
     sections: [
       {
         properties: {
           page: {
-            margin: { top: 1000, bottom: 1000, left: 1150, right: 1150 },
+            margin: { top: 850, bottom: 800, left: 1100, right: 1100 },
             borders: {
               pageBorders: { display: 'allPages' as any, offsetFrom: 'page' as any },
               pageBorderTop: { ...pageBorder, space: 24 },
