@@ -49,7 +49,7 @@ export function SiteHeader() {
 
           {/* Desktop nav — active page marked with a steady gold underline;
               hover grows the same underline from the centre. */}
-          <nav className="hidden lg:flex items-center gap-7 xl:gap-9">
+          <nav className="hidden xl:flex items-center gap-7 xl:gap-9">
             {NAV.map((item) => {
               const active = isActive(item.href);
               return (
@@ -78,7 +78,7 @@ export function SiteHeader() {
           <div className="flex items-center gap-2.5 shrink-0">
             {/* Subtle gold divider between the nav and the action group */}
             <span
-              className="hidden lg:block h-7 w-px bg-gradient-to-b from-transparent via-gold/45 to-transparent mr-1"
+              className="hidden xl:block h-7 w-px bg-gradient-to-b from-transparent via-gold/45 to-transparent mr-1"
               aria-hidden
             />
             <button

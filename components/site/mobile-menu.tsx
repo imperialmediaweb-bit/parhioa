@@ -41,7 +41,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Deschide meniul"
-        className="lg:hidden flex h-12 w-12 items-center justify-center rounded-full text-burgundy hover:bg-cream-card active:bg-cream-deep transition"
+        className="xl:hidden flex h-12 w-12 items-center justify-center rounded-full text-burgundy hover:bg-cream-card active:bg-cream-deep transition"
       >
         <Menu className="h-6 w-6" />
       </button>
@@ -50,7 +50,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
       <div
         onClick={() => setOpen(false)}
         className={cn(
-          'lg:hidden fixed inset-0 bg-navy-dark/60 backdrop-blur-sm z-[100] transition-opacity duration-300',
+          'xl:hidden fixed inset-0 bg-navy-dark/60 backdrop-blur-sm z-[100] transition-opacity duration-300',
           open ? 'opacity-100' : 'opacity-0 pointer-events-none',
         )}
         aria-hidden
@@ -59,7 +59,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
       {/* Drawer */}
       <aside
         className={cn(
-          'lg:hidden fixed right-0 top-0 bottom-0 w-[88%] max-w-sm bg-cream z-[101] shadow-2xl transition-transform duration-300 flex flex-col',
+          'xl:hidden fixed right-0 top-0 bottom-0 w-[88%] max-w-sm bg-cream z-[101] shadow-2xl transition-transform duration-300 flex flex-col',
           open ? 'translate-x-0' : 'translate-x-full',
         )}
         role="dialog"
