@@ -117,7 +117,7 @@ export default async function AdminFirmePage({ searchParams }: { searchParams: {
                 </div>
                 <div className="shrink-0 text-left lg:text-right">
                   <p className="font-display text-2xl text-burgundy">{c.suma.toLocaleString('ro-RO')} lei</p>
-                  <p className="text-[12px] text-ink-soft">{Math.floor(c.suma / 2.8).toLocaleString('ro-RO')} cărămizi</p>
+                  <p className="text-[12px] text-ink-soft">{Math.floor(c.suma / 2.9).toLocaleString('ro-RO')} cărămizi</p>
                 </div>
               </div>
               <div className="mt-3 flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">

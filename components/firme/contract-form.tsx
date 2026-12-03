@@ -6,14 +6,14 @@ import { Search, Loader2, CheckCircle2, AlertTriangle, FileSignature } from 'luc
 import { bancaDinIban } from '@/lib/banci';
 
 /** Prețul cărămizii și al paletului, ca în anunțul parohiei. */
-export const PRET_CARAMIDA = 2.8;
-export const PALET = { buc: 480, lei: 1344 };
+export const PRET_CARAMIDA = 2.9;
+export const PALET = { buc: 480, lei: 1392 };
 
 const PRESETS = [
-  { lei: 1344, label: '1 palet', sub: '480 cărămizi' },
-  { lei: 2688, label: '2 paleți', sub: '960 cărămizi' },
-  { lei: 6720, label: '5 paleți', sub: '2.400 cărămizi' },
-  { lei: 13440, label: '10 paleți', sub: '4.800 cărămizi' },
+  { lei: 1392, label: '1 palet', sub: '480 cărămizi' },
+  { lei: 2784, label: '2 paleți', sub: '960 cărămizi' },
+  { lei: 6960, label: '5 paleți', sub: '2.400 cărămizi' },
+  { lei: 13920, label: '10 paleți', sub: '4.800 cărămizi' },
 ];
 
 const FUNCTII = ['administrator', 'director general', 'director', 'asociat unic', 'președinte CA'];
@@ -51,7 +51,7 @@ const EMPTY: F = {
   functie: 'administrator',
   email: '',
   telefon: '',
-  suma: '1344',
+  suma: '1392',
 };
 
 function Field({

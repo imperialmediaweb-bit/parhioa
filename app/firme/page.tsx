@@ -79,7 +79,7 @@ const FAQ = [
   },
   {
     q: 'Pe ce se folosesc banii?',
-    a: 'Toate fondurile strânse prin această campanie sunt folosite pentru achiziționarea cărămizilor pentru zidurile bisericii — aproximativ 100.000 de cărămizi pline, la 2,80 lei bucata.',
+    a: 'Toate fondurile strânse prin această campanie sunt folosite pentru achiziționarea cărămizilor pentru zidurile bisericii — aproximativ 100.000 de cărămizi pline, la 2,90 lei bucata.',
   },
   {
     q: 'Primesc documente justificative?',
@@ -159,9 +159,9 @@ export default function FirmePage() {
           <div className="mx-auto grid max-w-5xl grid-cols-2 overflow-hidden rounded-3xl border border-gold/40 bg-white shadow-[0_30px_70px_-35px_rgba(101,26,20,0.5)] md:grid-cols-4">
             {[
               { v: '100.000', l: 'cărămizi pline pentru ziduri' },
-              { v: '2,80 lei', l: 'prețul unei cărămizi' },
-              { v: '1.344 lei', l: 'un palet de 480 de cărămizi' },
-              { v: '280.000 lei', l: 'necesarul pentru zidărie' },
+              { v: '2,90 lei', l: 'prețul unei cărămizi' },
+              { v: '1.392 lei', l: 'un palet de 480 de cărămizi' },
+              { v: '290.000 lei', l: 'necesarul pentru zidărie' },
             ].map((s, i) => (
               <div key={s.l} className={`p-5 text-center sm:p-6 ${i % 2 ? '' : 'border-r'} ${i < 2 ? 'border-b md:border-b-0' : ''} md:border-r border-gold/25 last:border-r-0`}>
                 <p className="font-display text-2xl text-burgundy sm:text-3xl">{s.v}</p>

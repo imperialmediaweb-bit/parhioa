@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Calculator } from 'lucide-react';
 
-const PRET_CARAMIDA = 2.8;
+const PRET_CARAMIDA = 2.9;
 
 function num(s: string) {
   return Number(String(s).replace(/[^\d]/g, '')) || 0;
@@ -69,7 +69,7 @@ export function FiscalCalculator() {
         <p className="font-display text-3xl sm:text-4xl">{lei(max)}</p>
         {caramizi > 0 && (
           <p className="mt-1 text-sm text-cream/90">
-            adică ≈ <strong>{caramizi.toLocaleString('ro-RO')} cărămizi</strong> pentru biserică, la 2,80 lei bucata
+            adică ≈ <strong>{caramizi.toLocaleString('ro-RO')} cărămizi</strong> pentru biserică, la 2,90 lei bucata
           </p>
         )}
       </div>

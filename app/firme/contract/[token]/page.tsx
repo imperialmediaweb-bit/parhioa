@@ -55,7 +55,7 @@ export default async function ContractFirmaPage({
               Nr. {c.nr} <span className="text-cream/70">din {formatData(c.createdAt)}</span>
             </h1>
             <p className="mt-2 text-cream/85">
-              {c.denumire} · <strong>{c.suma.toLocaleString('ro-RO')} lei</strong> · {Math.floor(c.suma / 2.8).toLocaleString('ro-RO')}{' '}
+              {c.denumire} · <strong>{c.suma.toLocaleString('ro-RO')} lei</strong> · {Math.floor(c.suma / 2.9).toLocaleString('ro-RO')}{' '}
               cărămizi
             </p>
             <span className="mt-4 inline-flex rounded-full bg-white/15 px-3 py-1 text-[12px] ring-1 ring-white/25">
