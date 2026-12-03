@@ -76,44 +76,118 @@ function diamond(page: PDFPage, x: number, y: number, r: number, color: RGB) {
   page.drawSquare({ x: x, y: y - r * 0.7, size: r * 1.4, color, rotate: degrees(45) });
 }
 
-/** Chenarul paginii: dublu auriu, lanț de romburi, cruci în colțuri și la mijloc. */
+/** Romb „cusut” (ca la ie): romb plin + romb mic în mijloc. */
+function rhomb(page: PDFPage, x: number, y: number, r: number, color: RGB, inner?: RGB) {
+  page.drawSvgPath(`M0 ${-r} L${r} 0 L0 ${r} L${-r} 0 Z`, { x, y, color });
+  if (inner) page.drawSvgPath(`M0 ${-r * 0.42} L${r * 0.42} 0 L0 ${r * 0.42} L${-r * 0.42} 0 Z`, { x, y, color: inner });
+}
+
+/** „Dinții lupului”: triunghiuri mici, motiv vechi românesc de margine. */
+function teeth(page: PDFPage, x0: number, x1: number, y: number, h: number, up: boolean, color: RGB) {
+  const w = h * 1.2;
+  for (let x = x0; x + w <= x1 + 0.1; x += w) {
+    page.drawSvgPath(up ? `M0 0 L${w / 2} ${-h} L${w} 0 Z` : `M0 0 L${w / 2} ${h} L${w} 0 Z`, { x, y, color });
+  }
+}
+
+/** Rozetă (steaua cu opt colțuri) — motiv tradițional pentru colțuri. */
+function rosette(page: PDFPage, x: number, y: number, r: number) {
+  const star = (R: number, k: number) => {
+    let d = '';
+    for (let i = 0; i < 16; i++) {
+      const rr = i % 2 === 0 ? R : R * k;
+      const a = (i * Math.PI) / 8 - Math.PI / 2;
+      d += `${i ? 'L' : 'M'}${(Math.cos(a) * rr).toFixed(2)} ${(Math.sin(a) * rr).toFixed(2)} `;
+    }
+    return d + 'Z';
+  };
+  page.drawSvgPath(star(r, 0.62), { x, y, color: GOLD });
+  page.drawSvgPath(star(r * 0.74, 0.62), { x, y, color: BURGUNDY });
+  page.drawCircle({ x, y, size: r * 0.46, color: PAPER });
+  cross(page, x, y, r * 0.66, BURGUNDY);
+}
+
+/** Brâu cusut orizontal: romburi burgunde și aurii alternând, cu puncte. */
+function brau(page: PDFPage, cx: number, y: number, width: number, r = 3.4) {
+  const step = r * 2.6;
+  const n = Math.floor(width / step);
+  const x0 = cx - ((n - 1) * step) / 2;
+  page.drawLine({ start: { x: x0 - step / 2, y: y + r + 2.2 }, end: { x: x0 + (n - 0.5) * step, y: y + r + 2.2 }, thickness: 0.6, color: GOLD });
+  page.drawLine({ start: { x: x0 - step / 2, y: y - r - 2.2 }, end: { x: x0 + (n - 0.5) * step, y: y - r - 2.2 }, thickness: 0.6, color: GOLD });
+  for (let k = 0; k < n; k++) {
+    const x = x0 + k * step;
+    if (k % 2 === 0) rhomb(page, x, y, r, BURGUNDY, GOLD_SOFT);
+    else rhomb(page, x, y, r * 0.62, GOLD);
+  }
+}
+
+/**
+ * Chenarul paginii, cu motive tradiționale: linie aurie, bandă cu romburi
+ * „cusute” și dinții lupului, rozete în colțuri, cruci la mijlocul laturilor.
+ */
 function frame(page: PDFPage) {
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: PAPER });
-  const o = 22, i = 30, inner = 40;
-  page.drawRectangle({ x: o, y: o, width: W - 2 * o, height: H - 2 * o, borderColor: GOLD, borderWidth: 2.2 });
-  page.drawRectangle({ x: i, y: i, width: W - 2 * i, height: H - 2 * i, borderColor: BURGUNDY, borderWidth: 0.7 });
-  page.drawRectangle({ x: inner, y: inner, width: W - 2 * inner, height: H - 2 * inner, borderColor: GOLD_SOFT, borderWidth: 0.5 });
-  // lanț de romburi mici între chenare
-  const mid = (o + i) / 2 + 1;
-  for (let x = 70; x < W - 70; x += 13) {
-    diamond(page, x, mid + 3, 1.3, GOLD);
-    diamond(page, x, H - mid - 3 + 0.6, 1.3, GOLD);
+  const o = 16; // linia exterioară
+  const b0 = 19, b1 = 35; // banda cu motive
+  const inner = 38, inner2 = 42;
+  page.drawRectangle({ x: o, y: o, width: W - 2 * o, height: H - 2 * o, borderColor: GOLD, borderWidth: 2 });
+  // fundalul benzii (crem mai închis)
+  const band = rgb(0.965, 0.93, 0.85);
+  page.drawRectangle({ x: b0, y: b0, width: W - 2 * b0, height: b1 - b0, color: band });
+  page.drawRectangle({ x: b0, y: H - b1, width: W - 2 * b0, height: b1 - b0, color: band });
+  page.drawRectangle({ x: b0, y: b0, width: b1 - b0, height: H - 2 * b0, color: band });
+  page.drawRectangle({ x: W - b1, y: b0, width: b1 - b0, height: H - 2 * b0, color: band });
+  page.drawRectangle({ x: inner, y: inner, width: W - 2 * inner, height: H - 2 * inner, borderColor: BURGUNDY, borderWidth: 0.9 });
+  page.drawRectangle({ x: inner2, y: inner2, width: W - 2 * inner2, height: H - 2 * inner2, borderColor: GOLD_SOFT, borderWidth: 0.5 });
+  // dinții lupului pe marginea interioară (sus și jos)
+  teeth(page, 60, W - 60, inner + 0.5, 3.2, true, GOLD_SOFT);
+  teeth(page, 60, W - 60, H - inner - 0.5, 3.2, false, GOLD_SOFT);
+
+  // romburi în bandă
+  const mid = (b0 + b1) / 2;
+  const step = 15;
+  let k = 0;
+  for (let x = 58; x < W - 58; x += step, k++) {
+    if (k % 2 === 0) {
+      rhomb(page, x, mid, 5.2, BURGUNDY, GOLD_SOFT);
+      rhomb(page, x, H - mid, 5.2, BURGUNDY, GOLD_SOFT);
+    } else {
+      rhomb(page, x, mid, 2.6, GOLD);
+      rhomb(page, x, H - mid, 2.6, GOLD);
+    }
   }
-  for (let y = 70; y < H - 70; y += 13) {
-    diamond(page, mid + 3 - 0.6, y, 1.3, GOLD);
-    diamond(page, W - mid - 3, y, 1.3, GOLD);
+  k = 0;
+  for (let y = 58; y < H - 58; y += step, k++) {
+    if (k % 2 === 0) {
+      rhomb(page, mid, y, 5.2, BURGUNDY, GOLD_SOFT);
+      rhomb(page, W - mid, y, 5.2, BURGUNDY, GOLD_SOFT);
+    } else {
+      rhomb(page, mid, y, 2.6, GOLD);
+      rhomb(page, W - mid, y, 2.6, GOLD);
+    }
   }
-  // colțuri: pătrat auriu cu cruce burgundă
-  const cs = 26;
+
+  // colțuri: pătrat cu rozetă
+  const cs = 34;
   for (const [cx, cy] of [
-    [o + 4, o + 4],
-    [W - o - 4, o + 4],
-    [o + 4, H - o - 4],
-    [W - o - 4, H - o - 4],
+    [b0 + 8, b0 + 8],
+    [W - b0 - 8, b0 + 8],
+    [b0 + 8, H - b0 - 8],
+    [W - b0 - 8, H - b0 - 8],
   ]) {
-    page.drawRectangle({ x: cx - cs / 2, y: cy - cs / 2, width: cs, height: cs, color: PAPER, borderColor: GOLD, borderWidth: 1.6 });
+    page.drawRectangle({ x: cx - cs / 2, y: cy - cs / 2, width: cs, height: cs, color: PAPER, borderColor: GOLD, borderWidth: 1.4 });
     page.drawRectangle({ x: cx - cs / 2 + 3, y: cy - cs / 2 + 3, width: cs - 6, height: cs - 6, borderColor: BURGUNDY, borderWidth: 0.5 });
-    cross(page, cx, cy, 14, BURGUNDY);
+    rosette(page, cx, cy, 11);
   }
-  // cruci mici la mijlocul laturilor
+  // cruci la mijlocul laturilor
   for (const [cx, cy] of [
-    [W / 2, o + 4],
-    [W / 2, H - o - 4],
-    [o + 4, H / 2],
-    [W - o - 4, H / 2],
+    [W / 2, mid],
+    [W / 2, H - mid],
+    [mid, H / 2],
+    [W - mid, H / 2],
   ]) {
-    page.drawCircle({ x: cx, y: cy, size: 9, color: PAPER, borderColor: GOLD, borderWidth: 1.2 });
-    cross(page, cx, cy, 10, GOLD);
+    page.drawCircle({ x: cx, y: cy, size: 11, color: PAPER, borderColor: GOLD, borderWidth: 1.2 });
+    cross(page, cx, cy, 12, BURGUNDY);
   }
   // filigran: cruce mare, foarte palidă
   const wm = rgb(0.975, 0.955, 0.91);
@@ -284,7 +358,9 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   center(p1, 'CONTRACT DE SPONSORIZARE', y, f.czb, 21, BURGUNDY, 1.2);
   y -= 22;
   center(p1, `Nr. ${d.nr} din ${dataStr}`, y, f.corm, 14, INK);
-  y -= 34;
+  y -= 22;
+  brau(p1, W / 2, y, 250);
+  y -= 26;
 
   y = sectionTitle(p1, 'I. PĂRȚILE CONTRACTANTE:', f, X, y);
   y = layoutParagraph(p1, [{ t: 'Între:' }], f, X, y, MAXW, SZ, LEAD, 14);
@@ -391,7 +467,9 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   center(p2, 'CONTRACT DE SPONSORIZARE', y, f.cz, 9, BURGUNDY, 1);
   y -= 16;
   divider(p2, y, 140);
-  y -= 30;
+  y -= 18;
+  brau(p2, W / 2, y, 170, 2.8);
+  y -= 24;
   const items: Run[][] = [
     [{ t: 'b. BENEFICIARUL va prezenta SPONSORULUI un raport de activitate și/sau documente justificative referitoare la obiectul contractului, în termen de 30 de zile de la utilizarea sumei ce face obiectul sponsorizării.' }],
     [{ t: 'c. BENEFICIARUL se obligă să facă public sponsorizarea, prin orice formă legală, enoriașilor și locuitorilor municipiului Botoșani, precum și prin alte mijloace oficiale de promovare ale parohiei (rețele de socializare).' }],
@@ -420,7 +498,9 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     LEAD,
     18,
   );
-  y -= 40;
+  y -= 22;
+  brau(p2, W / 2, y, 300, 3);
+  y -= 30;
 
   // semnături
   const colW = (MAXW - 30) / 2;

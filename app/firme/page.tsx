@@ -21,6 +21,7 @@ import { CopyButton } from '@/components/site/copy-button';
 import { Faq } from '@/components/site/faq';
 import { ContractForm } from '@/components/firme/contract-form';
 import { FiscalCalculator } from '@/components/firme/fiscal-calculator';
+import { Brau } from '@/components/firme/brau';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -180,6 +181,7 @@ export default function FirmePage() {
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <SectionEyebrow align="center">Simplu, în patru pași</SectionEyebrow>
             <h2 className="font-display text-3xl text-burgundy sm:text-4xl">Cum devine firma ctitor</h2>
+            <Brau className="mt-5" />
           </div>
         </FadeIn>
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -237,6 +239,7 @@ export default function FirmePage() {
           <div className="mx-auto mb-10 max-w-2xl text-center">
             <SectionEyebrow align="center">Ce zidim împreună</SectionEyebrow>
             <h2 className="font-display text-3xl text-burgundy sm:text-4xl">Biserica și paraclisul, în proiect</h2>
+            <Brau className="my-5" />
             <p className="mt-3 text-ink-muted">
               Biserica cu hramul „Sfânta Cuvioasă Teodora de la Sihla” și Paraclisul ocrotit de Sfinții Cuvioși Paisie și Cleopa
               de la Sihăstria.
@@ -278,6 +281,7 @@ export default function FirmePage() {
       {/* ── ȘANTIERUL ─────────────────────────────────────────────────────── */}
       <section className="bg-[#1f0906] py-20 text-cream sm:py-24">
         <div className="container max-w-6xl">
+          <Brau dark className="mb-12" />
           <FadeIn>
             <div className="mb-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
               <div>
@@ -313,6 +317,7 @@ export default function FirmePage() {
             <div className="lg:sticky lg:top-32">
               <SectionEyebrow>Contractul de sponsorizare</SectionEyebrow>
               <h2 className="font-display text-3xl text-burgundy sm:text-4xl">Completat automat, gata de semnat</h2>
+              <Brau className="mt-5 justify-start" />
               <p className="mt-4 text-[16px] leading-relaxed text-ink-muted">
                 Contractul este cel al parohiei, cu datele firmei completate. Îl primiți imediat în PDF și pe e-mail, cu un link
                 personal unde îl puteți încărca după ce îl semnați și îl ștampilați.
