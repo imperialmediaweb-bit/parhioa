@@ -64,6 +64,9 @@ function Field({
   hint,
   className = '',
   auto,
+  autoComplete,
+  name,
+  inputMode,
 }: {
   label: string;
   value: string;
@@ -74,6 +77,9 @@ function Field({
   hint?: string;
   className?: string;
   auto?: boolean;
+  autoComplete?: string;
+  name?: string;
+  inputMode?: 'numeric' | 'text' | 'email' | 'tel';
 }) {
   return (
     <label className={`block min-w-0 ${className}`}>
@@ -92,6 +98,9 @@ function Field({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         required={required}
+        autoComplete={autoComplete}
+        name={name}
+        inputMode={inputMode}
         className="mt-1 w-full min-w-0 rounded-xl border border-gold/40 bg-white px-3.5 py-2.5 text-[15px] text-ink shadow-sm outline-none transition focus:border-burgundy focus:ring-2 focus:ring-burgundy/15"
       />
       {hint && <span className="mt-1 block text-[11.5px] text-ink-soft">{hint}</span>}
@@ -114,7 +123,12 @@ export function ContractForm() {
   const lookup = async () => {
     const cui = f.cui.replace(/\D/g, '');
     if (cui.length < 2) {
-      setAnafMsg({ ok: false, text: 'Scrieți CUI-ul firmei (doar cifrele).' });
+      setAnafMsg({
+        ok: false,
+        text: /[a-zA-Z]{3,}/.test(f.cui)
+          ? 'Aici se scrie CUI-ul (codul fiscal, doar cifre), nu numele firmei. Îl găsiți pe orice factură a firmei.'
+          : 'Scrieți CUI-ul firmei (doar cifrele).',
+      });
       return;
     }
     setLooking(true);
@@ -187,6 +201,9 @@ export function ContractForm() {
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end">
           <Field
             label="CUI firmă"
+            name="cui"
+            autoComplete="off"
+            inputMode="numeric"
             value={f.cui}
             onChange={(v) => {
               set('cui')(v);
@@ -214,7 +231,7 @@ export function ContractForm() {
         )}
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field label="Denumirea firmei" value={f.denumire} onChange={set('denumire')} required auto={fromAnaf} className="sm:col-span-2" />
+          <Field label="Denumirea firmei" name="organization" autoComplete="organization" value={f.denumire} onChange={set('denumire')} required auto={fromAnaf} className="sm:col-span-2" />
           <Field label="Cod fiscal (C.I.F.)" value={f.cif} onChange={set('cif')} auto={fromAnaf} placeholder="RO12345678" />
           <Field label="Nr. Registrul Comerțului" value={f.regCom} onChange={set('regCom')} auto={fromAnaf} placeholder="J07/123/2015" />
           <Field label="Localitatea" value={f.localitate} onChange={set('localitate')} auto={fromAnaf} />
@@ -262,8 +279,8 @@ export function ContractForm() {
               ))}
             </select>
           </label>
-          <Field label="E-mail" type="email" value={f.email} onChange={set('email')} required placeholder="contabilitate@firma.ro" hint="Aici primiți contractul PDF și linkul personal." />
-          <Field label="Telefon" type="tel" value={f.telefon} onChange={set('telefon')} placeholder="07xx xxx xxx" />
+          <Field label="E-mail" type="email" name="email" autoComplete="email" value={f.email} onChange={set('email')} required placeholder="contabilitate@firma.ro" hint="Aici primiți contractul PDF și linkul personal." />
+          <Field label="Telefon" type="tel" name="tel" autoComplete="tel" value={f.telefon} onChange={set('telefon')} placeholder="07xx xxx xxx" />
         </div>
       </div>
 
