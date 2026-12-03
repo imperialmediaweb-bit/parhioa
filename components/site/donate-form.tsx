@@ -87,6 +87,9 @@ export function DonateForm({
   const [donorEmail, setDonorEmail] = useState<string>('');
   const [donorPhone, setDonorPhone] = useState<string>('');
   const [isPublic, setIsPublic] = useState<boolean>(true);
+  // prenumele pentru pomenire la Sfânta Liturghie (vii / adormiți)
+  const [pomenireVii, setPomenireVii] = useState<string>('');
+  const [pomenireAdormiti, setPomenireAdormiti] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [pledged, setPledged] = useState<boolean>(false);
@@ -129,6 +132,8 @@ export function DonateForm({
             donorEmail: donorEmail.trim(),
             donorPhone: donorPhone.trim(),
             isPublic,
+            pomenireVii: pomenireVii.trim(),
+            pomenireAdormiti: pomenireAdormiti.trim(),
             source: readStoredSource(),
           }),
         });
@@ -157,6 +162,8 @@ export function DonateForm({
           donorEmail: donorEmail.trim(),
           donorPhone: donorPhone.trim(),
           isPublic,
+          pomenireVii: pomenireVii.trim(),
+          pomenireAdormiti: pomenireAdormiti.trim(),
           source: readStoredSource(),
         }),
       });
@@ -387,7 +394,7 @@ export function DonateForm({
             Cum doriți să apăreți în lista <em className="italic text-burgundy">ctitorilor</em>?
           </span>
           <span className="block text-[11px] text-ink-soft mt-0.5">
-            Numele sau pomelnicul (opțional). Va fi pomenit la Sfânta Liturghie.
+            Numele sau familia (opțional) — apare în lista ctitorilor.
           </span>
           <input
             type="text"
@@ -398,6 +405,38 @@ export function DonateForm({
             className="mt-2 w-full px-4 py-3 rounded-xl border border-border focus:outline-none focus:border-burgundy text-ink"
           />
         </label>
+
+        {/* Prenume pentru pomenire la Sfânta Liturghie */}
+        <div className="rounded-xl border border-gold/40 bg-cream-card/50 p-4">
+          <p className="text-sm font-medium text-ink">
+            ☩ Pomenire la <em className="italic text-burgundy">Sfânta Liturghie</em> (opțional)
+          </p>
+          <p className="mt-0.5 text-[11px] text-ink-soft">Doar prenumele, despărțite prin virgulă.</p>
+          <label className="mt-3 block">
+            <span className="text-[13px] font-medium text-ink">Pentru vii (sănătate)</span>
+            <input
+              type="text"
+              value={pomenireVii}
+              onChange={(e) => setPomenireVii(e.target.value)}
+              placeholder="ex: Ion, Maria, Andrei"
+              maxLength={300}
+              autoComplete="off"
+              className="mt-1 w-full px-4 py-2.5 rounded-xl border border-border bg-white focus:outline-none focus:border-burgundy text-ink"
+            />
+          </label>
+          <label className="mt-3 block">
+            <span className="text-[13px] font-medium text-ink">Pentru cei adormiți</span>
+            <input
+              type="text"
+              value={pomenireAdormiti}
+              onChange={(e) => setPomenireAdormiti(e.target.value)}
+              placeholder="ex: Gheorghe, Elena"
+              maxLength={300}
+              autoComplete="off"
+              className="mt-1 w-full px-4 py-2.5 rounded-xl border border-border bg-white focus:outline-none focus:border-burgundy text-ink"
+            />
+          </label>
+        </div>
 
         <label className="block">
           <span className="text-sm font-medium text-ink">Email *</span>

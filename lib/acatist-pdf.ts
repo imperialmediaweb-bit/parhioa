@@ -19,7 +19,9 @@ function fontPath(file: string): string {
 export async function buildAcatistPdf(
   names: string[],
   periodLabel?: string,
+  tip: 'vii' | 'adormiti' = 'vii',
 ): Promise<Uint8Array> {
+  const adormiti = tip === 'adormiti';
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const regular = await doc.embedFont(readFileSync(fontPath('DejaVuSerif.ttf')));
@@ -63,9 +65,9 @@ export async function buildAcatistPdf(
     y -= 10;
   }
 
-  center(page, 'ACATIST', y, 26, bold, BURGUNDY);
+  center(page, adormiti ? 'POMELNIC' : 'ACATIST', y, 26, bold, BURGUNDY);
   y -= 24;
-  center(page, 'pentru ctitorii și binefăcătorii bisericii', y, 12, regular, INK);
+  center(page, adormiti ? 'pentru cei adormiți' : 'pentru ctitorii și binefăcătorii bisericii', y, 12, regular, INK);
   y -= 18;
   center(page, 'Parohia „Sfânta Cuvioasă Teodora de la Sihla" — Botoșani', y, 11, regular, SOFT);
   y -= 16;
@@ -85,14 +87,23 @@ export async function buildAcatistPdf(
 
   center(
     page,
-    'Pentru sănătatea, mântuirea și binecuvântarea robilor lui Dumnezeu,',
+    adormiti
+      ? 'Pentru odihna sufletelor adormiților robi ai lui Dumnezeu,'
+      : 'Pentru sănătatea, mântuirea și binecuvântarea robilor lui Dumnezeu,',
     y,
     11,
     regular,
     INK,
   );
   y -= 15;
-  center(page, 'ctitori și binefăcători ai sfântului lăcaș:', y, 11, regular, INK);
+  center(
+    page,
+    adormiti ? 'pomeniți de ctitorii și binefăcătorii sfântului lăcaș:' : 'ctitori și binefăcători ai sfântului lăcaș:',
+    y,
+    11,
+    regular,
+    INK,
+  );
   y -= 24;
 
   // ---- Two-column list ----

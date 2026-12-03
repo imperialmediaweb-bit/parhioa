@@ -96,6 +96,9 @@ export async function POST(req: NextRequest) {
       ? donorPhoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 20)
       : '';
     const isPublic = body.isPublic !== false;
+    // prenumele pentru pomenire la Sfânta Liturghie (Stripe: max. 500 caractere/câmp)
+    const pomenireVii = sanitizeShortText(String(body.pomenireVii || ''), 300);
+    const pomenireAdormiti = sanitizeShortText(String(body.pomenireAdormiti || ''), 300);
 
     // Traffic source for ad-attribution: explicit UTM source sent by the
     // client, else "facebook-ads" when the Facebook click cookie (_fbc, set on
@@ -138,6 +141,8 @@ export async function POST(req: NextRequest) {
         donorName,
         donorPhone,
         isPublic: isPublic ? '1' : '0',
+        pomenireVii,
+        pomenireAdormiti,
         source,
         // 21.11.2026 — pentru donația trimisă la Facebook de pe server (lib/meta-capi.ts)
         fbp: (req.cookies.get('_fbp')?.value || '').slice(0, 200),
@@ -153,6 +158,8 @@ export async function POST(req: NextRequest) {
                 donorName,
                 donorPhone,
                 isPublic: isPublic ? '1' : '0',
+                pomenireVii,
+                pomenireAdormiti,
                 source,
               },
             },

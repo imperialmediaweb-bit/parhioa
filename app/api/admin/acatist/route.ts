@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isAdminAuthorized } from '@/lib/admin-auth';
-import { uniqueFirstNames, buildAcatistHtml } from '@/lib/acatist';
+import { uniqueFirstNames, buildAcatistHtml, prenumeDinText, type TipPomelnic } from '@/lib/acatist';
 import { buildAcatistPdf } from '@/lib/acatist-pdf';
 
 export const dynamic = 'force-dynamic';
@@ -36,33 +36,43 @@ export async function GET(req: NextRequest) {
     label = 'Toți ctitorii';
   }
 
+  const tip: TipPomelnic = req.nextUrl.searchParams.get('tip') === 'adormiti' ? 'adormiti' : 'vii';
   const donations = await prisma.donation
     .findMany({
       where: {
         status: { in: ['completed', 'self_reported_bank'] },
         ...(gte ? { createdAt: { gte } } : {}),
-        donor: { is: { name: { not: null } } },
       },
       include: { donor: true },
       take: 2000,
     })
     .catch(() => [] as any[]);
 
-  const fullNames = donations
-    .map((d: any) => d.donor?.name)
-    .filter((n: any): n is string => !!n && n.trim().length > 1);
-  const names = uniqueFirstNames(fullNames);
+  // Vii: prenumele scrise de donator; dacă nu a scris, prenumele din numele lui.
+  // Adormiți: doar prenumele scrise de donator pentru cei adormiți.
+  const names =
+    tip === 'adormiti'
+      ? Array.from(new Set(donations.flatMap((d: any) => prenumeDinText(d.pomenireAdormiti)))).sort((a, b) =>
+          a.localeCompare(b, 'ro'),
+        )
+      : Array.from(
+          new Set(
+            donations.flatMap((d: any) =>
+              d.pomenireVii ? prenumeDinText(d.pomenireVii) : d.donor?.name ? uniqueFirstNames([d.donor.name]) : [],
+            ),
+          ),
+        ).sort((a, b) => a.localeCompare(b, 'ro'));
 
   // Direct PDF download — works everywhere, incl. WhatsApp's in-app browser.
   if (req.nextUrl.searchParams.get('format') === 'pdf') {
     try {
-      const pdf = await buildAcatistPdf(names, label);
+      const pdf = await buildAcatistPdf(names, label, tip);
       const slug = (period || 'toti').replace(/[^a-z0-9]/gi, '');
       return new NextResponse(Buffer.from(pdf), {
         status: 200,
         headers: {
           'Content-Type': 'application/pdf',
-          'Content-Disposition': `attachment; filename="Acatist-${slug}.pdf"`,
+          'Content-Disposition': `attachment; filename="${tip === 'adormiti' ? 'Pomelnic-adormiti' : 'Acatist'}-${slug}.pdf"`,
           'Cache-Control': 'no-store',
         },
       });
@@ -72,10 +82,10 @@ export async function GET(req: NextRequest) {
     }
   }
 
-  const pdfUrl = `/api/admin/acatist?period=${encodeURIComponent(period)}${
+  const pdfUrl = `/api/admin/acatist?period=${encodeURIComponent(period)}&tip=${tip}${
     key ? `&key=${encodeURIComponent(key)}` : ''
   }&format=pdf`;
-  const html = buildAcatistHtml(names, label, pdfUrl);
+  const html = buildAcatistHtml(names, label, pdfUrl, tip);
   return new NextResponse(html, {
     status: 200,
     headers: { 'Content-Type': 'text/html; charset=utf-8' },

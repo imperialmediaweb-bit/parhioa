@@ -36,6 +36,7 @@ export default async function MultumimPage({
   let amount: number | null = null;
   let recurring = false;
   let campaign = '';
+  let pomenire: string[] = [];
 
   if (searchParams.session_id && stripe) {
     try {
@@ -43,6 +44,9 @@ export default async function MultumimPage({
       amount = session.amount_total ? session.amount_total / 100 : null;
       recurring = session.metadata?.recurring === 'true';
       campaign = session.metadata?.campaign || '';
+      pomenire = [session.metadata?.pomenireVii, session.metadata?.pomenireAdormiti]
+        .map((x) => (x || '').trim())
+        .filter(Boolean);
     } catch {}
   }
 
@@ -64,6 +68,11 @@ export default async function MultumimPage({
         <p className="font-display text-2xl text-ink mb-4">
           Donația ta de <strong>{amount} RON</strong>
           {recurring && ' lunar'} a fost primită.
+        </p>
+      )}
+      {pomenire.length > 0 && (
+        <p className="mx-auto mb-4 max-w-xl rounded-2xl border border-gold/40 bg-cream-card/60 px-5 py-3 font-serif text-ink">
+          ☩ Vor fi pomeniți la Sfânta Liturghie: <strong className="text-burgundy">{pomenire.join(' · ')}</strong>
         </p>
       )}
       <p className="text-ink-muted text-lg leading-relaxed mb-8">

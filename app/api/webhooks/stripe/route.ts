@@ -92,6 +92,8 @@ async function recordDonation(session: Stripe.Checkout.Session) {
   const isPublic = meta.isPublic !== '0';
   const donorName = (meta.donorName || '').trim() || null;
   const donorPhone = (meta.donorPhone || '').trim() || null;
+  const pomenireVii = (meta.pomenireVii || '').trim() || null;
+  const pomenireAdormiti = (meta.pomenireAdormiti || '').trim() || null;
   const source = (meta.source || '').trim().toLowerCase() || null;
 
   const email = session.customer_details?.email || session.customer_email || null;
@@ -162,6 +164,8 @@ async function recordDonation(session: Stripe.Checkout.Session) {
       recurring,
       status: 'completed',
       isPublic,
+      pomenireVii,
+      pomenireAdormiti,
       donorId,
     },
   });
@@ -256,6 +260,8 @@ async function recordRenewal(invoice: Stripe.Invoice) {
   const isPublic = meta.isPublic !== '0';
   const metaName = (meta.donorName || '').trim() || null;
   const metaPhone = (meta.donorPhone || '').trim() || null;
+  const pomenireVii = (meta.pomenireVii || '').trim() || null;
+  const pomenireAdormiti = (meta.pomenireAdormiti || '').trim() || null;
   const source = (meta.source || '').trim().toLowerCase() || null;
 
   const email =
@@ -290,6 +296,8 @@ async function recordRenewal(invoice: Stripe.Invoice) {
       recurring: true,
       status: 'completed',
       isPublic,
+      pomenireVii,
+      pomenireAdormiti,
       donorId,
     },
   });

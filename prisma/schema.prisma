@@ -162,6 +162,9 @@ model Donation {
   // Per-donation public/anonymous preference. Captured at donation time so
   // changing the flag later doesn't retroactively rewrite older entries.
   isPublic             Boolean  @default(true)
+  // Prenumele scrise de donator pentru pomenire la Sfânta Liturghie.
+  pomenireVii          String?
+  pomenireAdormiti     String?
   donor                Donor?   @relation(fields: [donorId], references: [id])
   donorId              Int?
   createdAt            DateTime @default(now())

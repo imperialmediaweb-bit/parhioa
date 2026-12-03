@@ -57,6 +57,22 @@ export function firstNamesOf(full: string): string[] {
     .filter((n) => n.length > 1);
 }
 
+/**
+ * Prenumele scrise direct de donator („Ion, Maria și Andrei”) → listă curată.
+ * Fiecare nume cu majusculă; despărțite prin virgulă, „și”, punct și virgulă,
+ * rând nou sau spațiu (prenumele se scriu fără nume de familie).
+ */
+export function prenumeDinText(text: string | null | undefined): string[] {
+  if (!text) return [];
+  return text
+    .split(/\s+(?:și|si)\s+|[,;\n/+&]+|\s+/i)
+    .map((w) => w.replace(/[^\p{L}\-']/gu, '').trim())
+    .filter((w) => w.length > 1 && !/^(și|si|pt|pentru|familia|fam)$/i.test(w))
+    .map((w) => w.charAt(0).toLocaleUpperCase('ro-RO') + w.slice(1).toLocaleLowerCase('ro-RO'));
+}
+
+export type TipPomelnic = 'vii' | 'adormiti';
+
 /** Unique, sorted (RO) first names from a list of full names. */
 export function uniqueFirstNames(fullNames: string[]): string[] {
   return Array.from(new Set(fullNames.flatMap((n) => firstNamesOf(n)))).sort((a, b) =>
@@ -81,7 +97,9 @@ export function buildAcatistHtml(
   names: string[],
   periodLabel?: string,
   pdfUrl?: string,
+  tip: TipPomelnic = 'vii',
 ): string {
+  const adormiti = tip === 'adormiti';
   const today = new Date().toLocaleDateString('ro-RO', {
     day: 'numeric',
     month: 'long',
@@ -92,7 +110,7 @@ export function buildAcatistHtml(
 
   return `<!doctype html><html lang="ro"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acatist — Parohia Sf. Cuv. Teodora de la Sihla</title>
+<title>${adormiti ? 'Pomelnic adormiți' : 'Acatist'} — Parohia Sf. Cuv. Teodora de la Sihla</title>
 <style>
   @page { size: A4 portrait; margin: 16mm; }
   * { box-sizing: border-box; }
@@ -127,12 +145,16 @@ export function buildAcatistHtml(
     <div class="head">
       <div class="sitecross">☩</div>
       <img src="${LOGO}" alt="Parohia Sf. Cuv. Teodora de la Sihla" />
-      <h1>Acatist</h1>
-      <p class="forwhom">pentru ctitorii și binefăcătorii bisericii</p>
+      <h1>${adormiti ? 'Pomelnic' : 'Acatist'}</h1>
+      <p class="forwhom">${adormiti ? 'pentru cei adormiți' : 'pentru ctitorii și binefăcătorii bisericii'}</p>
       <p class="sub">Parohia „Sfânta Cuvioasă Teodora de la Sihla" — Botoșani</p>
       ${periodHtml}
     </div>
-    <p class="intro">Pentru sănătatea, mântuirea și binecuvântarea robilor lui Dumnezeu,<br/>ctitori și binefăcători ai sfântului lăcaș:</p>
+    <p class="intro">${
+      adormiti
+        ? 'Pentru odihna sufletelor adormiților robi ai lui Dumnezeu,<br/>pomeniți de ctitorii și binefăcătorii sfântului lăcaș:'
+        : 'Pentru sănătatea, mântuirea și binecuvântarea robilor lui Dumnezeu,<br/>ctitori și binefăcători ai sfântului lăcaș:'
+    }</p>
     ${names.length ? `<ul>${items}</ul>` : '<p class="empty">(încă niciun donator)</p>'}
     <p class="foot">Întocmit automat · ${today} · ${names.length} prenume</p>
   </div>

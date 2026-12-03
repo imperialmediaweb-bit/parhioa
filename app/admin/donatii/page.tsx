@@ -5,6 +5,7 @@ import { AdminGate } from '../admin-gate';
 import Link from 'next/link';
 import { STATUS_LABEL } from '@/lib/firme';
 import { StatusActions } from '../firme/status-actions';
+import { prenumeDinText } from '@/lib/acatist';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Donații' };
@@ -136,10 +137,21 @@ export default async function DonationsAdminPage({
   // for three periods so the priest can read the right one each week/month.
   const paidWithName = donations.filter(
     (d) =>
-      (d.status === 'completed' || d.status === 'self_reported_bank') && d.donor?.name,
+      (d.status === 'completed' || d.status === 'self_reported_bank') &&
+      (d.donor?.name || d.pomenireVii || d.pomenireAdormiti),
   );
+  // Vii: prenumele scrise de donator la pomenire; altfel, prenumele din numele lui.
   const namesFrom = (list: typeof paidWithName) =>
-    Array.from(new Set(list.flatMap((d) => firstNamesOf(d.donor!.name!)))).sort((a, b) =>
+    Array.from(
+      new Set(
+        list.flatMap((d) =>
+          d.pomenireVii ? prenumeDinText(d.pomenireVii) : d.donor?.name ? firstNamesOf(d.donor.name) : [],
+        ),
+      ),
+    ).sort((a, b) => a.localeCompare(b, 'ro'));
+  // Adormiți: doar prenumele scrise de donator pentru cei adormiți.
+  const adormitiFrom = (list: typeof paidWithName) =>
+    Array.from(new Set(list.flatMap((d) => prenumeDinText(d.pomenireAdormiti)))).sort((a, b) =>
       a.localeCompare(b, 'ro'),
     );
   const weekStart = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
@@ -147,6 +159,9 @@ export default async function DonationsAdminPage({
   const pomelnicNames = namesFrom(paidWithName);
   const namesMonth = namesFrom(paidWithName.filter((d) => d.createdAt >= monthStart));
   const namesWeek = namesFrom(paidWithName.filter((d) => d.createdAt >= weekStart));
+  const adormitiAll = adormitiFrom(paidWithName);
+  const adormitiMonth = adormitiFrom(paidWithName.filter((d) => d.createdAt >= monthStart));
+  const adormitiWeek = adormitiFrom(paidWithName.filter((d) => d.createdAt >= weekStart));
   const fmtDay = (d: Date) => d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' });
   const weekLabel = `Săptămâna aceasta · ${fmtDay(weekStart)} – ${fmtDay(now)}`;
   const monthPeriodLabel = `Luna aceasta · ${monthLabel}`;
@@ -330,6 +345,31 @@ export default async function DonationsAdminPage({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold-dark/60 bg-white text-burgundy text-xs font-semibold hover:bg-cream-card transition"
           >
             Toți ({pomelnicNames.length})
+          </a>
+        </div>
+
+        <h2 className="mt-6 font-display text-xl text-burgundy">☩ Pomelnic (pentru cei adormiți)</h2>
+        <p className="text-xs text-ink-soft mt-1 max-w-2xl">
+          Prenumele celor adormiți, scrise de donatori la donație.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <a
+            href={`/api/admin/acatist?period=week&tip=adormiti${acatistKey}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold-dark bg-gradient-to-br from-gold to-gold-dark text-burgundy-dark text-xs font-semibold hover:brightness-105 transition"
+          >
+            ☩ Săptămâna aceasta ({adormitiWeek.length})
+          </a>
+          <a
+            href={`/api/admin/acatist?period=month&tip=adormiti${acatistKey}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold-dark/60 bg-white text-burgundy text-xs font-semibold hover:bg-cream-card transition"
+          >
+            ☩ Luna aceasta ({adormitiMonth.length})
+          </a>
+          <a
+            href={`/api/admin/acatist?period=all&tip=adormiti${acatistKey}`}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gold-dark/60 bg-white text-burgundy text-xs font-semibold hover:bg-cream-card transition"
+          >
+            Toți ({adormitiAll.length})
           </a>
         </div>
       </section>

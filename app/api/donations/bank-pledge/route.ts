@@ -113,6 +113,8 @@ export async function POST(req: NextRequest) {
       ? donorPhoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 20) || null
       : null;
     const isPublic = body.isPublic !== false;
+    const pomenireVii = sanitizeShortText(String(body.pomenireVii || ''), 300) || null;
+    const pomenireAdormiti = sanitizeShortText(String(body.pomenireAdormiti || ''), 300) || null;
     const source =
       (sanitizeShortText(String(body.source || ''), 40) ||
         (req.cookies.get('_fbc')?.value ? 'facebook-ads' : '')).toLowerCase() || null;
@@ -178,6 +180,8 @@ export async function POST(req: NextRequest) {
         recurring: false,
         status: 'self_reported_bank',
         isPublic,
+        pomenireVii,
+        pomenireAdormiti,
         donorId: donor.id,
       },
     });
