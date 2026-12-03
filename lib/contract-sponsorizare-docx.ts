@@ -13,7 +13,13 @@ import {
   TextRun,
   WidthType,
   ShadingType,
+  Header,
+  HorizontalPositionRelativeFrom,
+  VerticalPositionRelativeFrom,
+  TextWrappingType,
 } from 'docx';
+import { readFileSync } from 'fs';
+import path from 'path';
 import { formatData, formatLei, adresaFirma, type ContractData } from './contract-sponsorizare-pdf';
 
 /*
@@ -267,7 +273,28 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
     signTable,
   ];
 
-  const pageBorder = { style: BorderStyle.DOUBLE, size: 12, color: GOLD, space: 22 };
+  // chenarul din PDF (brâu cu romburi, rozete, cruci) ca fundal pe fiecare pagină
+  const chenar = readFileSync(path.join(process.cwd(), 'assets', 'contract', 'chenar-a4.png'));
+  const fundal = new Header({
+    children: [
+      new Paragraph({
+        children: [
+          new ImageRun({
+            type: 'png',
+            data: chenar,
+            transformation: { width: 794, height: 1123 },
+            floating: {
+              horizontalPosition: { relative: HorizontalPositionRelativeFrom.PAGE, offset: 0 },
+              verticalPosition: { relative: VerticalPositionRelativeFrom.PAGE, offset: 0 },
+              behindDocument: true,
+              allowOverlap: true,
+              wrap: { type: TextWrappingType.NONE },
+            },
+          }),
+        ],
+      }),
+    ],
+  });
   const doc = new Document({
     creator: 'Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani',
     title: `Contract de sponsorizare nr. ${d.nr}`,
@@ -276,16 +303,12 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
       {
         properties: {
           page: {
-            margin: { top: 850, bottom: 800, left: 1100, right: 1100 },
-            borders: {
-              pageBorders: { display: 'allPages' as any, offsetFrom: 'page' as any },
-              pageBorderTop: { ...pageBorder, space: 24 },
-              pageBorderBottom: { ...pageBorder, space: 24 },
-              pageBorderLeft: { ...pageBorder, space: 24 },
-              pageBorderRight: { ...pageBorder, space: 24 },
-            },
+            size: { width: 11906, height: 16838 },
+            // textul stă în interiorul chenarului
+            margin: { top: 1250, bottom: 1450, left: 1380, right: 1380, header: 0, footer: 950 },
           },
         },
+        headers: { default: fundal },
         footers: {
           default: new Footer({
             children: [

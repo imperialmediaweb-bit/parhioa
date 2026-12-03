@@ -619,3 +619,11 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   footer(p2, f, 2);
   return doc.save();
 }
+
+/** Doar chenarul (fără text) — folosit ca fundal pentru varianta Word. */
+export async function buildFrameOnlyPdf(): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  const page = doc.addPage([W, H]);
+  frame(page);
+  return doc.save();
+}
