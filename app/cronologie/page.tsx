@@ -1,4 +1,5 @@
 import { Hero } from '@/components/site/hero';
+import { Brau } from '@/components/site/brau';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
 import {
@@ -101,6 +102,7 @@ export default function CronologiePage() {
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl leading-tight">
               Fiecare pas, <em className="italic text-burgundy">o binecuvântare</em>
             </h2>
+            <Brau className="mt-5" />
             <p className="text-ink-muted mt-5 font-serif italic text-[17px]">
               Aici se arată drumul către zidirea Casei Domnului: de la curățirea locului, prin
               osteneală și rugăciune, până la vremea binecuvântată a ridicării sfântului lăcaș.

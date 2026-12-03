@@ -74,6 +74,12 @@ export default async function ContractFirmaPage({
               >
                 <Download className="h-5 w-5" /> Descarcă contractul (PDF)
               </a>
+              <a
+                href={`/api/firme/contract/${c.token}/docx`}
+                className="mt-2.5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-gold/50 bg-white px-6 text-sm font-semibold text-navy transition hover:bg-cream-card"
+              >
+                <FileText className="h-4 w-4" /> Descarcă în Word (de modificat)
+              </a>
 
               <p className="mt-8 flex items-center gap-2 font-display text-xl text-navy">
                 <Landmark className="h-5 w-5 text-burgundy" /> Virați suma

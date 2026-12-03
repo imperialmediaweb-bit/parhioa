@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Brau } from '@/components/site/brau';
 import dynamic from 'next/dynamic';
 import { prisma } from '@/lib/prisma';
 import { getImages } from '@/lib/images';
@@ -462,6 +463,7 @@ export default async function HomePage() {
             <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
               Zidim credința, slujim cu <em className="italic text-burgundy">dragoste</em>, trăim în rugăciune
             </h2>
+            <Brau className="mt-5" />
           </div>
         </FadeIn>
 
@@ -555,6 +557,7 @@ export default async function HomePage() {
             <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
               Pași spre <em className="italic text-burgundy">Hristos</em>
             </h2>
+            <Brau className="mt-5" />
             <p className="text-ink-muted mt-4 text-[17px]">
               Sfintele Liturghii, icoanele, lumânările aprinse și clipele de pelerinaj sunt firele
               vii ale comunității noastre.
@@ -662,6 +665,7 @@ export default async function HomePage() {
                 <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                   Clipe din <em className="italic text-burgundy">viața parohiei</em>
                 </h2>
+                <Brau className="mt-5" />
                 <p className="text-ink-muted mt-4 font-serif italic">
                   Vezi imagini și momente filmate din comunitatea noastră.
                 </p>
@@ -703,6 +707,7 @@ export default async function HomePage() {
               <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                 Mărturii ale <em className="italic text-burgundy">comunității</em>
               </h2>
+              <Brau className="mt-5" />
               <p className="font-serif italic text-ink-muted mt-3">
                 Glasul celor ce zidesc împreună, despre credință, rugăciune și nădejde.
               </p>
@@ -724,6 +729,7 @@ export default async function HomePage() {
             <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
               Fii alături de parohie cu <em className="italic text-burgundy">rugăciunea și darul</em>
             </h2>
+            <Brau className="mt-5" />
             <p className="text-ink-muted mt-5 text-[17px] max-w-2xl mx-auto">
               Parohia „Sfânta Cuvioasă Teodora de la Sihla" se zidește cu nădejde – în piatră și în
               suflete. Orice jertfă adusă, fie prin donații, redirecționarea impozitului sau

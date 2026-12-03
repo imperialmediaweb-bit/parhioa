@@ -21,7 +21,7 @@ import { CopyButton } from '@/components/site/copy-button';
 import { Faq } from '@/components/site/faq';
 import { ContractForm } from '@/components/firme/contract-form';
 import { FiscalCalculator } from '@/components/firme/fiscal-calculator';
-import { Brau } from '@/components/firme/brau';
+import { Brau } from '@/components/site/brau';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -329,6 +329,11 @@ export default function FirmePage() {
                 className="mt-6 w-full max-w-sm rotate-[-2deg] rounded-xl border border-gold/40 shadow-[0_30px_60px_-30px_rgba(101,26,20,0.6)]"
                 loading="lazy"
               />
+              <div className="mt-5 flex flex-wrap gap-2 text-sm">
+                <span className="self-center text-ink-muted">Contractul gol, de completat de mână:</span>
+                <a href="/api/firme/model?format=pdf" className="rounded-full border border-gold/50 bg-white px-4 py-1.5 font-semibold text-navy hover:bg-cream-card">PDF</a>
+                <a href="/api/firme/model?format=docx" className="rounded-full border border-gold/50 bg-white px-4 py-1.5 font-semibold text-navy hover:bg-cream-card">Word</a>
+              </div>
               <div className="mt-6 rounded-2xl border border-gold/35 bg-cream-card/60 p-4">
                 <p className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">IBAN · CEC Bank</p>
                 <div className="mt-1 flex flex-wrap items-center gap-3">

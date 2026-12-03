@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { Brau } from '@/components/site/brau';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { Hero } from '@/components/site/hero';
@@ -151,6 +152,7 @@ export default async function DonationCampaignPage({
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">
               Pune și tu o cărămidă
             </h2>
+            <Brau className="mt-5" />
           </div>
         </FadeIn>
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 max-w-6xl mx-auto">
@@ -300,6 +302,7 @@ export default async function DonationCampaignPage({
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">
                 {isConstruction ? 'Biserica se ridică, bucată cu bucată' : 'Lumina se ridică odată cu noi'}
               </h2>
+              <Brau className="mt-5" />
               <p className="text-ink-muted mt-3 max-w-2xl mx-auto leading-relaxed">
                 {isConstruction
                   ? 'Cu fiecare dar, se ridică mai mult din casa Domnului. Așa am ajuns până acum:'

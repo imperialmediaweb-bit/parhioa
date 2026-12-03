@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Brau } from '@/components/site/brau';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
@@ -199,6 +200,7 @@ export default async function DesprePage() {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight mb-5">
               Împreună slujitori întru <em className="italic text-burgundy">Hristos</em>
             </h2>
+            <Brau className="mt-5" />
             <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
               Sub acoperământul Cuvioasei Teodora, dorim să clădim nu doar o biserică, ci o obște
               a dragostei, a milosteniei și a viețuirii întru Hristos. Ne dorim ca acest loc să fie

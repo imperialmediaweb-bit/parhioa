@@ -123,7 +123,10 @@ export default async function AdminFirmePage({ searchParams }: { searchParams: {
               <div className="mt-3 flex flex-col gap-3 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-wrap gap-2 text-sm">
                   <a href={`/api/admin/firme/${c.id}/pdf${kq}`} target="_blank" className="rounded-full bg-cream-card px-3 py-1 text-navy ring-1 ring-gold/40 hover:bg-cream-deep">
-                    📄 Contract generat
+                    📄 Contract PDF
+                  </a>
+                  <a href={`/api/admin/firme/${c.id}/docx${kq}`} className="rounded-full bg-cream-card px-3 py-1 text-navy ring-1 ring-gold/40 hover:bg-cream-deep">
+                    📝 Word
                   </a>
                   {c.signedFile ? (
                     <a href={`/api/admin/firme/${c.id}/semnat${kq}`} target="_blank" className="rounded-full bg-emerald-50 px-3 py-1 text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100">

@@ -8,7 +8,6 @@ import { SectionEyebrow } from '@/components/site/section-eyebrow';
  * „Pentru firme: deveniți ctitori” — sponsorizare din impozitul pe profit.
  * Textul urmează anunțul părintelui paroh (Facebook, decembrie 2026).
  */
-const CONTRACT_URL = 'https://drive.google.com/file/d/1oNI_QTgD71kQqeNXw9aV7IoTneu1vd5W/view';
 const IBAN = 'RO13CECEB00030RON2913441';
 
 const STEPS = [
@@ -82,12 +81,16 @@ export function SponsorizareFirme() {
                   <Building2 className="h-4 w-4" /> Contractul completat automat (CUI)
                 </a>
                 <a
-                  href={CONTRACT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="/api/firme/model?format=pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
                 >
-                  Contractul gol (PDF)
+                  Contract gol: PDF
+                </a>
+                <a
+                  href="/api/firme/model?format=docx"
+                  className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
+                >
+                  Word
                 </a>
               </div>
             </div>

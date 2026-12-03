@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Brau } from '@/components/site/brau';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
@@ -170,6 +171,7 @@ export default async function MisiunePage() {
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
                 Voluntariat, ajutor, <em className="italic text-burgundy">participare</em>
               </h2>
+              <Brau className="mt-5" />
               <p className="text-ink-muted mt-4 text-[17px]">
                 Nu doar donațiile financiare contează. Poți contribui cu timp, pricepere sau simplă
                 prezență. A te implica înseamnă a pune o cărămidă la zidirea unei lumi mai bune întru
@@ -222,12 +224,13 @@ export default async function MisiunePage() {
           <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight mb-5 max-w-2xl mx-auto">
             Completează contractul de <em className="italic text-burgundy">sponsorizare</em>
           </h2>
+          <Brau className="mt-5" />
           <p className="text-ink-muted leading-relaxed text-[17px] max-w-2xl mx-auto mb-8">
             Firmele pot susține parohia fără niciun cost, redirecționând 20% din impozitul pe profit.
             Ajută la construirea bisericii și la sprijinirea familiilor în nevoie. E simplu. E legal.
             E cu rost.
           </p>
-          <Link href="/contact"><Button size="lg">Cere detalii pentru firma ta</Button></Link>
+          <Link href="/firme"><Button size="lg">Completează contractul pentru firma ta</Button></Link>
         </FadeIn>
       </section>
     </>

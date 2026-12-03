@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Brau } from '@/components/site/brau';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
@@ -122,6 +123,7 @@ export default async function Redirect35Page() {
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight mb-6">
               Cum și de ce să faci asta?
             </h2>
+            <Brau className="mt-5" />
             <div className="space-y-4 text-ink-muted text-[17px] leading-relaxed text-left">
               <p>
                 Redirecționează 3,5% din impozitul pe venit către Parohia Sfânta Cuvioasă Teodora de
@@ -325,6 +327,7 @@ export default async function Redirect35Page() {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-center mb-3">
               Datele Parohiei Sfânta Cuvioasă Teodora de la Sihla
             </h2>
+            <Brau className="mt-5" />
             <p className="text-center text-ink-muted max-w-2xl mx-auto mb-10">
               Parohia noastră este înregistrată oficial și are toate documentele necesare pentru a
               putea primi redirecționarea celor 3,5% din impozitul pe venit. Iată informațiile complete:

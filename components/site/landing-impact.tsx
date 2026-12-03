@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Brau } from '@/components/site/brau';
 import { BrickWall, Package, Hammer, Blocks, TreePine, AppWindow } from 'lucide-react';
 import { FadeIn } from '@/components/magicui/fade-in';
 import { SectionEyebrow } from './section-eyebrow';
@@ -27,6 +28,7 @@ export function LandingImpact() {
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">
               Ce <em className="italic">zidești</em> cu darul tău
             </h2>
+            <Brau className="mt-5" />
             <p className="text-ink-muted mt-3 max-w-2xl mx-auto leading-relaxed">
               Fiecare sumă are un chip: o cărămidă, o grindă, o fereastră. Alege cât dăruiești —
               restul îl zidim împreună.

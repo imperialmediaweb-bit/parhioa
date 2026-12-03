@@ -1,0 +1,297 @@
+import {
+  AlignmentType,
+  BorderStyle,
+  Document,
+  Footer,
+  ImageRun,
+  Packer,
+  PageNumber,
+  Paragraph,
+  Table,
+  TableCell,
+  TableRow,
+  TextRun,
+  WidthType,
+} from 'docx';
+import { formatData, formatLei, type ContractData } from './contract-sponsorizare-pdf';
+
+/*
+ * Același contract de sponsorizare, ca document Word (.docx), de completat
+ * sau modificat de mână dacă e nevoie. Text identic cu PDF-ul, fonturile
+ * bisericești încorporate, chenar auriu dublu pe pagină, brâu cu romburi.
+ */
+
+const LOGO_URL =
+  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const BURG = '661712';
+const GOLD = 'B8914F';
+const INK = '2A1C17';
+// Georgia există pe orice Windows/Mac — Word-ul arată la fel peste tot.
+const BODY = 'Georgia';
+const HEAD = 'Georgia';
+const DOTS = '..............................';
+
+const t = (text: string, o: Partial<{ bold: boolean; italics: boolean; color: string; size: number; font: string }> = {}) =>
+  new TextRun({ text, font: o.font || BODY, size: o.size ?? 23, bold: o.bold, italics: o.italics, color: o.color || INK });
+
+/** Valoare completată: îngroșată, burgundy, subliniată; lipsă → linie punctată. */
+const v = (text: string) =>
+  text.trim()
+    ? new TextRun({ text: text.trim(), font: BODY, size: 23, bold: true, color: BURG, underline: { color: GOLD } })
+    : new TextRun({ text: DOTS, font: BODY, size: 23, color: INK });
+
+const para = (children: TextRun[], o: { indent?: number; first?: number; after?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType] } = {}) =>
+  new Paragraph({
+    children,
+    alignment: o.align ?? AlignmentType.JUSTIFIED,
+    spacing: { after: o.after ?? 120, line: 300 },
+    indent: { left: o.indent ?? 0, firstLine: o.first ?? 0 },
+  });
+
+/** Paragraf cu inițială mare, roșie (ca în cărțile de slujbă). */
+const dropPara = (first: string, rest: TextRun[]) =>
+  new Paragraph({
+    alignment: AlignmentType.JUSTIFIED,
+    spacing: { after: 160, line: 300 },
+    children: [new TextRun({ text: first, font: HEAD, size: 50, color: BURG, bold: true }), ...rest],
+  });
+
+const sectionTitle = (text: string) =>
+  new Paragraph({
+    spacing: { before: 200, after: 100 },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: 'E3CFA4', space: 2 } },
+    children: [new TextRun({ text, font: HEAD, size: 23, color: BURG, bold: true, characterSpacing: 20 })],
+  });
+
+/** Brâul cu romburi, din caractere (burgundy și auriu alternând). */
+const brau = (n = 15) => {
+  const runs: TextRun[] = [];
+  for (let i = 0; i < n; i++) {
+    runs.push(new TextRun({ text: i % 2 === 0 ? '◆' : '◇', color: i % 2 === 0 ? BURG : GOLD, size: 18, font: 'Segoe UI Symbol' }));
+    if (i < n - 1) runs.push(new TextRun({ text: ' ', size: 18 }));
+  }
+  return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 160 }, children: runs });
+};
+
+const center = (children: TextRun[], after = 60) =>
+  new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after }, children });
+
+export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buffer> {
+  const F = d.firma;
+  const suma = d.suma > 0 ? formatLei(d.suma) : '';
+  const dataStr = formatData(d.data);
+
+  let logo: Buffer | null = null;
+  try {
+    const res = await fetch(LOGO_URL);
+    if (res.ok) logo = Buffer.from(await res.arrayBuffer());
+  } catch {}
+
+  const header: Paragraph[] = [];
+  if (logo) {
+    header.push(
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { after: 80 },
+        children: [new ImageRun({ type: 'png', data: logo, transformation: { width: 92, height: 92 } })],
+      }),
+    );
+  }
+  header.push(
+    center([t('PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA” – BOTOȘANI', { font: HEAD, size: 18, color: BURG })], 40),
+    center([new TextRun({ text: '———  ◆  ———', color: GOLD, size: 18, font: 'Segoe UI Symbol' })], 40),
+    center([new TextRun({ text: 'CONTRACT DE SPONSORIZARE', font: HEAD, size: 38, color: BURG, characterSpacing: 60 })], 20),
+    center([t(`Nr. ${d.nr} din ${dataStr}`, { italics: true, size: 26 })], 0),
+    brau(19),
+  );
+
+  const signTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    },
+    rows: [
+      new TableRow({
+        children: [
+          new TableCell({
+            width: { size: 50, type: WidthType.PERCENTAGE },
+            children: [
+              center([t('SPONSOR,', { font: HEAD, size: 24, color: BURG })]),
+              center([F.denumire ? v(F.denumire) : t(DOTS)]),
+              center([t(F.reprezentant ? `prin ${F.reprezentant}` : '', { size: 21 })], 200),
+            ],
+          }),
+          new TableCell({
+            width: { size: 50, type: WidthType.PERCENTAGE },
+            children: [
+              center([t('BENEFICIAR,', { font: HEAD, size: 24, color: BURG })]),
+              center([t('PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI', { size: 19 })]),
+              center([t('PR. AILENEI CĂTĂLIN', { size: 20 })], 200),
+            ],
+          }),
+        ],
+      }),
+      new TableRow({
+        height: { value: 1700, rule: 'atLeast' as any },
+        children: [0, 1].map(
+          () =>
+            new TableCell({
+              margins: { top: 100, bottom: 100, left: 200, right: 200 },
+              borders: {
+                top: { style: BorderStyle.DASHED, size: 6, color: GOLD },
+                bottom: { style: BorderStyle.DASHED, size: 6, color: GOLD },
+                left: { style: BorderStyle.DASHED, size: 6, color: GOLD },
+                right: { style: BorderStyle.DASHED, size: 6, color: GOLD },
+              },
+              children: [
+                new Paragraph({ spacing: { before: 1200 } }),
+                center([t('semnătura și ștampila', { italics: true, color: GOLD, size: 20 })]),
+              ],
+            }),
+        ),
+      }),
+    ],
+  });
+
+  const body: (Paragraph | Table)[] = [
+    sectionTitle('I. PĂRȚILE CONTRACTANTE:'),
+    para([t('Între:')], { indent: 280 }),
+    para(
+      [
+        t(
+          '1. PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI, situată în str. Pacea, nr. 45B, mun. Botoșani, județ Botoșani, cod de înregistrare fiscală (C.I.F.): 48801453, având contul bancar: RO13CECEB00030RON2913441, deschis la CEC Bank, e-mail: parohiasfantateodora@gmail.com, reprezentată legal prin pr. Ailenei Cătălin (paroh), numită în continuare BENEFICIAR,',
+        ),
+      ],
+      { indent: 200 },
+    ),
+    para([t('și')], { indent: 280 }),
+    para(
+      [
+        t('2. '),
+        v(F.denumire),
+        t(', situată în localitatea '),
+        v(F.localitate + (F.judet ? `, jud. ${F.judet}` : '')),
+        t(', Strada '),
+        v(F.strada),
+        t(', nr. '),
+        v(F.numar),
+        t(', înregistrată la Registrul Comerțului cu nr. '),
+        v(F.regCom),
+        t(', cod de înregistrare fiscală (C.I.F.): '),
+        v(F.cif),
+        t(', având contul bancar: '),
+        v(F.iban),
+        t(', deschis la '),
+        v(F.banca),
+        t(', e-mail: '),
+        v(F.email),
+        t(', reprezentată legal prin '),
+        v(F.reprezentant + (F.reprezentant && F.functie ? ` (${F.functie})` : '')),
+        t(', numită în continuare SPONSOR.'),
+      ],
+      { indent: 200 },
+    ),
+    sectionTitle('II. OBIECTUL CONTRACTULUI:'),
+    dropPara('P', [
+      t('rezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de '),
+      v(suma),
+      t(
+        ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
+      ),
+    ]),
+    sectionTitle('III. DURATA CONTRACTULUI:'),
+    dropPara('P', [t('rezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.')]),
+    sectionTitle('IV. OBLIGAȚIILE PĂRȚILOR:'),
+    para([t('a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de '), v(suma), t('.')], { indent: 200 }),
+    para(
+      [
+        t(
+          'b. BENEFICIARUL va prezenta SPONSORULUI un raport de activitate și/sau documente justificative referitoare la obiectul contractului, în termen de 30 de zile de la utilizarea sumei ce face obiectul sponsorizării.',
+        ),
+      ],
+      { indent: 200 },
+    ),
+    para(
+      [
+        t(
+          'c. BENEFICIARUL se obligă să facă public sponsorizarea, prin orice formă legală, enoriașilor și locuitorilor municipiului Botoșani, precum și prin alte mijloace oficiale de promovare ale parohiei (rețele de socializare).',
+        ),
+      ],
+      { indent: 200 },
+    ),
+    para(
+      [
+        t(
+          'd. BENEFICIARUL se angajează să folosească sprijinul financiar obținut în activitățile religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
+        ),
+      ],
+      { indent: 200 },
+    ),
+    para([t('e. Contractul de față întră în vigoare din momentul semnării celor în drept.')], { indent: 200 }),
+    para(
+      [
+        t(
+          'f. Sponsorizarea se face în temeiul Legii nr. 32/1994 și a Instrucțiunilor pentru aplicare aprobate de Ministerul Finanțelor prin ordinal nr. 994/1994, precum şi cu prevederile Legii nr. 571/2003 cu modificările și completările la zi (Codul Fiscal în vigoare).',
+        ),
+      ],
+      { indent: 200 },
+    ),
+    para(
+      [
+        t(
+          'g. Ambele părți contractante (SPONSOR și BENEFICIAR) sunt obligate să consemneze în evidențele lor contabile suma de bani ce formează obiectul prezentului contract.',
+        ),
+      ],
+      { indent: 200 },
+    ),
+    dropPara('P', [
+      t('rezentul contract de sponsorizare a fost încheiat astăzi, '),
+      v(dataStr),
+      t(', în două exemplare, câte unul pentru fiecare parte.'),
+    ]),
+    brau(25),
+    signTable,
+  ];
+
+  const pageBorder = { style: BorderStyle.DOUBLE, size: 12, color: GOLD, space: 22 };
+  const doc = new Document({
+    creator: 'Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani',
+    title: `Contract de sponsorizare nr. ${d.nr}`,
+    styles: { default: { document: { run: { font: BODY, size: 23, color: INK } } } },
+    sections: [
+      {
+        properties: {
+          page: {
+            margin: { top: 1000, bottom: 1000, left: 1150, right: 1150 },
+            borders: {
+              pageBorders: { display: 'allPages' as any, offsetFrom: 'page' as any },
+              pageBorderTop: { ...pageBorder, space: 24 },
+              pageBorderBottom: { ...pageBorder, space: 24 },
+              pageBorderLeft: { ...pageBorder, space: 24 },
+              pageBorderRight: { ...pageBorder, space: 24 },
+            },
+          },
+        },
+        footers: {
+          default: new Footer({
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                children: [
+                  new TextRun({ children: ['Pagina ', PageNumber.CURRENT, ' din ', PageNumber.TOTAL_PAGES], font: HEAD, size: 17, color: GOLD }),
+                ],
+              }),
+            ],
+          }),
+        },
+        children: [...header, ...body],
+      },
+    ],
+  });
+  return Packer.toBuffer(doc);
+}

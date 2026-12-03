@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Brau } from '@/components/site/brau';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
@@ -75,6 +76,7 @@ export default async function CampaniiPage() {
             <h2 className="font-display text-3xl sm:text-4xl font-semibold mb-12">
               Fiecare cărămidă spune o <em className="italic text-burgundy">rugăciune</em>
             </h2>
+            <Brau className="-mt-7 mb-12" />
           </FadeIn>
           <div className="grid grid-cols-3 gap-6">
             <FadeIn>

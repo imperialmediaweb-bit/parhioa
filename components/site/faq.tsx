@@ -1,4 +1,5 @@
 import { JsonLd } from './jsonld';
+import { Brau } from '@/components/site/brau';
 import { faqPageJsonLd } from '@/lib/jsonld';
 import { SectionEyebrow } from './section-eyebrow';
 
@@ -25,6 +26,7 @@ export function Faq({
         <div className="text-center mb-8">
           <SectionEyebrow align="center">{eyebrow}</SectionEyebrow>
           <h2 className="font-display text-3xl sm:text-4xl text-burgundy">{title}</h2>
+          <Brau className="mt-5" />
         </div>
         <div className="divide-y divide-gold/25 rounded-3xl border border-gold/30 bg-cream-card/40 px-5 sm:px-7">
           {items.map((it) => (
