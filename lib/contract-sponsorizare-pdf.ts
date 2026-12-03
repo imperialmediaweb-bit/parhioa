@@ -39,6 +39,8 @@ export type ContractFirma = {
 };
 
 export type ContractData = {
+  /** contract gol, de completat de mână (fără dată și număr tipărite) */
+  gol?: boolean;
   nr: string;
   data: Date;
   suma: number;
@@ -55,7 +57,7 @@ export function formatData(d: Date): string {
 }
 
 type Fonts = { reg: PDFFont; bold: PDFFont; ital: PDFFont; cz: PDFFont; czb: PDFFont; corm: PDFFont };
-type Run = { t: string; v?: boolean }; // v = valoare completată
+type Run = { t: string; v?: boolean; n?: number }; // v = valoare completată; n = lungimea liniei punctate dacă lipsește
 
 // ── Ornamente ───────────────────────────────────────────────────────────────
 /** Cruce ortodoxă cu trei brațe (centrată în x,y). */
@@ -238,10 +240,13 @@ function layoutParagraph(
     capW = drop.widthOfTextAtSize(ch, cs) + 3;
   }
   const ind = (li: number) => (li < 2 && capW ? indent + capW : li === 0 ? indent : 0);
+  // unde se completează de mână: rânduri mai aerisite, să încapă scrisul cu pixul
+  const hasBlank = runs.some((r) => r.v && !r.t.trim());
+  const step = hasBlank ? lead * 2.1 : lead;
   type Word = { t: string; v: boolean; w: number; font: PDFFont };
   const words: Word[] = [];
   for (const r of runs) {
-    const text = r.v ? (r.t.trim() ? r.t.trim() : DOTS) : r.t;
+    const text = r.v ? (r.t.trim() ? r.t.trim() : '.'.repeat(r.n ?? 30)) : r.t;
     const font = r.v && r.t.trim() ? f.bold : f.reg;
     const parts = text.split(/(\s+)/).filter((p) => p.length);
     for (const p of parts) {
@@ -304,7 +309,7 @@ function layoutParagraph(
       }
       cx += gap;
     }
-    y -= lead;
+    y -= step;
   });
   return y;
 }
@@ -344,7 +349,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
 
   const F = d.firma;
   const suma = d.suma > 0 ? formatLei(d.suma) : '';
-  const dataStr = formatData(d.data);
+  const dataStr = d.gol ? '' : formatData(d.data);
   const X = 66;
   const MAXW = W - 2 * X;
   const SZ = 11.2;
@@ -369,7 +374,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   y -= 34;
   center(p1, 'CONTRACT DE SPONSORIZARE', y, f.czb, 21, BURGUNDY, 1.2);
   y -= 22;
-  center(p1, `Nr. ${d.nr} din ${dataStr}`, y, f.corm, 14, INK);
+  center(p1, d.gol ? 'Nr. ............ din ............................' : `Nr. ${d.nr} din ${dataStr}`, y, f.corm, 14, INK);
   y -= 22;
   brau(p1, W / 2, y, 250);
   y -= 26;
@@ -397,25 +402,27 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     p1,
     [
       { t: '2. ' },
-      { t: F.denumire, v: true },
+      { t: F.denumire, v: true, n: 70 },
       { t: ', situată în localitatea ' },
-      { t: F.localitate + (F.judet ? `, jud. ${F.judet}` : ''), v: true },
+      { t: F.localitate, v: true, n: 34 },
+      { t: ', județul ' },
+      { t: F.judet || '', v: true, n: 26 },
       { t: ', Strada ' },
-      { t: F.strada, v: true },
+      { t: F.strada, v: true, n: 50 },
       { t: ', nr. ' },
-      { t: F.numar, v: true },
+      { t: F.numar, v: true, n: 12 },
       { t: ', înregistrată la Registrul Comerțului cu nr. ' },
-      { t: F.regCom, v: true },
+      { t: F.regCom, v: true, n: 40 },
       { t: ', cod de înregistrare fiscală (C.I.F.): ' },
-      { t: F.cif, v: true },
+      { t: F.cif, v: true, n: 34 },
       { t: ', având contul bancar: ' },
-      { t: F.iban, v: true },
+      { t: F.iban, v: true, n: 70 },
       { t: ', deschis la ' },
-      { t: F.banca, v: true },
+      { t: F.banca, v: true, n: 40 },
       { t: ', e-mail: ' },
-      { t: F.email, v: true },
+      { t: F.email, v: true, n: 50 },
       { t: ', reprezentată legal prin ' },
-      { t: F.reprezentant + (F.reprezentant && F.functie ? ` (${F.functie})` : ''), v: true },
+      { t: F.reprezentant + (F.reprezentant && F.functie ? ` (${F.functie})` : ''), v: true, n: 60 },
       { t: ', numită în continuare SPONSOR.' },
     ],
     f,
@@ -432,7 +439,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     p1,
     [
       { t: 'Prezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de ' },
-      { t: suma, v: true },
+      { t: suma, v: true, n: 40 },
       { t: ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.' },
     ],
     f,
@@ -446,32 +453,41 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   );
   y -= 14;
 
-  y = sectionTitle(p1, 'III. DURATA CONTRACTULUI:', f, X, y);
-  y = layoutParagraph(
-    p1,
-    [{ t: 'Prezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.' }],
-    f,
-    X,
-    y,
-    MAXW,
-    SZ,
-    LEAD,
-    0,
-    f.cz,
-  );
-  y -= 14;
+  const sectionIII = (pg: PDFPage, yy: number) => {
+    yy = sectionTitle(pg, 'III. DURATA CONTRACTULUI:', f, X, yy);
+    yy = layoutParagraph(
+      pg,
+      [{ t: 'Prezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.' }],
+      f,
+      X,
+      yy,
+      MAXW,
+      SZ,
+      LEAD,
+      0,
+      f.cz,
+    );
+    return yy - 14;
+  };
+  const iiiOnP1 = y > 210;
+  if (iiiOnP1) y = sectionIII(p1, y);
 
-  y = sectionTitle(p1, 'IV. OBLIGAȚIILE PĂRȚILOR:', f, X, y);
-  y = layoutParagraph(
-    p1,
-    [{ t: 'a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de ' }, { t: suma, v: true }, { t: '.' }],
-    f,
-    X + 10,
-    y,
-    MAXW - 10,
-    SZ,
-    LEAD,
-  );
+  const sectionIV = (pg: PDFPage, yy: number) => {
+    yy = sectionTitle(pg, 'IV. OBLIGAȚIILE PĂRȚILOR:', f, X, yy);
+    return layoutParagraph(
+      pg,
+      [{ t: 'a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de ' }, { t: suma, v: true, n: 22 }, { t: '.' }],
+      f,
+      X + 10,
+      yy,
+      MAXW - 10,
+      SZ,
+      LEAD,
+    );
+  };
+  // dacă nu mai e loc pe pagina 1 (contract de completat de mână), capitolul IV trece pe pagina 2
+  const ivOnP1 = iiiOnP1 && y > 150;
+  if (ivOnP1) y = sectionIV(p1, y);
   footer(p1, f, 1);
 
   // ── Pagina 2 ──
@@ -484,6 +500,11 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   y -= 18;
   brau(p2, W / 2, y, 170, 2.8);
   y -= 24;
+  if (!iiiOnP1) y = sectionIII(p2, y);
+  if (!ivOnP1) {
+    y = sectionIV(p2, y);
+    y -= 6;
+  }
   const items: Run[][] = [
     [{ t: 'b. BENEFICIARUL va prezenta SPONSORULUI un raport de activitate și/sau documente justificative referitoare la obiectul contractului, în termen de 30 de zile de la utilizarea sumei ce face obiectul sponsorizării.' }],
     [{ t: 'c. BENEFICIARUL se obligă să facă public sponsorizarea, prin orice formă legală, enoriașilor și locuitorilor municipiului Botoșani, precum și prin alte mijloace oficiale de promovare ale parohiei (rețele de socializare).' }],
@@ -501,7 +522,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     p2,
     [
       { t: 'Prezentul contract de sponsorizare a fost încheiat astăzi, ' },
-      { t: dataStr, v: true },
+      { t: dataStr, v: true, n: 34 },
       { t: ', în două exemplare, câte unul pentru fiecare parte.' },
     ],
     f,
@@ -513,16 +534,16 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     0,
     f.cz,
   );
-  y -= 22;
+  y -= d.gol ? 10 : 22;
   brau(p2, W / 2, y, 300, 3);
-  y -= 30;
+  y -= d.gol ? 22 : 30;
 
   // semnături
   const colW = (MAXW - 30) / 2;
   const cols = [X, X + colW + 30];
   const heads = ['SPONSOR,', 'BENEFICIAR,'];
   const names = [
-    [F.denumire || DOTS, F.reprezentant ? `prin ${F.reprezentant}` : ''],
+    [F.denumire || '.'.repeat(44), F.reprezentant ? `prin ${F.reprezentant}` : `prin ${'.'.repeat(36)}`],
     ['PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI', 'PR. AILENEI CĂTĂLIN'],
   ];
   const boxTops: number[] = [];
@@ -550,7 +571,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
       for (const r of rows) {
         const rw = fnt.widthOfTextAtSize(r, size);
         p2.drawText(r, { x: mid - rw / 2, y: yy, size, font: fnt, color: i === 0 && ln === F.denumire ? VALUE : INK });
-        yy -= 13;
+        yy -= d.gol && i === 0 ? 22 : 13;
       }
     }
     boxTops.push(yy);
@@ -559,7 +580,8 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   const top = Math.min(...boxTops) - 8;
   cols.forEach((cx) => {
     const mid = cx + colW / 2;
-    const bx = cx + 8, bw = colW - 16, bh = 96, by = top - bh;
+    // caseta se micșorează dacă pagina e plină (contract de completat de mână)
+    const bx = cx + 8, bw = colW - 16, bh = Math.max(60, Math.min(96, top - 74)), by = top - bh;
     p2.drawRectangle({ x: bx, y: by, width: bw, height: bh, borderColor: GOLD, borderWidth: 0.8, borderDashArray: [3, 3] });
     const lab = 'semnătura și ștampila';
     const lw2 = f.corm.widthOfTextAtSize(lab, 11);

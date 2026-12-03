@@ -6,6 +6,7 @@ export const runtime = 'nodejs';
 export const revalidate = 86400;
 
 const GOL: ContractData = {
+  gol: true,
   nr: '........',
   data: new Date(),
   suma: 0,
