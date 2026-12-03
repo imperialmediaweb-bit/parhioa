@@ -47,6 +47,21 @@ export type ContractData = {
   firma: ContractFirma;
 };
 
+/** Titlu: „BOTOȘANI” → „Botoșani”. */
+function titlu(x: string): string {
+  return x.toLowerCase().replace(/(^|[\s\-.])(\p{L})/gu, (_m, a, b) => a + b.toUpperCase());
+}
+
+/** Adresa firmei scrisă ca la parohie: „str. X, nr. Y, Localitate, județ Z”. */
+export function adresaFirma(F: ContractFirma): string {
+  const parts: string[] = [];
+  if (F.strada) parts.push(`str. ${F.strada}`);
+  if (F.numar) parts.push(`nr. ${F.numar}`);
+  if (F.localitate) parts.push(F.localitate);
+  if (F.judet) parts.push(`județ ${/^[A-ZĂÂÎȘȚ\s.\-]+$/.test(F.judet) ? titlu(F.judet) : F.judet}`);
+  return parts.join(', ');
+}
+
 const fontPath = (f: string) => path.join(process.cwd(), 'assets', 'fonts', f);
 
 export function formatLei(n: number): string {
@@ -403,19 +418,13 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     [
       { t: '2. ' },
       { t: F.denumire, v: true, n: 70 },
-      // adresa în aceeași ordine ca la parohie: stradă, număr, localitate, județ
-      { t: ', situată în str. ' },
-      { t: F.strada, v: true, n: 50 },
-      { t: ', nr. ' },
-      { t: F.numar, v: true, n: 12 },
-      { t: ', localitatea ' },
-      { t: F.localitate, v: true, n: 34 },
-      { t: ', județ ' },
-      { t: F.judet || '', v: true, n: 26 },
-      { t: ', înregistrată la Registrul Comerțului cu nr. ' },
-      { t: F.regCom, v: true, n: 40 },
+      // același șablon ca la parohie: „situată în [adresa], cod de înregistrare fiscală…”
+      { t: ', situată în ' },
+      { t: adresaFirma(F), v: true, n: 95 },
       { t: ', cod de înregistrare fiscală (C.I.F.): ' },
       { t: F.cif, v: true, n: 34 },
+      { t: ', înregistrată la Registrul Comerțului cu nr. ' },
+      { t: F.regCom, v: true, n: 40 },
       { t: ', având contul bancar: ' },
       { t: F.iban, v: true, n: 70 },
       { t: ', deschis la ' },

@@ -13,7 +13,7 @@ import {
   TextRun,
   WidthType,
 } from 'docx';
-import { formatData, formatLei, type ContractData } from './contract-sponsorizare-pdf';
+import { formatData, formatLei, adresaFirma, type ContractData } from './contract-sponsorizare-pdf';
 
 /*
  * Același contract de sponsorizare, ca document Word (.docx), de completat
@@ -178,18 +178,12 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
       [
         t('2. '),
         v(F.denumire, 70),
-        t(', situată în str. '),
-        v(F.strada, 50),
-        t(', nr. '),
-        v(F.numar, 12),
-        t(', localitatea '),
-        v(F.localitate, 34),
-        t(', județ '),
-        v(F.judet || '', 26),
-        t(', înregistrată la Registrul Comerțului cu nr. '),
-        v(F.regCom, 40),
+        t(', situată în '),
+        v(adresaFirma(F), 95),
         t(', cod de înregistrare fiscală (C.I.F.): '),
         v(F.cif, 34),
+        t(', înregistrată la Registrul Comerțului cu nr. '),
+        v(F.regCom, 40),
         t(', având contul bancar: '),
         v(F.iban, 70),
         t(', deschis la '),
