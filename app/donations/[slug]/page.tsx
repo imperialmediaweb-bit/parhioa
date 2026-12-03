@@ -19,6 +19,7 @@ import { findCampaign } from '@/lib/campaigns';
 import { DEFAULT_OG_IMAGE } from '@/lib/site';
 import { getImages } from '@/lib/images';
 import { LandingHero } from '@/components/site/landing-hero';
+import { SponsorizareFirme } from '@/components/site/sponsorizare-firme';
 import { LandingImpact } from '@/components/site/landing-impact';
 import { LandingTrust } from '@/components/site/landing-trust';
 import { LandingStickyCta } from '@/components/site/landing-sticky-cta';
@@ -250,6 +251,9 @@ export default async function DonationCampaignPage({
           </FadeIn>
         </div>
       </section>
+
+      {/* ── PENTRU FIRME: sponsorizare din impozitul pe profit ─────────────── */}
+      {isConstruction && <SponsorizareFirme />}
 
       {/* ── STORY + QUOTE ────────────────────────────────────────────────────── */}
       <section className="bg-cream-card/40 border-y border-gold/20 py-14">
