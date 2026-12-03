@@ -12,6 +12,7 @@ import {
   TableRow,
   TextRun,
   WidthType,
+  ShadingType,
 } from 'docx';
 import { formatData, formatLei, adresaFirma, type ContractData } from './contract-sponsorizare-pdf';
 
@@ -35,10 +36,17 @@ const t = (text: string, o: Partial<{ bold: boolean; italics: boolean; color: st
   new TextRun({ text, font: o.font || BODY, size: o.size ?? 22, bold: o.bold, italics: o.italics, color: o.color || INK });
 
 /** Valoare completată: îngroșată, burgundy, subliniată; lipsă → linie punctată. */
-const v = (text: string, n = 30) =>
+/**
+ * Valoare completată: îngroșată, burgundy, subliniată.
+ * Lipsă → loc marcat „[denumirea firmei]”, de completat de la tastatură
+ * (click și scrii peste). Fără etichetă → linie punctată.
+ */
+const v = (text: string, n = 30, label?: string) =>
   text.trim()
     ? new TextRun({ text: text.trim(), font: BODY, size: 22, bold: true, color: BURG, underline: { color: GOLD } })
-    : new TextRun({ text: '.'.repeat(n), font: BODY, size: 22, color: INK });
+    : label
+      ? new TextRun({ text: `[${label}]`, font: BODY, size: 22, color: '8A6A3A', shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'F6EBCF' } })
+      : new TextRun({ text: '.'.repeat(n), font: BODY, size: 22, color: INK });
 
 const para = (children: TextRun[], o: { indent?: number; first?: number; after?: number; line?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType] } = {}) =>
   new Paragraph({
@@ -82,7 +90,8 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
   const suma = d.suma > 0 ? formatLei(d.suma) : '';
   const dataStr = d.gol ? '' : formatData(d.data);
   // rânduri aerisite unde se completează de mână
-  const L = d.gol ? 470 : 276;
+  // Word-ul se completează de la tastatură: rânduri normale
+  const L = 276;
 
   let logo: Buffer | null = null;
   try {
@@ -104,7 +113,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
     center([t('PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA” – BOTOȘANI', { font: HEAD, size: 18, color: BURG })], 40),
     center([new TextRun({ text: '———  ◆  ———', color: GOLD, size: 18, font: 'Segoe UI Symbol' })], 40),
     center([new TextRun({ text: 'CONTRACT DE SPONSORIZARE', font: HEAD, size: 38, color: BURG, characterSpacing: 60 })], 20),
-    center([t(d.gol ? 'Nr. ............ din ............................' : `Nr. ${d.nr} din ${dataStr}`, { italics: true, size: 26 })], 0),
+    center(d.gol ? [t('Nr. ', { italics: true, size: 26 }), v('', 0, 'nr.'), t(' din ', { italics: true, size: 26 }), v('', 0, 'data')] : [t(`Nr. ${d.nr} din ${dataStr}`, { italics: true, size: 26 })], 0),
     brau(19),
   );
 
@@ -125,8 +134,8 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
             width: { size: 50, type: WidthType.PERCENTAGE },
             children: [
               center([t('SPONSOR,', { font: HEAD, size: 24, color: BURG })]),
-              center([F.denumire ? v(F.denumire) : t('.'.repeat(44))], d.gol ? 240 : 60),
-              center([t(F.reprezentant ? `prin ${F.reprezentant}` : `prin ${'.'.repeat(36)}`, { size: 21 })], 200),
+              center([v(F.denumire, 44, 'denumirea firmei')], 60),
+              center(F.reprezentant ? [t(`prin ${F.reprezentant}`, { size: 21 })] : [t('prin ', { size: 21 }), v('', 0, 'reprezentant')], 200),
             ],
           }),
           new TableCell({
@@ -177,21 +186,21 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
     para(
       [
         t('2. '),
-        v(F.denumire, 70),
+        v(F.denumire, 70, 'denumirea firmei'),
         t(', situată în '),
-        v(adresaFirma(F), 95),
+        v(adresaFirma(F), 95, 'adresa sediului social'),
         t(', cod de înregistrare fiscală (C.I.F.): '),
-        v(F.cif, 34),
+        v(F.cif, 34, 'C.I.F.'),
         t(', înregistrată la Registrul Comerțului cu nr. '),
-        v(F.regCom, 40),
+        v(F.regCom, 40, 'nr. Registrul Comerțului'),
         t(', având contul bancar: '),
-        v(F.iban, 70),
+        v(F.iban, 70, 'IBAN'),
         t(', deschis la '),
-        v(F.banca, 40),
+        v(F.banca, 40, 'banca'),
         t(', e-mail: '),
-        v(F.email, 50),
+        v(F.email, 50, 'e-mail'),
         t(', reprezentată legal prin '),
-        v(F.reprezentant + (F.reprezentant && F.functie ? ` (${F.functie})` : ''), 60),
+        v(F.reprezentant + (F.reprezentant && F.functie ? ` (${F.functie})` : ''), 60, 'nume și prenume, funcția'),
         t(', numită în continuare SPONSOR.'),
       ],
       { indent: 200, line: L },
@@ -199,7 +208,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
     sectionTitle('II. OBIECTUL CONTRACTULUI:'),
     dropPara('P', [
       t('rezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de '),
-      v(suma, 40),
+      v(suma, 40, 'suma în lei'),
       t(
         ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
       ),
@@ -207,7 +216,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
     sectionTitle('III. DURATA CONTRACTULUI:'),
     dropPara('P', [t('rezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.')]),
     sectionTitle('IV. OBLIGAȚIILE PĂRȚILOR:'),
-    para([t('a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de '), v(suma, 22), t('.')], { indent: 200, line: L }),
+    para([t('a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de '), v(suma, 22, 'suma în lei'), t('.')], { indent: 200, line: L }),
     para(
       [
         t(
@@ -251,7 +260,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
     ),
     dropPara('P', [
       t('rezentul contract de sponsorizare a fost încheiat astăzi, '),
-      v(dataStr, 34),
+      v(dataStr, 34, 'data'),
       t(', în două exemplare, câte unul pentru fiecare parte.'),
     ], L),
     brau(25),

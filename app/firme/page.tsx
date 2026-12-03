@@ -330,9 +330,9 @@ export default function FirmePage() {
                 loading="lazy"
               />
               <div className="mt-5 flex flex-wrap gap-2 text-sm">
-                <span className="self-center text-ink-muted">Contractul gol, de completat de mână:</span>
-                <a href="/api/firme/model?format=pdf" className="rounded-full border border-gold/50 bg-white px-4 py-1.5 font-semibold text-navy hover:bg-cream-card">PDF</a>
-                <a href="/api/firme/model?format=docx" className="rounded-full border border-gold/50 bg-white px-4 py-1.5 font-semibold text-navy hover:bg-cream-card">Word</a>
+                <span className="self-center text-ink-muted">Sau contractul gol:</span>
+                <a href="/api/firme/model?format=pdf" className="rounded-full border border-gold/50 bg-white px-4 py-1.5 font-semibold text-navy hover:bg-cream-card">PDF — de completat de mână</a>
+                <a href="/api/firme/model?format=docx" className="rounded-full border border-gold/50 bg-white px-4 py-1.5 font-semibold text-navy hover:bg-cream-card">Word — de completat la calculator</a>
               </div>
               <div className="mt-6 rounded-2xl border border-gold/35 bg-cream-card/60 p-4">
                 <p className="text-[11px] uppercase tracking-[0.16em] text-ink-soft">IBAN · CEC Bank</p>

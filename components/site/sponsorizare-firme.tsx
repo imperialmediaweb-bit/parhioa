@@ -84,13 +84,13 @@ export function SponsorizareFirme() {
                   href="/api/firme/model?format=pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
                 >
-                  Contract gol: PDF
+                  Contract gol PDF (de mână)
                 </a>
                 <a
                   href="/api/firme/model?format=docx"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
                 >
-                  Word
+                  Word (la calculator)
                 </a>
               </div>
             </div>

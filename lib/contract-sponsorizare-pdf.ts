@@ -55,7 +55,9 @@ function titlu(x: string): string {
 /** Adresa firmei scrisă ca la parohie: „str. X, nr. Y, Localitate, județ Z”. */
 export function adresaFirma(F: ContractFirma): string {
   const parts: string[] = [];
-  if (F.strada) parts.push(`str. ${F.strada}`);
+  // „Șos.”, „Bd.”, „Calea”… au deja tipul străzii — nu mai punem „str.” în față
+  const areTip = /^(șos|sos|șoseaua|soseaua|bd|b-dul|bulevardul|calea|aleea|al\.|piața|piata|p-ța|splaiul|intr|intrarea|drumul|str)\b/i.test(F.strada || '');
+  if (F.strada) parts.push(areTip ? F.strada : `str. ${F.strada}`);
   if (F.numar) parts.push(`nr. ${F.numar}`);
   if (F.localitate) parts.push(F.localitate);
   if (F.judet) parts.push(`județ ${/^[A-ZĂÂÎȘȚ\s.\-]+$/.test(F.judet) ? titlu(F.judet) : F.judet}`);

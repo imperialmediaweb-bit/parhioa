@@ -5,6 +5,7 @@ import { Download, MessageCircle, Mail, CheckCircle2, Landmark, ClipboardCheck, 
 import { prisma } from '@/lib/prisma';
 import { CopyButton } from '@/components/site/copy-button';
 import { SignedUpload } from '@/components/firme/signed-upload';
+import { AutoDownload } from '@/components/firme/auto-download';
 import { whatsappLink, mailtoLink, STATUS_LABEL, PAROH_TELEFON, PAROHIE_EMAIL } from '@/lib/firme';
 import { formatData } from '@/lib/contract-sponsorizare-pdf';
 
@@ -36,11 +37,12 @@ export default async function ContractFirmaPage({
   return (
     <div className="bg-gradient-to-b from-cream-card/50 to-cream">
       <div className="container max-w-4xl py-14 sm:py-20">
+        {searchParams.nou && <AutoDownload url={pdfUrl} id={c.token} />}
         {searchParams.nou && (
           <div className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
             <p className="text-sm">
-              Contractul a fost generat și trimis și pe e-mail la <strong>{c.email}</strong>. Păstrați această pagină — linkul este
+              Contractul cu datele firmei s-a descărcat automat și a fost trimis și pe e-mail la <strong>{c.email}</strong>. Păstrați această pagină — linkul este
               personal.
             </p>
           </div>
