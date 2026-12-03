@@ -78,6 +78,9 @@ export default async function AdminDashboard({
     { label: 'Articole', value: postCount.toLocaleString('ro-RO'), sub: `${mediaCount} imagini` },
   ];
 
+  const ultimeleContracte = await prisma.sponsorshipContract
+    .findMany({ orderBy: { createdAt: 'desc' }, take: 5 })
+    .catch(() => [] as any[]);
   const firme = await prisma.sponsorshipContract
     .groupBy({ by: ['status'], _count: { _all: true }, _sum: { suma: true } })
     .catch(() => [] as any[]);
@@ -195,6 +198,37 @@ export default async function AdminDashboard({
             </p>
           </Link>
         ))}
+      </div>
+
+      {/* Ultimele contracte de la firme */}
+      <div className="mb-10">
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="font-display text-xl text-burgundy">Ultimele contracte firme</h2>
+          <Link href={`/admin/firme${keyParam}`} className="text-xs text-gold-dark hover:text-burgundy font-medium">
+            Vezi toate →
+          </Link>
+        </div>
+        <div className="rounded-2xl border border-border bg-white overflow-hidden">
+          {ultimeleContracte.length === 0 ? (
+            <p className="p-5 text-sm text-ink-soft">Încă niciun contract de la firme.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {ultimeleContracte.map((c: any) => (
+                <li key={c.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                  <div className="min-w-0">
+                    <p className="text-navy truncate">{c.denumire}</p>
+                    <p className="text-[11px] text-ink-soft">
+                      {c.nr} ·{' '}
+                      {new Date(c.createdAt).toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric' })} ·{' '}
+                      {c.status === 'platit' ? 'plătit' : c.status === 'semnat' ? 'semnat' : c.status === 'anulat' ? 'anulat' : 'contract generat'}
+                    </p>
+                  </div>
+                  <span className="font-display text-burgundy whitespace-nowrap">{c.suma.toLocaleString('ro-RO')} RON</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </div>
 
       <div className="mb-10">
