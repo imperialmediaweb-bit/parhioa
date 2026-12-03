@@ -17,7 +17,7 @@ const BURGUNDY = rgb(0.47, 0.1, 0.08);
 const GOLD = rgb(0.72, 0.56, 0.3);
 const GOLD_SOFT = rgb(0.86, 0.75, 0.52);
 const INK = rgb(0.16, 0.11, 0.09);
-const VALUE = rgb(0.1, 0.16, 0.36); // datele completate (albastru-cerneală)
+const VALUE = rgb(0.4, 0.09, 0.07); // datele completate (burgundy închis)
 const PAPER = rgb(0.992, 0.976, 0.94);
 
 const W = 595.28;
@@ -226,7 +226,18 @@ function layoutParagraph(
   size: number,
   lead: number,
   indent = 0,
+  drop?: PDFFont, // inițială roșie mare, ca în cărțile de slujbă
 ): number {
+  // inițiala: prima literă a paragrafului, mare și roșie, pe două rânduri
+  let capW = 0;
+  if (drop && runs.length && runs[0].t) {
+    const ch = runs[0].t.trimStart()[0];
+    runs = [{ ...runs[0], t: runs[0].t.trimStart().slice(1) }, ...runs.slice(1)];
+    const cs = lead * 2.05;
+    page.drawText(ch, { x: x + indent, y: y - lead + 1.5, size: cs, font: drop, color: BURGUNDY });
+    capW = drop.widthOfTextAtSize(ch, cs) + 3;
+  }
+  const ind = (li: number) => (li < 2 && capW ? indent + capW : li === 0 ? indent : 0);
   type Word = { t: string; v: boolean; w: number; font: PDFFont };
   const words: Word[] = [];
   for (const r of runs) {
@@ -260,13 +271,13 @@ function layoutParagraph(
   const space = f.reg.widthOfTextAtSize(' ', size);
   const lines: Tok[][] = [];
   let line: Tok[] = [];
-  let lw = indent;
+  let lw = ind(0);
   for (const t of toks) {
     const need = line.length ? lw + space + t.w : lw + t.w;
     if (need > maxW && line.length) {
       lines.push(line);
       line = [t];
-      lw = t.w;
+      lw = ind(lines.length) + t.w;
     } else {
       line.push(t);
       lw = need;
@@ -275,8 +286,8 @@ function layoutParagraph(
   if (line.length) lines.push(line);
 
   lines.forEach((ln, li) => {
-    const startX = x + (li === 0 ? indent : 0);
-    const avail = maxW - (li === 0 ? indent : 0);
+    const startX = x + ind(li);
+    const avail = maxW - ind(li);
     const natural = ln.reduce((s, t) => s + t.w, 0) + space * (ln.length - 1);
     const last = li === lines.length - 1;
     const extra = ln.length > 1 ? (avail - natural) / (ln.length - 1) : 0;
@@ -315,14 +326,15 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   doc.registerFontkit(fontkit);
   doc.setTitle(`Contract de sponsorizare nr. ${d.nr} — ${d.firma.denumire || 'firmă'}`);
   doc.setAuthor('Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani');
-  const emb = (file: string) => doc.embedFont(readFileSync(fontPath(file)), { subset: true });
+  // fonturile bisericești se încorporează întregi (comprimarea lor strică literele)
+  const emb = (file: string) => doc.embedFont(readFileSync(fontPath(file)), { subset: false });
   const f: Fonts = {
-    reg: await emb('Lora-Regular.ttf'),
-    bold: await emb('Lora-Bold.ttf'),
-    ital: await emb('Lora-Italic.ttf'),
-    cz: await emb('Cinzel-Regular.ttf'),
-    czb: await emb('Cinzel-Bold.ttf'),
-    corm: await emb('Lora-Italic.ttf'),
+    reg: await emb('OldStandardTT-Regular.ttf'),
+    bold: await emb('OldStandardTT-Bold.ttf'),
+    ital: await emb('OldStandardTT-Italic.ttf'),
+    cz: await emb('Kurale-Regular.ttf'),
+    czb: await emb('Kurale-Regular.ttf'),
+    corm: await emb('OldStandardTT-Italic.ttf'),
   };
   let logo: any = null;
   try {
@@ -335,8 +347,8 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   const dataStr = formatData(d.data);
   const X = 66;
   const MAXW = W - 2 * X;
-  const SZ = 10.6;
-  const LEAD = 15.4;
+  const SZ = 11.2;
+  const LEAD = 15.8;
 
   // ── Pagina 1 ──
   const p1 = doc.addPage([W, H]);
@@ -429,7 +441,8 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     MAXW,
     SZ,
     LEAD,
-    18,
+    0,
+    f.cz,
   );
   y -= 14;
 
@@ -443,7 +456,8 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     MAXW,
     SZ,
     LEAD,
-    18,
+    0,
+    f.cz,
   );
   y -= 14;
 
@@ -496,7 +510,8 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     MAXW,
     SZ,
     LEAD,
-    18,
+    0,
+    f.cz,
   );
   y -= 22;
   brau(p2, W / 2, y, 300, 3);

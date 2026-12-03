@@ -199,7 +199,7 @@ export function ContractForm() {
             type="button"
             onClick={lookup}
             disabled={looking}
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-navy px-5 text-sm font-semibold text-cream transition hover:bg-navy-soft disabled:opacity-60"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-burgundy px-5 text-sm font-semibold text-cream transition hover:bg-burgundy-dark disabled:opacity-60"
           >
             {looking ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
             Caută la ANAF
