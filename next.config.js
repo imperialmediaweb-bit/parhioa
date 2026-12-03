@@ -23,17 +23,13 @@ const nextConfig = {
     minimumCacheTTL: 3600,
   },
 
-  // 03.12.2026 — adrese simple pentru contractul de sponsorizare (reclama pentru firme)
-  async rewrites() {
-    return [
-      { source: '/firme/contract.pdf', destination: '/api/firme/model?format=pdf' },
-      { source: '/firme/contract.docx', destination: '/api/firme/model?format=docx' },
-    ];
-  },
-
   // ===== Preserve all WordPress URLs (301 redirects) =====
   async redirects() {
     return [
+      // 03.12.2026 — adrese simple pentru contractul de sponsorizare (reclama pentru firme).
+      // Redirect, nu rewrite: ruta modelului e cache-uită și pierdea ?format la rescriere.
+      { source: '/firme/contract.pdf', destination: '/api/firme/model?format=pdf', permanent: false },
+      { source: '/firme/contract.docx', destination: '/api/firme/model?format=docx', permanent: false },
       // Trailing-slash variants of the old WP URLs
       { source: '/about/', destination: '/despre', permanent: true },
       { source: '/about', destination: '/despre', permanent: true },
