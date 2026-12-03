@@ -34,8 +34,26 @@ export function StatusActions({ id, status, adminKey }: { id: number; status: st
     setBusy(false);
     router.refresh();
   };
+  const sterge = async () => {
+    if (!confirm('Ștergeți DEFINITIV acest contract? Nu se mai poate recupera.')) return;
+    setBusy(true);
+    const q = adminKey ? `?key=${encodeURIComponent(adminKey)}` : '';
+    await fetch(`/api/admin/firme/${id}${q}`, { method: 'DELETE' });
+    setBusy(false);
+    router.refresh();
+  };
   return (
     <div className="flex flex-wrap gap-1.5">
+      {status === 'anulat' && (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={sterge}
+          className="rounded-full bg-red-600 px-3 py-1 text-[12px] font-semibold text-white ring-1 ring-red-600 hover:bg-red-700 disabled:opacity-50"
+        >
+          Șterge definitiv
+        </button>
+      )}
       {(NEXT[status] || []).map((a) => (
         <button
           key={a.label}

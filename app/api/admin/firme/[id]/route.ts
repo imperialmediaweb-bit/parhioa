@@ -25,3 +25,18 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   const c = await prisma.sponsorshipContract.update({ where: { id }, data });
   return NextResponse.json({ ok: true, status: c.status });
 }
+
+/** DELETE — admin: șterge definitiv un contract ANULAT (ex. contracte de test). */
+export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
+  if (!isAdminAuthorized(req.nextUrl.searchParams.get('key'))) {
+    return NextResponse.json({ error: 'Neautorizat' }, { status: 401 });
+  }
+  const id = Number(params.id);
+  const c = await prisma.sponsorshipContract.findUnique({ where: { id } });
+  if (!c) return NextResponse.json({ ok: true });
+  if (c.status !== 'anulat') {
+    return NextResponse.json({ error: 'Doar contractele anulate se pot șterge.' }, { status: 400 });
+  }
+  await prisma.sponsorshipContract.delete({ where: { id } });
+  return NextResponse.json({ ok: true });
+}
