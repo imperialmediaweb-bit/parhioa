@@ -260,22 +260,33 @@ function layoutParagraph(
   // unde se completează de mână: rânduri mai aerisite, să încapă scrisul cu pixul
   const hasBlank = runs.some((r) => r.v && !r.t.trim());
   const step = hasBlank ? lead * 2.1 : lead;
-  type Word = { t: string; v: boolean; w: number; font: PDFFont };
+  // glue = bucată de linie punctată lipită de cea dinainte: punctele curg până la
+  // capătul rândului și continuă pe rândul următor, fără goluri.
+  type Word = { t: string; v: boolean; w: number; font: PDFFont; glue?: boolean; dot?: boolean };
   const words: Word[] = [];
   for (const r of runs) {
-    const text = r.v ? (r.t.trim() ? r.t.trim() : '.'.repeat(r.n ?? 30)) : r.t;
-    const font = r.v && r.t.trim() ? f.bold : f.reg;
+    if (r.v && !r.t.trim()) {
+      const n = r.n ?? 30;
+      const CH = 3;
+      for (let k = 0; k < n; k += CH) {
+        const piece = '.'.repeat(Math.min(CH, n - k));
+        words.push({ t: piece, v: false, w: f.reg.widthOfTextAtSize(piece, size), font: f.reg, glue: k > 0, dot: true });
+      }
+      continue;
+    }
+    const text = r.t;
+    const font = r.v ? f.bold : f.reg;
     const parts = text.split(/(\s+)/).filter((p) => p.length);
     for (const p of parts) {
       if (/^\s+$/.test(p)) {
         words.push({ t: ' ', v: false, w: 0, font });
       } else {
-        words.push({ t: p, v: !!r.v && !!r.t.trim(), w: font.widthOfTextAtSize(p, size), font });
+        words.push({ t: p, v: !!r.v, w: font.widthOfTextAtSize(p, size), font });
       }
     }
   }
   // grupăm în „token-uri” lipite (fără spațiu între ele) ca să nu rupem „nr.12,”
-  type Tok = { pieces: Word[]; w: number };
+  type Tok = { pieces: Word[]; w: number; glue?: boolean };
   const toks: Tok[] = [];
   let cur: Tok | null = null;
   for (const w of words) {
@@ -283,8 +294,8 @@ function layoutParagraph(
       cur = null;
       continue;
     }
-    if (!cur) {
-      cur = { pieces: [], w: 0 };
+    if (!cur || w.glue) {
+      cur = { pieces: [], w: 0, glue: w.glue };
       toks.push(cur);
     }
     cur.pieces.push(w);
@@ -295,7 +306,7 @@ function layoutParagraph(
   let line: Tok[] = [];
   let lw = ind(0);
   for (const t of toks) {
-    const need = line.length ? lw + space + t.w : lw + t.w;
+    const need = line.length ? lw + (t.glue ? 0 : space) + t.w : lw + t.w;
     if (need > maxW && line.length) {
       lines.push(line);
       line = [t];
@@ -307,16 +318,22 @@ function layoutParagraph(
   }
   if (line.length) lines.push(line);
 
+  // spațiu în plus doar deasupra rândurilor cu puncte (loc de scris cu pixul)
+  const lineDots = lines.map((ln) => ln.some((t) => t.pieces.some((pc) => pc.dot)));
   lines.forEach((ln, li) => {
+    if (li > 0) y -= lineDots[li] ? step : lead;
     const startX = x + ind(li);
     const avail = maxW - ind(li);
-    const natural = ln.reduce((s, t) => s + t.w, 0) + space * (ln.length - 1);
+    const joins = ln.slice(1).filter((t) => !t.glue).length;
+    const natural = ln.reduce((s, t) => s + t.w, 0) + space * joins;
     const last = li === lines.length - 1;
-    const extra = ln.length > 1 ? (avail - natural) / (ln.length - 1) : 0;
+    const extra = joins > 0 ? (avail - natural) / joins : 0;
     // justificăm doar când golurile rămân mici (altfel arată rupt)
-    const gap = !last && ln.length > 1 && extra < space * 2.2 ? space + extra : space;
+    const gap = !last && joins > 0 && extra < space * 2.2 ? space + extra : space;
     let cx = startX;
-    for (const t of ln) {
+    for (let ti = 0; ti < ln.length; ti++) {
+      const t = ln[ti];
+      if (ti > 0 && !t.glue) cx += gap;
       for (const p of t.pieces) {
         page.drawText(p.t, { x: cx, y, size, font: p.font, color: p.v ? VALUE : INK });
         if (p.v) {
@@ -324,10 +341,9 @@ function layoutParagraph(
         }
         cx += p.w;
       }
-      cx += gap;
     }
-    y -= step;
   });
+  y -= lead;
   return y;
 }
 
@@ -481,7 +497,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     );
     return yy - 14;
   };
-  const iiiOnP1 = y > 210;
+  const iiiOnP1 = y > 128;
   if (iiiOnP1) y = sectionIII(p1, y);
 
   const sectionIV = (pg: PDFPage, yy: number) => {
