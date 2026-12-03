@@ -3,6 +3,27 @@ import { CheckCircle2, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { stripe } from '@/lib/stripe';
 import { PixelDonatie } from '@/components/meta-pixel';
+import { prisma } from '@/lib/prisma';
+import { ChurchRising3D } from '@/components/site/church-rising-3d';
+import { ronToBricks } from '@/lib/symbolic';
+
+const CONSTRUCTION_SLUG = 'strangere-de-fonduri-pentru-construirea-bisericii';
+
+/** Progresul real al zidirii (același calcul ca pe pagina campaniei). */
+async function constructionProgress() {
+  try {
+    const [agg, donors] = await Promise.all([
+      prisma.donation.aggregate({
+        where: { campaign: CONSTRUCTION_SLUG, status: { in: ['completed', 'self_reported_bank'] } },
+        _sum: { amount: true },
+      }),
+      prisma.donor.count({ where: { donations: { some: { campaign: CONSTRUCTION_SLUG } } } }),
+    ]);
+    return { percent: Math.min(100, ((agg._sum.amount || 0) / 1_500_000) * 100), donors };
+  } catch {
+    return null;
+  }
+}
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Mulțumim' };
@@ -14,14 +35,21 @@ export default async function MultumimPage({
 }) {
   let amount: number | null = null;
   let recurring = false;
+  let campaign = '';
 
   if (searchParams.session_id && stripe) {
     try {
       const session = await stripe.checkout.sessions.retrieve(searchParams.session_id);
       amount = session.amount_total ? session.amount_total / 100 : null;
       recurring = session.metadata?.recurring === 'true';
+      campaign = session.metadata?.campaign || '';
     } catch {}
   }
+
+  // Pentru zidire: donatorul își vede cărămizile puse pe zidul bisericii.
+  const isConstruction = campaign === CONSTRUCTION_SLUG;
+  const progress = isConstruction && amount ? await constructionProgress() : null;
+  const myBricks = amount ? ronToBricks(amount) : 0;
 
   return (
     <div className="container py-20 max-w-2xl text-center">
@@ -42,6 +70,12 @@ export default async function MultumimPage({
         Numele tău va fi pomenit la Sfânta Liturghie. Domnul Iisus Hristos să-ți răsplătească
         însutit jertfa și dragostea cu care ai răspuns acestei chemări.
       </p>
+
+      {progress && myBricks > 0 && (
+        <div className="mb-10 text-left">
+          <ChurchRising3D percent={progress.percent} donors={Math.max(1, progress.donors)} myBricks={myBricks} />
+        </div>
+      )}
 
       <div className="bg-cream-card rounded-2xl p-6 mb-8">
         <Heart className="h-6 w-6 text-burgundy mx-auto mb-3" />

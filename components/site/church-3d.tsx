@@ -2,244 +2,583 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, ContactShadows, Environment, Float } from '@react-three/drei';
+import { OrbitControls, ContactShadows, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 
-/* ── Palette (warm Orthodox) ───────────────────────────────────────────── */
-const WALL = '#efe4cd';
-const WALL_SHADE = '#e4d4b4';
-const ROOF = '#5b6b7c';
-const ROOF_DARK = '#48566a';
-const GOLD = '#c9a361';
-const GOLD_HI = '#e7c987';
-const WOOD = '#5b3a22';
-const GLASS = '#9fb8d8';
-const STONE = '#cdbd98';
-
-/**
- * One church part. When `built`, shows solid material; otherwise a faint,
- * translucent "ghost" of the finished shape (NOT wireframe) so the building
- * reads as rising, cleanly.
+/*
+ * Macheta 3D a bisericii parohiei, după schița din proiect: biserică în stil
+ * moldovenesc — pronaos cu acoperiș mare în patru ape, naos trilobat (abside
+ * laterale + altar), turlă octogonală cu două rânduri de streșini și coif
+ * ascuțit, pridvor cu coloane, brâu de arcade, pereți albi.
+ *
+ * Progresul e real (din donații):
+ *  - Temelia (beton gri) e gata.
+ *  - Zidurile cresc din cărămidă, rând cu rând, pe măsură ce vin banii.
+ *  - Zidurile terminate se tencuiesc alb; apoi acoperișul, turla, crucile.
+ * Ce nu e încă zidit apare ca o „fantomă” transparentă a formei finale.
  */
-function Part({
-  built,
-  color,
-  metalness = 0,
-  roughness = 0.92,
-  ghostColor = WALL_SHADE,
-  children,
-  ...props
-}: any) {
+
+// ── Etape (aceleași praguri ca etichetele de sub machetă) ───────────────────
+export const STAGE_AT = { temelie: 18, ziduri: 55, acoperis: 75, turla: 90, cruce: 98 } as const;
+
+const WHITE = '#f4f1ea';
+const WHITE_SHADE = '#e8e3d8';
+const ROOF = '#303236';
+const ROOF_EDGE = '#26282b';
+const CONCRETE = '#9b9a95';
+const WOOD = '#6b4426';
+const GLASS = '#3d4a5c';
+const IRON = '#2b2b2b';
+
+// Dimensiuni (unități de machetă)
+const Y0 = 0.16; // înălțimea temeliei
+const H = 1.25; // înălțimea zidurilor
+const TOP = Y0 + H;
+const GROUP_Y = -1.05;
+const SCALE = 0.85;
+const TX = 0.4; // centrul naosului / turlei pe axa est-vest
+
+// ── Texturi desenate în cod (fără fișiere de descărcat) ─────────────────────
+function makeBrickTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#cdbfa8'; // mortar
+  g.fillRect(0, 0, 256, 128);
+  const rows = 8, bw = 32, bh = 128 / rows;
+  const tones = ['#9c4f2e', '#a85a35', '#8f4527', '#b0623b', '#964a2c'];
+  for (let r = 0; r < rows; r++) {
+    const off = r % 2 ? bw / 2 : 0;
+    for (let x = -bw; x < 256 + bw; x += bw) {
+      g.fillStyle = tones[(r * 7 + Math.round(x / bw) * 3) % tones.length];
+      g.fillRect(x + off + 1.5, r * bh + 1.5, bw - 3, bh - 3);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** Arcade oarbe înalte (pe abside), ca în schiță. */
+function makeArchTexture() {
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = WHITE;
+  g.fillRect(0, 0, 128, 256);
+  g.strokeStyle = 'rgba(70,70,70,0.55)';
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(18, 250);
+  g.lineTo(18, 70);
+  g.arc(64, 70, 46, Math.PI, 0);
+  g.lineTo(110, 250);
+  g.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/** Brâul de arcade mici de sub streașină. */
+function makeFriezeTexture() {
+  const c = document.createElement('canvas');
+  c.width = 64;
+  c.height = 32;
+  const g = c.getContext('2d')!;
+  g.fillStyle = WHITE;
+  g.fillRect(0, 0, 64, 32);
+  g.strokeStyle = 'rgba(60,60,60,0.6)';
+  g.lineWidth = 2;
+  for (const cx of [16, 48]) {
+    g.beginPath();
+    g.moveTo(cx - 11, 30);
+    g.lineTo(cx - 11, 14);
+    g.arc(cx, 14, 11, Math.PI, 0);
+    g.lineTo(cx + 11, 30);
+    g.stroke();
+  }
+  g.fillStyle = 'rgba(60,60,60,0.5)';
+  g.fillRect(0, 0, 64, 2);
+  g.fillRect(0, 30, 64, 2);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+// ── Piese ───────────────────────────────────────────────────────────────────
+function Ghost({ color = WHITE_SHADE }: { color?: string }) {
+  return <meshStandardMaterial color={color} transparent opacity={0.07} depthWrite={false} roughness={1} />;
+}
+
+/** O piesă care e fie construită (solidă), fie „fantomă”. */
+function Part({ built, color, roughness = 0.9, metalness = 0, ghostColor, children, ...props }: any) {
   return (
-    <mesh castShadow receiveShadow {...props}>
+    <mesh castShadow={built} receiveShadow {...props}>
       {children}
       {built ? (
-        <meshStandardMaterial color={color} metalness={metalness} roughness={roughness} />
+        <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} />
       ) : (
-        <meshStandardMaterial
-          color={ghostColor}
-          transparent
-          opacity={0.1}
-          depthWrite={false}
-          roughness={1}
-        />
+        <Ghost color={ghostColor} />
       )}
     </mesh>
   );
 }
 
-/** Onion-dome lathe profile — the signature Orthodox cupola. */
-function onionGeometry(scale = 1) {
+/** Acoperiș „clopot” moldovenesc (streașină largă, vârf ascuțit), fațetat. */
+function bellRoof(r: number, h: number, segs = 8) {
   const pts = [
-    [0.0, 0.0],
-    [0.5, 0.05],
-    [0.64, 0.3],
-    [0.52, 0.58],
-    [0.26, 0.82],
-    [0.1, 0.98],
-    [0.0, 1.08],
-  ].map(([x, y]) => new THREE.Vector2(x * scale, y * scale));
-  return new THREE.LatheGeometry(pts, 56);
+    [r, 0],
+    [r * 0.93, h * 0.05],
+    [r * 0.62, h * 0.32],
+    [r * 0.36, h * 0.62],
+    [r * 0.14, h * 0.9],
+    [0, h],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  return new THREE.LatheGeometry(pts, segs);
 }
 
-/** A gilded 3-bar Orthodox cross. */
-function Cross({ built, y = 0, s = 1 }: { built: boolean; y?: number; s?: number }) {
-  const gold = { color: GOLD_HI, metalness: 0.8, roughness: 0.18, ghostColor: GOLD };
+/** Acoperiș în patru ape, cu streașină. */
+function hipRoof(a: number, b: number, h: number, ridge: number) {
+  const v = [
+    [-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b], // bază
+    [-ridge, h, 0], [ridge, h, 0], // coamă
+  ];
+  const idx = [
+    0, 4, 1, 1, 4, 5, // nord
+    3, 2, 4, 2, 5, 4, // sud
+    0, 3, 4, // vest
+    1, 5, 2, // est
+    0, 1, 2, 0, 2, 3, // dedesubt
+  ];
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(v.flat(), 3));
+  geo.setIndex(idx);
+  const g2 = geo.toNonIndexed();
+  g2.computeVertexNormals();
+  return g2;
+}
+
+/** Cruce subțire, de fier, ca în schiță. */
+function Cross({ built, position, s = 1 }: { built: boolean; position: [number, number, number]; s?: number }) {
   return (
-    <group position={[0, y, 0]} scale={s}>
-      <Part built={built} {...gold} position={[0, 0.34, 0]}>
-        <boxGeometry args={[0.055, 0.9, 0.055]} />
+    <group position={position} scale={s}>
+      <Part built={built} color={IRON} metalness={0.4} roughness={0.5} ghostColor="#888">
+        <boxGeometry args={[0.035, 0.7, 0.035]} />
       </Part>
-      <Part built={built} {...gold} position={[0, 0.52, 0]}>
-        <boxGeometry args={[0.42, 0.06, 0.055]} />
-      </Part>
-      <Part built={built} {...gold} position={[0, 0.66, 0]}>
-        <boxGeometry args={[0.24, 0.05, 0.05]} />
-      </Part>
-      {/* slanted foot-bar */}
-      <Part built={built} {...gold} position={[0, 0.14, 0]} rotation={[0, 0, 0.4]}>
-        <boxGeometry args={[0.26, 0.05, 0.05]} />
+      <Part built={built} color={IRON} metalness={0.4} roughness={0.5} ghostColor="#888" position={[0, 0.16, 0]}>
+        <boxGeometry args={[0.26, 0.035, 0.035]} />
       </Part>
     </group>
   );
 }
 
-function Church({ percent }: { percent: number }) {
-  const g = useRef<THREE.Group>(null);
-  const p = Math.max(0, Math.min(100, percent));
-  const built = (at: number) => p >= at;
+// Zidurile, ca listă de volume (pronaos/naos + abside).
+type WallSpec =
+  | { kind: 'box'; size: [number, number]; pos: [number, number] } // [lungime x, lățime z], centru [x,z]
+  | { kind: 'cyl'; r: number; pos: [number, number]; theta: number; apse?: boolean }; // semicerc spre exterior
 
-  const dome = useMemo(() => onionGeometry(1), []);
-  const domeMid = useMemo(() => onionGeometry(0.62), []);
-  const domeSmall = useMemo(() => onionGeometry(0.42), []);
+const WALLS: WallSpec[] = [
+  { kind: 'box', size: [3.2, 1.9], pos: [-0.6, 0] }, // pronaos + naos
+  { kind: 'cyl', r: 0.62, pos: [TX, 0.95], theta: -Math.PI / 2, apse: true }, // absida de sud
+  { kind: 'cyl', r: 0.62, pos: [TX, -0.95], theta: Math.PI / 2, apse: true }, // absida de nord
+  { kind: 'cyl', r: 0.8, pos: [1.0, 0], theta: 0, apse: true }, // altarul (est)
+];
 
-  useFrame((_, dt) => {
-    if (g.current) g.current.rotation.y += dt * 0.22;
-  });
+function WallGeo({ w, height }: { w: WallSpec; height: number }) {
+  return w.kind === 'box' ? (
+    <boxGeometry args={[w.size[0], height, w.size[1]]} />
+  ) : (
+    <cylinderGeometry args={[w.r, w.r, height, 20, 1, true, w.theta, Math.PI]} />
+  );
+}
 
-  // Stage thresholds (match the chips: Temelie/Ziduri/Acoperiș/Turlă/Cruce)
-  const FOUND = 8, WALLS = 30, ROOFS = 55, TOWER = 75, CROSS = 95;
+/** Zid de cărămidă „gol” (fără podea/capac), tăiat la înălțimea reală. */
+function BrickShell({ w, map, clip }: { w: WallSpec; map: THREE.Texture; clip: THREE.Plane }) {
+  const mat = (
+    <meshStandardMaterial map={map} roughness={0.95} side={THREE.DoubleSide} clippingPlanes={[clip]} clipShadows />
+  );
+  if (w.kind === 'cyl')
+    return (
+      <mesh castShadow receiveShadow>
+        <cylinderGeometry args={[w.r, w.r, H, 20, 1, true, w.theta, Math.PI]} />
+        {mat}
+      </mesh>
+    );
+  const [L, W] = w.size;
+  const T = 0.1; // grosimea zidului
+  const slabs: [number, number, number, number][] = [
+    [0, W / 2 - T / 2, L, T],
+    [0, -W / 2 + T / 2, L, T],
+    [L / 2 - T / 2, 0, T, W],
+    [-L / 2 + T / 2, 0, T, W],
+  ];
+  return (
+    <>
+      {slabs.map(([x, z, sx, sz], i) => (
+        <mesh key={i} position={[x, 0, z]} castShadow receiveShadow>
+          <boxGeometry args={[sx, H, sz]} />
+          {mat}
+        </mesh>
+      ))}
+    </>
+  );
+}
+
+/**
+ * Zidurile: partea zidită (cărămidă, tăiată la înălțimea reală), plus fantoma
+ * întregului zid. Când sunt gata (frac = 1), pereții devin albi, tencuiți.
+ */
+function Walls({ frac, finished, clip }: { frac: number; finished: boolean; clip: THREE.Plane }) {
+  const brick = useMemo(makeBrickTexture, []);
+  const arch = useMemo(makeArchTexture, []);
+  const frieze = useMemo(makeFriezeTexture, []);
+  const brickBox = useMemo(() => {
+    const t = brick.clone();
+    t.repeat.set(5, 3);
+    t.needsUpdate = true;
+    return t;
+  }, [brick]);
+  const brickCyl = useMemo(() => {
+    const t = brick.clone();
+    t.repeat.set(4, 3);
+    t.needsUpdate = true;
+    return t;
+  }, [brick]);
+  const archCyl = useMemo(() => {
+    const t = arch.clone();
+    t.repeat.set(5, 1);
+    t.needsUpdate = true;
+    return t;
+  }, [arch]);
+  const friezeT = useMemo(() => {
+    const t = frieze.clone();
+    t.repeat.set(16, 1);
+    t.needsUpdate = true;
+    return t;
+  }, [frieze]);
 
   return (
-    <group ref={g} position={[0, -1.1, 0]}>
-      {/* ground platform (always present) */}
-      <mesh receiveShadow position={[0, -0.1, 0]}>
-        <cylinderGeometry args={[3.6, 3.8, 0.22, 56]} />
-        <meshStandardMaterial color={STONE} roughness={1} />
-      </mesh>
-      <mesh receiveShadow position={[0, 0.02, 0]}>
-        <boxGeometry args={[4.0, 0.12, 2.6]} />
-        <meshStandardMaterial color="#d7c7a3" roughness={1} />
-      </mesh>
-
-      {/* foundation */}
-      <Part built={built(FOUND)} color={WALL_SHADE} position={[0, 0.28, 0]}>
-        <boxGeometry args={[3.3, 0.38, 1.9]} />
-      </Part>
-
-      {/* nave (main body) */}
-      <Part built={built(WALLS)} color={WALL} position={[0, 1.15, 0]}>
-        <boxGeometry args={[2.5, 1.5, 1.5]} />
-      </Part>
-      {/* apse (rounded east end) */}
-      <Part built={built(WALLS)} color={WALL} position={[1.25, 1.1, 0]}>
-        <cylinderGeometry args={[0.75, 0.75, 1.42, 32, 1, false, -Math.PI / 2, Math.PI]} />
-      </Part>
-      {/* narthex / west entrance block */}
-      <Part built={built(WALLS)} color={WALL} position={[-1.5, 1.0, 0]}>
-        <boxGeometry args={[0.6, 1.2, 1.2]} />
-      </Part>
-
-      {/* door */}
-      <Part built={built(WALLS)} color={WOOD} position={[-1.81, 0.72, 0]}>
-        <boxGeometry args={[0.06, 0.8, 0.42]} />
-      </Part>
-      {/* arched side windows (nave, both sides) */}
-      {[-0.55, 0.3].flatMap((x) =>
-        [0.76, -0.76].map((z) => (
-          <group key={`${x}:${z}`}>
-            <Part built={built(WALLS)} color={GLASS} position={[x, 1.2, z]}>
-              <boxGeometry args={[0.34, 0.6, 0.05]} />
-            </Part>
-            <Part built={built(WALLS)} color={GLASS} position={[x, 1.5, z]} rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[0.17, 0.17, 0.05, 16, 1, false, 0, Math.PI]} />
-            </Part>
-          </group>
-        )),
-      )}
-
-      {/* ── roof: two slopes forming a gable over the nave ─────────────── */}
-      <Part
-        built={built(ROOFS)}
-        color={ROOF}
-        ghostColor={ROOF_DARK}
-        position={[-0.62, 2.12, 0]}
-        rotation={[0, 0, 0.427]}
-      >
-        <boxGeometry args={[1.5, 0.1, 1.72]} />
-      </Part>
-      <Part
-        built={built(ROOFS)}
-        color={ROOF}
-        ghostColor={ROOF_DARK}
-        position={[0.62, 2.12, 0]}
-        rotation={[0, 0, -0.427]}
-      >
-        <boxGeometry args={[1.5, 0.1, 1.72]} />
-      </Part>
-      {/* ridge cap (hides the seam) */}
-      <Part built={built(ROOFS)} color={ROOF_DARK} ghostColor={ROOF_DARK} position={[0, 2.44, 0]}>
-        <boxGeometry args={[0.14, 0.12, 1.74]} />
-      </Part>
-      {/* apse conical roof */}
-      <Part built={built(ROOFS)} color={ROOF} ghostColor={ROOF_DARK} position={[1.25, 2.12, 0]}>
-        <coneGeometry args={[0.82, 0.62, 28, 1, false, -Math.PI / 2, Math.PI]} />
-      </Part>
-
-      {/* ── central tower (turlă) + onion dome + cross ─────────────────── */}
-      <Part built={built(TOWER)} color={WALL} position={[0, 2.5, 0]}>
-        <cylinderGeometry args={[0.52, 0.56, 1.25, 28]} />
-      </Part>
-      <Part built={built(TOWER)} color={WALL_SHADE} position={[0, 3.16, 0]}>
-        <cylinderGeometry args={[0.62, 0.62, 0.12, 28]} />
-      </Part>
-      <Part
-        built={built(TOWER)}
-        color={GOLD}
-        metalness={0.7}
-        roughness={0.28}
-        ghostColor={GOLD}
-        position={[0, 3.22, 0]}
-        geometry={dome}
-      />
-      <Cross built={built(CROSS)} y={4.32} s={1.05} />
-
-      {/* ── front bell tower (clopotniță) over the entrance ─────────────── */}
-      <group position={[-1.5, 0, 0]}>
-        <Part built={built(TOWER)} color={WALL} position={[0, 2.15, 0]}>
-          <boxGeometry args={[0.66, 1.1, 0.66]} />
-        </Part>
-        <Part built={built(TOWER)} color={WALL_SHADE} position={[0, 2.74, 0]}>
-          <boxGeometry args={[0.76, 0.12, 0.76]} />
-        </Part>
-        <Part
-          built={built(TOWER)}
-          color={GOLD}
-          metalness={0.7}
-          roughness={0.28}
-          ghostColor={GOLD}
-          position={[0, 2.8, 0]}
-          geometry={domeMid}
-        />
-        <Cross built={built(CROSS)} y={3.55} s={0.7} />
-      </group>
-
-      {/* two small corner cupolas on the nave (east pair) */}
-      {[
-        [0.55, 0.52],
-        [0.55, -0.52],
-      ].map((pos, i) => (
-        <group key={i} position={[pos[0], 0, pos[1]]}>
-          <Part built={built(TOWER)} color={WALL} position={[0, 2.0, 0]}>
-            <cylinderGeometry args={[0.2, 0.22, 0.55, 20]} />
-          </Part>
-          <Part
-            built={built(TOWER)}
-            color={GOLD}
-            metalness={0.7}
-            roughness={0.3}
-            ghostColor={GOLD}
-            position={[0, 2.28, 0]}
-            geometry={domeSmall}
-          />
-          <Cross built={built(CROSS)} y={2.74} s={0.42} />
+    <group>
+      {WALLS.map((w, i) => (
+        <group key={i} position={[w.pos[0], Y0 + H / 2, w.pos[1]]}>
+          {finished ? (
+            <mesh castShadow receiveShadow>
+              <WallGeo w={w} height={H} />
+              {w.kind === 'cyl' ? (
+                <meshStandardMaterial map={archCyl} roughness={0.85} />
+              ) : (
+                <meshStandardMaterial color={WHITE} roughness={0.85} />
+              )}
+            </mesh>
+          ) : (
+            <>
+              {frac > 0 && (
+                <BrickShell w={w} map={w.kind === 'cyl' ? brickCyl : brickBox} clip={clip} />
+              )}
+              <mesh>
+                <WallGeo w={w} height={H} />
+                <Ghost />
+              </mesh>
+            </>
+          )}
         </group>
+      ))}
+
+      {/* brâul de arcade de sub streașină + ferestrele + ușa (doar la ziduri gata) */}
+      {finished && (
+        <>
+          {WALLS.map((w, i) => (
+            <mesh key={`f${i}`} position={[w.pos[0], TOP - 0.11, w.pos[1]]}>
+              {w.kind === 'box' ? (
+                <boxGeometry args={[w.size[0] + 0.02, 0.16, w.size[1] + 0.02]} />
+              ) : (
+                <cylinderGeometry args={[w.r + 0.01, w.r + 0.01, 0.16, 20, 1, true, w.theta, Math.PI]} />
+              )}
+              <meshStandardMaterial map={friezeT} roughness={0.85} />
+            </mesh>
+          ))}
+          {/* ferestre înguste pe laturile lungi ale pronaosului */}
+          {[-1.8, -1.2].flatMap((x) =>
+            [0.951, -0.951].map((z) => (
+              <mesh key={`w${x}${z}`} position={[x, Y0 + 0.72, z]}>
+                <boxGeometry args={[0.13, 0.42, 0.02]} />
+                <meshStandardMaterial color={GLASS} roughness={0.4} />
+              </mesh>
+            )),
+          )}
+          {/* ferestre în abside */}
+          {[
+            [1.8, 0, Math.PI / 2],
+            [TX, 1.57, 0],
+            [TX, -1.57, 0],
+          ].map(([x, z, ry], i) => (
+            <mesh key={`aw${i}`} position={[x, Y0 + 0.7, z]} rotation={[0, ry, 0]}>
+              <boxGeometry args={[0.12, 0.4, 0.03]} />
+              <meshStandardMaterial color={GLASS} roughness={0.4} />
+            </mesh>
+          ))}
+          {/* ușa de sub pridvor (latura de sud) */}
+          <mesh position={[-1.6, Y0 + 0.36, 0.955]}>
+            <boxGeometry args={[0.32, 0.72, 0.02]} />
+            <meshStandardMaterial color={WOOD} roughness={0.8} />
+          </mesh>
+          {/* ușița din altar */}
+          <mesh position={[1.42, Y0 + 0.28, 0.6]} rotation={[0, 0.9, 0]}>
+            <boxGeometry args={[0.18, 0.56, 0.02]} />
+            <meshStandardMaterial color={WOOD} roughness={0.8} />
+          </mesh>
+        </>
+      )}
+    </group>
+  );
+}
+
+/** Turla: bază octogonală, două rânduri de streșini, tambur cu ferestre, coif. */
+function Tower({ walls, roofs, tower, cross }: { walls: boolean; roofs: boolean; tower: boolean; cross: boolean }) {
+  const skirt1 = useMemo(() => bellRoof(1.0, 0.4, 8), []);
+  const skirt2 = useMemo(() => bellRoof(0.8, 0.34, 8), []);
+  const cap = useMemo(() => bellRoof(0.62, 1.3, 8), []);
+  const y1 = TOP + 0.5; // vârful bazei
+  return (
+    <group position={[TX, 0, 0]}>
+      {/* baza turlei, pe naos */}
+      <Part built={tower} color={WHITE} position={[0, TOP + 0.25, 0]}>
+        <cylinderGeometry args={[0.62, 0.62, 0.5, 8]} />
+      </Part>
+      <Part built={tower} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[0, y1, 0]} geometry={skirt1} />
+      <Part built={tower} color={WHITE} position={[0, y1 + 0.36, 0]}>
+        <cylinderGeometry args={[0.5, 0.5, 0.5, 8]} />
+      </Part>
+      <Part built={tower} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[0, y1 + 0.6, 0]} geometry={skirt2} />
+      {/* tamburul înalt cu ferestre */}
+      <Part built={tower} color={WHITE} position={[0, y1 + 1.24, 0]}>
+        <cylinderGeometry args={[0.42, 0.42, 1.16, 8]} />
+      </Part>
+      {tower &&
+        Array.from({ length: 8 }, (_, i) => {
+          const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+          const r = 0.4;
+          return (
+            <mesh key={i} position={[Math.sin(a) * r, y1 + 1.3, Math.cos(a) * r]} rotation={[0, a, 0]}>
+              <boxGeometry args={[0.09, 0.42, 0.02]} />
+              <meshStandardMaterial color={GLASS} roughness={0.4} />
+            </mesh>
+          );
+        })}
+      <Part built={tower} color={WHITE_SHADE} position={[0, y1 + 1.84, 0]}>
+        <cylinderGeometry args={[0.47, 0.47, 0.06, 8]} />
+      </Part>
+      <Part built={tower} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[0, y1 + 1.86, 0]} geometry={cap} />
+      <Cross built={cross} position={[0, y1 + 3.42, 0]} s={1.2} />
+    </group>
+  );
+}
+
+/** Cărămizile donatorului care cad și se așază pe zid. */
+type Drop = { id: number; x: number; z: number; ry: number; y: number; delay: number };
+
+function FallingBricks({ drops, startAt, onLand }: { drops: Drop[]; startAt: number; onLand?: () => void }) {
+  const refs = useRef<(THREE.Mesh | null)[]>([]);
+  const landed = useRef<Set<number>>(new Set());
+  const brick = useMemo(() => new THREE.MeshStandardMaterial({ color: '#b4623a', roughness: 0.9 }), []);
+  useEffect(() => {
+    landed.current = new Set();
+  }, [startAt]);
+  useFrame(({ clock }) => {
+    const now = clock.getElapsedTime();
+    drops.forEach((d, i) => {
+      const m = refs.current[i];
+      if (!m) return;
+      const t = (now - startAt - d.delay) / 0.55; // 0..1 cădere
+      if (t < 0) {
+        m.visible = false;
+        return;
+      }
+      m.visible = true;
+      const k = Math.min(1, t);
+      m.position.y = d.y + (1 - k * k) * 2.4;
+      m.rotation.x = (1 - k) * 1.6;
+      if (k >= 1 && !landed.current.has(d.id)) {
+        landed.current.add(d.id);
+        onLand?.();
+      }
+    });
+  });
+  return (
+    <group>
+      {drops.map((d, i) => (
+        <mesh
+          key={d.id}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          position={[d.x, d.y + 2.4, d.z]}
+          rotation={[0, d.ry, 0]}
+          material={brick}
+          castShadow
+          visible={false}
+        >
+          <boxGeometry args={[0.24, 0.1, 0.12]} />
+        </mesh>
       ))}
     </group>
   );
 }
 
-export default function Church3D({ percent = 0 }: { percent?: number }) {
+function Church({
+  percent,
+  hasDonations,
+  dropCount,
+  dropKey,
+  onBrickLand,
+}: {
+  percent: number;
+  hasDonations: boolean;
+  dropCount: number;
+  dropKey: number;
+  onBrickLand?: () => void;
+}) {
+  const g = useRef<THREE.Group>(null);
+  const p = Math.max(0, Math.min(100, percent));
+  const built = (at: number) => p >= at;
+
+  // Cât din ziduri e ridicat (0..1). Dacă există donații, se vede măcar primul
+  // rând de cărămizi pe temelie.
+  const rawFrac = (p - STAGE_AT.temelie) / (STAGE_AT.ziduri - STAGE_AT.temelie);
+  const frac = Math.max(hasDonations ? 0.07 : 0, Math.min(1, rawFrac));
+  const finished = rawFrac >= 1;
+  const wallTop = Y0 + frac * H;
+
+  // Planul care „taie” zidul de cărămidă la înălțimea reală (coordonate lume).
+  const clip = useMemo(() => new THREE.Plane(new THREE.Vector3(0, -1, 0), 0), []);
+  clip.constant = GROUP_Y + SCALE * wallTop;
+
+  const hip = useMemo(() => hipRoof(1.32, 1.24, 1.5, 0.42), []);
+  const apseRoof = useMemo(() => bellRoof(0.82, 1.15, 12), []);
+  const altarRoof = useMemo(() => bellRoof(1.0, 0.85, 12), []);
+  const naosRoof = useMemo(() => bellRoof(1.15, 0.55, 8), []);
+  const porchRoof = useMemo(() => bellRoof(0.62, 0.55, 4), []);
+
+  // Pozițiile cărămizilor donatorului, pe coama zidului (perimetrul pronaosului).
+  const [startAt, setStartAt] = useState(-100);
+  const drops = useMemo<Drop[]>(() => {
+    const n = Math.max(0, Math.min(36, dropCount));
+    const out: Drop[] = [];
+    const per = 2 * (3.2 + 1.9);
+    for (let i = 0; i < n; i++) {
+      const s = ((i * 0.37 + 0.11) % 1) * per;
+      let x = -2.2, z = -0.95, ry = 0;
+      if (s < 3.2) { x = -2.2 + s; z = 0.95; ry = 0; }
+      else if (s < 5.1) { x = 1.0 - 0.05; z = 0.95 - (s - 3.2); ry = Math.PI / 2; }
+      else if (s < 8.3) { x = 1.0 - (s - 5.1); z = -0.95; ry = 0; }
+      else { x = -2.2 + 0.05; z = -0.95 + (s - 8.3); ry = Math.PI / 2; }
+      const zz = z > 0 ? z - 0.05 : z + 0.05;
+      out.push({ id: dropKey * 1000 + i, x, z: zz, ry, y: wallTop + 0.05 + Math.floor(i / 12) * 0.1, delay: i * 0.14 });
+    }
+    return out;
+  }, [dropCount, dropKey, wallTop]);
+
+  useFrame(({ clock }, dt) => {
+    if (g.current) g.current.rotation.y += dt * 0.2;
+    if (dropKey > 0 && startAt < 0) setStartAt(clock.getElapsedTime() + 0.3);
+  });
+  useEffect(() => {
+    setStartAt(-100);
+  }, [dropKey]);
+
+  const roofs = built(STAGE_AT.acoperis);
+  const tower = built(STAGE_AT.turla);
+  const cross = built(STAGE_AT.cruce);
+
+  return (
+    <group ref={g} position={[0, GROUP_Y, 0]} scale={SCALE}>
+      {/* teren */}
+      <mesh receiveShadow position={[0, -0.12, 0]}>
+        <cylinderGeometry args={[3.6, 3.8, 0.22, 56]} />
+        <meshStandardMaterial color="#cdbd98" roughness={1} />
+      </mesh>
+      <mesh receiveShadow position={[-0.4, 0.0, 0]}>
+        <boxGeometry args={[4.6, 0.04, 3.9]} />
+        <meshStandardMaterial color="#8f9a6a" roughness={1} />
+      </mesh>
+
+      {/* temelia — beton, gata */}
+      <group>
+        <Part built={built(STAGE_AT.temelie)} color={CONCRETE} position={[-0.6, Y0 / 2, 0]}>
+          <boxGeometry args={[3.35, Y0, 2.05]} />
+        </Part>
+        {WALLS.filter((w) => w.kind === 'cyl').map((w, i) => (
+          <Part
+            key={i}
+            built={built(STAGE_AT.temelie)}
+            color={CONCRETE}
+            position={[w.pos[0], Y0 / 2, w.pos[1]]}
+          >
+            <cylinderGeometry args={[(w as any).r + 0.07, (w as any).r + 0.07, Y0, 28]} />
+          </Part>
+        ))}
+      </group>
+
+      <Walls frac={frac} finished={finished} clip={clip} />
+
+      {/* acoperișurile */}
+      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[-1.2, TOP, 0]} geometry={hip} />
+      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[TX, TOP, 0.95]} geometry={apseRoof} />
+      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[TX, TOP, -0.95]} geometry={apseRoof} />
+      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[1.05, TOP, 0]} geometry={altarRoof} />
+      <Part built={roofs} color={ROOF_EDGE} roughness={0.7} ghostColor={ROOF} position={[TX - 0.05, TOP, 0]} geometry={naosRoof} />
+
+      {/* pridvorul cu coloane (latura de sud) */}
+      <group position={[-1.6, 0, 1.38]}>
+        {[
+          [-0.3, -0.25],
+          [0.3, -0.25],
+          [-0.3, 0.25],
+          [0.3, 0.25],
+        ].map(([x, z], i) => (
+          <Part key={i} built={finished} color={WHITE} position={[x, Y0 + 0.4, z]}>
+            <cylinderGeometry args={[0.045, 0.05, 0.8, 10]} />
+          </Part>
+        ))}
+        <Part built={built(STAGE_AT.temelie)} color={CONCRETE} position={[0, Y0 / 2, 0]}>
+          <boxGeometry args={[0.8, Y0, 0.7]} />
+        </Part>
+        <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[0, Y0 + 0.8, 0]} rotation={[0, Math.PI / 4, 0]} geometry={porchRoof} />
+      </group>
+
+      <Tower walls={finished} roofs={roofs} tower={tower} cross={cross} />
+
+      {/* crucile: pe coama pronaosului și pe turlele absidelor */}
+      <Cross built={cross} position={[-1.62, TOP + 1.5 + 0.3, 0]} />
+      <Cross built={cross} position={[-0.78, TOP + 1.5 + 0.3, 0]} />
+      <Cross built={cross} position={[TX, TOP + 1.15 + 0.3, 0.95]} />
+      <Cross built={cross} position={[TX, TOP + 1.15 + 0.3, -0.95]} />
+
+      {dropCount > 0 && dropKey > 0 && <FallingBricks drops={drops} startAt={startAt} onLand={onBrickLand} />}
+    </group>
+  );
+}
+
+export default function Church3D({
+  percent = 0,
+  hasDonations = false,
+  dropCount = 0,
+  dropKey = 0,
+  onBrickLand,
+}: {
+  percent?: number;
+  hasDonations?: boolean;
+  /** câte cărămizi ale donatorului să cadă pe zid */
+  dropCount?: number;
+  /** se schimbă la fiecare apăsare pe „Pune-ți cărămizile” */
+  dropKey?: number;
+  onBrickLand?: () => void;
+}) {
   // Performanță: desenăm doar cât macheta e pe ecran, iar pe telefon fără
   // umbre și la rezoluție mai mică (altfel telefoanele slabe se blochează).
   const wrap = useRef<HTMLDivElement>(null);
@@ -258,26 +597,37 @@ export default function Church3D({ percent = 0 }: { percent?: number }) {
       <Canvas
         shadows={!light}
         frameloop={visible ? 'always' : 'never'}
-        camera={{ position: [5.8, 3.4, 6.4], fov: 40 }}
+        camera={{ position: [6.4, 3.8, 6.8], fov: 40 }}
         dpr={light ? [1, 1.5] : [1, 2]}
-        gl={{ antialias: !light, powerPreference: 'low-power' }}
+        gl={{ antialias: !light, powerPreference: 'low-power', localClippingEnabled: true } as any}
+        onCreated={({ gl }) => {
+          gl.localClippingEnabled = true;
+        }}
       >
         <color attach="background" args={['#f7edd9']} />
-        <fog attach="fog" args={['#f7edd9', 11, 22]} />
-        <ambientLight intensity={0.7} />
-        <directionalLight
-          position={[6, 10, 5]}
-          intensity={1.6}
-          castShadow={!light}
-          shadow-mapSize={[1024, 1024]}
-        />
+        <fog attach="fog" args={['#f7edd9', 12, 24]} />
+        <ambientLight intensity={0.75} />
+        <directionalLight position={[6, 10, 5]} intensity={1.5} castShadow={!light} shadow-mapSize={[1024, 1024]} />
         <directionalLight position={[-6, 4, -4]} intensity={0.4} color="#ffe9c4" />
-        <Float speed={1.2} rotationIntensity={0} floatIntensity={0.25} floatingRange={[-0.04, 0.04]}>
-          <Church percent={percent} />
-        </Float>
-        <ContactShadows frames={light ? 1 : Infinity} resolution={light ? 256 : 512} position={[0, -1.18, 0]} opacity={0.38} scale={14} blur={2.6} far={6} />
+        <Church
+          percent={percent}
+          hasDonations={hasDonations}
+          dropCount={dropCount}
+          dropKey={dropKey}
+          onBrickLand={onBrickLand}
+        />
+        <ContactShadows
+          frames={light ? 1 : Infinity}
+          resolution={light ? 256 : 512}
+          position={[0, -1.2, 0]}
+          opacity={0.35}
+          scale={14}
+          blur={2.6}
+          far={6}
+        />
         <Environment preset="sunset" />
         <OrbitControls
+          target={[0, 0.95, 0]}
           enablePan={false}
           enableZoom={false}
           minPolarAngle={Math.PI / 4.5}

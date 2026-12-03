@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { motion, useInView } from 'framer-motion';
 
@@ -20,20 +20,74 @@ const Church3D = dynamic(() => import('./church-3d'), {
  * (never an empty platform). The money sum is never shown.
  */
 const STAGES = [
-  { label: 'Temelie', at: 8 },
-  { label: 'Ziduri', at: 30 },
-  { label: 'Acoperiș', at: 55 },
-  { label: 'Turlă', at: 75 },
-  { label: 'Cruce', at: 95 },
+  { label: 'Temelie', at: 18 },
+  { label: 'Ziduri', at: 55 },
+  { label: 'Acoperiș', at: 75 },
+  { label: 'Turlă', at: 90 },
+  { label: 'Cruce', at: 98 },
 ] as const;
+
+/** Sunet de cărămidă așezată pe zid (sintetizat, fără fișiere). */
+function useBrickSound() {
+  const ctxRef = useRef<AudioContext | null>(null);
+  const last = useRef(0);
+  const unlock = useCallback(() => {
+    try {
+      if (!ctxRef.current) {
+        const AC = window.AudioContext || (window as any).webkitAudioContext;
+        if (AC) ctxRef.current = new AC();
+      }
+      ctxRef.current?.resume();
+    } catch {}
+  }, []);
+  const play = useCallback(() => {
+    const ctx = ctxRef.current;
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    if (now - last.current < 0.05) return;
+    last.current = now;
+    try {
+      // „clac”: zgomot scurt filtrat + o bufnitură joasă
+      const len = Math.floor(ctx.sampleRate * 0.09);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1400 + Math.random() * 500;
+      bp.Q.value = 1.1;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.55, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      src.connect(bp).connect(g).connect(ctx.destination);
+      src.start(now);
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(150, now);
+      o.frequency.exponentialRampToValueAtTime(70, now + 0.1);
+      const og = ctx.createGain();
+      og.gain.setValueAtTime(0.35, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      o.connect(og).connect(ctx.destination);
+      o.start(now);
+      o.stop(now + 0.13);
+    } catch {}
+  }, []);
+  return { unlock, play };
+}
 
 export function ChurchRising3D({
   percent,
   donors = 0,
   floor = 18,
+  myBricks = 0,
 }: {
   percent: number;
   donors?: number;
+  /** cărămizile donatorului de acum (pe pagina de mulțumire): le „pune” el pe zid */
+  myBricks?: number;
   /** minimum shown stage (defaults to the real construction stage, ~18%) */
   floor?: number;
 }) {
@@ -42,6 +96,14 @@ export function ChurchRising3D({
   const inView = useInView(ref, { once: true, margin: '-80px' });
   // Încărcăm 3D-ul (JS + WebGL) abia când macheta se apropie de ecran.
   const near = useInView(ref, { once: true, margin: '400px' });
+  const [dropKey, setDropKey] = useState(0);
+  const [placed, setPlaced] = useState(0);
+  const sound = useBrickSound();
+  const onLand = useCallback(() => {
+    sound.play();
+    setPlaced((n) => n + 1);
+  }, [sound]);
+  const shown = Math.min(36, myBricks);
 
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-2xl">
@@ -54,7 +116,13 @@ export function ChurchRising3D({
         }}
       >
         {near ? (
-          <Church3D percent={pct} />
+          <Church3D
+            percent={pct}
+            hasDonations={donors > 0}
+            dropCount={shown}
+            dropKey={dropKey}
+            onBrickLand={onLand}
+          />
         ) : (
           <div style={{ height: 'min(68vh, 440px)' }} aria-hidden />
         )}
@@ -64,6 +132,29 @@ export function ChurchRising3D({
           aria-hidden
         />
       </div>
+
+      {myBricks > 0 && (
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            onClick={() => {
+              sound.unlock();
+              setPlaced(0);
+              setDropKey((k) => k + 1);
+            }}
+            className="inline-flex items-center gap-2 rounded-full bg-burgundy px-6 py-3 text-sm font-semibold text-cream shadow-lg hover:bg-burgundy-dark transition-colors"
+          >
+            🧱 {dropKey === 0 ? 'Pune-ți cărămizile în zid' : 'Mai pune o dată'}
+          </button>
+          <p className="mt-2 text-sm text-ink-muted" aria-live="polite">
+            {dropKey === 0
+              ? `Ai dăruit ${myBricks} ${myBricks === 1 ? 'cărămidă' : 'cărămizi'} pentru biserică.`
+              : placed >= shown
+                ? `Cele ${myBricks} ${myBricks === 1 ? 'cărămidă a ta a fost pusă' : 'cărămizi ale tale au fost puse'} în zid. Mulțumim!`
+                : 'Se pun cărămizile tale…'}
+          </p>
+        </div>
+      )}
 
       <div className="mt-4">
         <div className="h-2.5 rounded-full bg-burgundy/10 overflow-hidden">
