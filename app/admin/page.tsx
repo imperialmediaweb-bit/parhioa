@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
-import { Heart, FileText, Image as ImageIcon, Users, Mail, ExternalLink, CalendarDays, BellRing, Building2 } from 'lucide-react';
+import { Heart, FileText, Image as ImageIcon, Users, Mail, ExternalLink, CalendarDays, BellRing, Building2, Smartphone } from 'lucide-react';
 import { MigrateImagesButton } from './migrate-images-button';
 import { ImportFeedButton } from './import-feed-button';
 import { RefetchImagesButton } from './refetch-images-button';
@@ -78,6 +78,17 @@ export default async function AdminDashboard({
     { label: 'Articole', value: postCount.toLocaleString('ro-RO'), sub: `${mediaCount} imagini` },
   ];
 
+  // Aplicația instalată: telefoane (anonim) și deschideri
+  const zi = new Date(Date.now() - 24 * 60 * 60 * 1000);
+  const sapt = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  const [appTotal, appAzi, appSapt, appAndroid, appIos] = await Promise.all([
+    prisma.appDevice.count().catch(() => 0),
+    prisma.appDevice.count({ where: { lastSeen: { gte: zi } } }).catch(() => 0),
+    prisma.appDevice.count({ where: { lastSeen: { gte: sapt } } }).catch(() => 0),
+    prisma.appDevice.count({ where: { platform: 'android' } }).catch(() => 0),
+    prisma.appDevice.count({ where: { platform: 'ios' } }).catch(() => 0),
+  ]);
+
   const ultimeleContracte = await prisma.sponsorshipContract
     .findMany({ orderBy: { createdAt: 'desc' }, take: 5 })
     .catch(() => [] as any[]);
@@ -110,6 +121,14 @@ export default async function AdminDashboard({
       href: `/admin/agenda${keyParam}`,
       icon: CalendarDays,
       stat: 'Program & cuvântări',
+      accent: 'burgundy',
+    },
+    {
+      title: 'Aplicația pe telefoane',
+      desc: `Folosită pe ${appAndroid} Android · ${appIos} iPhone · notificări pornite pe ${pushCount}`,
+      href: `/admin/anunturi${keyParam}`,
+      icon: Smartphone,
+      stat: `${appTotal} telefoane · ${appAzi} deschideri azi · ${appSapt} săptămâna asta`,
       accent: 'burgundy',
     },
     {

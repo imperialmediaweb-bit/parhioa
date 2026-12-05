@@ -6,26 +6,7 @@ import { OrthodoxCross } from './cross-divider';
 import { getPrayerForDay } from '@/lib/daily-prayers';
 import { anuntPostActiv } from '@/lib/anunt-post';
 
-type Service = { time: string; name: string };
-
-const WEEK: { day: string; services: Service[] }[] = [
-  { day: 'Luni', services: [{ time: '08:00', name: 'Acatistul Sf. Arhangheli' }] },
-  { day: 'Marți', services: [{ time: '08:00', name: 'Acatistul Sf. Ioan Botezătorul' }] },
-  { day: 'Miercuri', services: [{ time: '08:00', name: 'Acatistul Maicii Domnului' }] },
-  { day: 'Joi', services: [{ time: '08:00', name: 'Acatistul Sf. Nicolae' }] },
-  { day: 'Vineri', services: [{ time: '08:30', name: 'Sf. Maslu' }] },
-  {
-    day: 'Sâmbătă',
-    services: [{ time: '10:00', name: 'Pomenirea morților' }],
-  },
-  {
-    day: 'Duminică',
-    services: [
-      { time: '08:00', name: 'Utrenia' },
-      { time: '09:30', name: 'Sfânta Liturghie' },
-    ],
-  },
-];
+import { WEEK } from '@/lib/program-slujbe';
 
 const DAY_NAMES_RO = [
   'Duminică',

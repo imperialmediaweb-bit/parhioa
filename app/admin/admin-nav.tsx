@@ -7,6 +7,7 @@ const ITEMS = [
   { href: '/admin', label: 'Panou' },
   { href: '/admin/donatii', label: 'Donații' },
   { href: '/admin/firme', label: 'Contracte firme' },
+  { href: '/admin/slujbe', label: 'Slujbe speciale' },
   { href: '/admin/agenda', label: 'Agenda' },
   { href: '/admin/anunturi', label: 'Anunțuri' },
   { href: '/admin/blog', label: 'Blog' },

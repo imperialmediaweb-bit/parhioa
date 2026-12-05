@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { dataPeste } from '@/lib/program-slujbe';
+import { AppHome } from '@/components/site/app-home';
 import { FirmeBanner } from '@/components/site/firme-banner';
 import { Brau } from '@/components/site/brau';
 import dynamic from 'next/dynamic';
@@ -138,6 +140,10 @@ async function getHomeData() {
 }
 
 export default async function HomePage() {
+  // slujbe speciale (privegheri, sărbători) pentru „Următoarea slujbă” din aplicație
+  const specials = await prisma.specialService
+    .findMany({ where: { date: { gte: dataPeste(0), lte: dataPeste(8) } }, select: { date: true, time: true, name: true, place: true } })
+    .catch(() => []);
   const [{ posts, gallery, cloudinaryAssets, events }, IMG] = await Promise.all([
     getHomeData(),
     getImages(),
@@ -249,6 +255,9 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* ============= 0. ECRANUL APLICAȚIEI (doar în aplicația instalată) ============= */}
+      <AppHome anunt={posts?.[0] ? { title: posts[0].title, slug: posts[0].slug } : null} specials={specials} />
+
       {/* ============= 1. HERO SLIDER ============= */}
       <HeroSlider slides={HERO_SLIDES} />
 
@@ -256,7 +265,7 @@ export default async function HomePage() {
       <NewsTicker />
 
       {/* ============= 2. PROGRAM SLUJBE + SĂRBĂTOAREA ZILEI ============= */}
-      <section className="container py-10 sm:py-14">
+      <section id="program" className="container py-10 sm:py-14 scroll-mt-28">
         <div className="grid lg:grid-cols-3 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-2">
             <ProgramSlujbe />

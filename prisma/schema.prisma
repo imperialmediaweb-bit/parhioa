@@ -270,3 +270,36 @@ model SponsorshipSignedFile {
   data       Bytes
   createdAt  DateTime            @default(now())
 }
+
+// Telefoanele care folosesc aplicația instalată (anonim: doar un cod aleator
+// salvat pe telefon). Pentru cifrele din admin: instalări și deschideri.
+model AppDevice {
+  id          String   @id // cod aleator generat pe telefon
+  platform    String? // android | ios | desktop
+  opens       Int      @default(1)
+  firstSeen   DateTime @default(now())
+  lastSeen    DateTime @default(now())
+
+  @@index([lastSeen])
+}
+
+// Slujbe speciale adăugate de părinte (privegheri, sărbători, hramuri):
+// apar în „Următoarea slujbă” din aplicație și primesc reamintire cu o zi înainte.
+model SpecialService {
+  id        Int      @id @default(autoincrement())
+  date      String // AAAA-LL-ZZ (ora României)
+  time      String // HH:MM
+  name      String
+  place     String?
+  createdAt DateTime @default(now())
+
+  @@index([date])
+}
+
+// Reamintirile trimise (ca să nu plece aceeași notificare de două ori).
+model ReminderLog {
+  key    String   @id // ex. 2026-12-05
+  title  String
+  sentAt DateTime @default(now())
+  sent   Int      @default(0)
+}
