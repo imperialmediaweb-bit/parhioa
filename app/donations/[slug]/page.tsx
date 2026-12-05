@@ -8,6 +8,7 @@ import { Card } from '@/components/ui/card';
 import { DonateForm, type PresetTier } from '@/components/site/donate-form';
 import { ChurchProgress } from '@/components/site/church-progress';
 import { ChurchRising3D } from '@/components/site/church-rising-3d';
+import { SchitaDesen } from '@/components/site/schita-desen';
 import { ChurchRising } from '@/components/site/church-rising';
 import { CosturiZidire } from '@/components/site/costuri-zidire';
 import { prisma } from '@/lib/prisma';
@@ -292,6 +293,8 @@ export default async function DonationCampaignPage({
       </section>
 
       {isConstruction && <Faq items={PARISH_FAQ} />}
+
+      {isConstruction && <SchitaDesen />}
 
       {/* ── CENTERPIECE: the church rising ───────────────────────────────────── */}
       <section id="biserica-3d" className="container py-12 sm:py-16 scroll-mt-24">
