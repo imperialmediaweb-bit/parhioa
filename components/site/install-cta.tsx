@@ -27,6 +27,7 @@ export function InstallCTA() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<null | 'instalat' | 'anunturi' | 'manual'>(null);
   const [inApp, setInApp] = useState(false);
+  const [isAndroid, setIsAndroid] = useState(false);
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -39,7 +40,8 @@ export function InstallCTA() {
     const ua = window.navigator.userAgent;
     setIsIOS(/iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream);
     // deschis din WhatsApp / Facebook / Instagram: acolo nu se poate instala
-    setInApp(/; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua));
+    setInApp(/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp/i.test(ua));
+    setIsAndroid(/android/i.test(ua));
 
     const onBIP = (e: Event) => {
       e.preventDefault();
@@ -120,10 +122,23 @@ export function InstallCTA() {
       <div className="mx-auto max-w-sm rounded-2xl border border-gold/50 bg-white p-5 text-left">
         <p className="mb-2 font-display text-burgundy">Instalați din meniul Chrome:</p>
         <ol className="space-y-2 text-sm text-ink">
+          {inApp && isAndroid && (
+            <li className="pb-1">
+              <a
+                href={`intent://${typeof window !== 'undefined' ? window.location.host : 'parohiasfteodoradelasihla.ro'}/instaleaza#Intent;scheme=https;package=com.android.chrome;end`}
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-burgundy px-5 text-base font-semibold text-cream shadow-lg"
+              >
+                <Download className="h-5 w-5" /> Deschide în Chrome și instalează
+              </a>
+              <p className="mt-2 text-center text-[12.5px] text-ink-muted">Din Facebook sau WhatsApp nu se poate instala. Butonul vă duce în Chrome.</p>
+            </li>
+          )}
           {inApp && (
             <li className="flex gap-2">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">!</span>
-              Pagina e deschisă din WhatsApp sau Facebook. Apăsați cele 3 puncte de sus și alegeți „Deschide în Chrome”.
+              {isAndroid
+                ? 'Dacă butonul nu merge: apăsați cele 3 puncte de sus și alegeți „Deschide în Chrome” (sau „în browserul extern”).'
+                : 'Pagina e deschisă din WhatsApp sau Facebook. Apăsați cele 3 puncte și alegeți „Deschide în browser”.'}
             </li>
           )}
           <li className="flex gap-2">
