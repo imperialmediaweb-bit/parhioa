@@ -3,7 +3,7 @@ import { timingSafeEqual } from 'crypto';
 import { prisma } from '@/lib/prisma';
 import { isAdminKeyValid } from '@/lib/admin-auth';
 import { sendPushToAll, isPushConfigured } from '@/lib/push';
-import { reamintirePentruMaine, dataPeste } from '@/lib/program-slujbe';
+import { reamintirePentruMaine, reamintirePentruAzi, dataPeste } from '@/lib/program-slujbe';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -29,6 +29,7 @@ function isAuthorized(req: NextRequest): boolean {
  * Rulează în fiecare seară (~18:00 ora României): dacă mâine e Liturghia,
  * Maslul sau o slujbă specială (priveghere, sărbătoare), trimite o singură
  * notificare „Mâine… vă așteptăm”. Nu trimite de două ori pentru aceeași zi.
+ * ?azi=1 → notificarea de dimineață pentru tot ce e azi după ora 12 (spovedanie, slujbe speciale).
  * ?test=1 → arată doar ce s-ar trimite, fără să trimită.
  */
 export async function GET(req: NextRequest) {
@@ -36,10 +37,11 @@ export async function GET(req: NextRequest) {
   const specials = await prisma.specialService
     .findMany({ where: { date: { gte: dataPeste(0), lte: dataPeste(2) } } })
     .catch(() => []);
-  const r = reamintirePentruMaine(specials);
+  const azi = req.nextUrl.searchParams.get('azi') === '1';
+  const r = azi ? reamintirePentruAzi(specials) : reamintirePentruMaine(specials);
   if (!r) {
-    console.log('[reamintiri] mâine nu e nimic de anunțat');
-    return NextResponse.json({ ok: true, trimis: false, motiv: 'nimic mâine' });
+    console.log(`[reamintiri] ${azi ? 'azi după-amiază' : 'mâine'} nu e nimic de anunțat`);
+    return NextResponse.json({ ok: true, trimis: false, motiv: azi ? 'nimic azi după-amiază' : 'nimic mâine' });
   }
   if (req.nextUrl.searchParams.get('test') === '1') return NextResponse.json({ ok: true, test: true, ...r });
 

@@ -122,6 +122,23 @@ export function reamintirePentruMaine(specials: Special[] = [], now = new Date()
   };
 }
 
+/**
+ * Notificarea de dimineață (ora 10) pentru tot ce e azi după ora 12:00:
+ * din program (ex. spovedania de la 16:00) și slujbele speciale puse de părinte.
+ */
+export function reamintirePentruAzi(specials: Special[] = [], now = new Date()) {
+  const zi = slujbeleZilei(0, specials, now);
+  const dupaAmiaza = zi.list.filter((s) => s.time >= '12:00');
+  if (!dupaAmiaza.length) return null;
+  const p = dupaAmiaza[0];
+  const altele = dupaAmiaza.slice(1).map((s) => `${s.name} la ${s.time}`);
+  return {
+    key: `${zi.date}-azi`,
+    title: `Astăzi: ${p.name}`,
+    body: `De la ora ${p.time}, ${p.place || LOC_SLUJBE.nume}.${altele.length ? ` Și: ${altele.join(', ')}.` : ''} Vă așteptăm cu drag! ☩`,
+  };
+}
+
 /** „peste 2 zile și 5 ore” / „peste 40 de minute”. */
 export function catMaiEste(min: number): string {
   if (min < 1) return 'acum';
