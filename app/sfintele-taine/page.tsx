@@ -101,7 +101,7 @@ const TAINE: Taina[] = [
     subtitlu: 'Petrecerea la cele veșnice',
     simbol: '✞',
     text: 'Sunați-l pe părinte cât mai repede, ca să stabiliți împreună ziua și ora. Vă îndrumă și cu toate rânduielile.',
-    acte: ['Certificatul de deces', 'Actul de identitate al celui adormit (copie)'],
+    acte: ['Certificatul de deces'],
     mesaj: 'Bună ziua, părinte! Avem nevoie de o slujbă de înmormântare.',
   },
   {
