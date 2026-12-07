@@ -110,6 +110,17 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
           </Link>
         )}
 
+        <Link
+          href="/sfintele-taine"
+          className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-white/10 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl transition active:scale-[0.98]"
+        >
+          <span className="text-left">
+            <span className="block font-ceremonial text-[11px] uppercase tracking-[0.2em] text-gold">Sfintele Taine</span>
+            <span className="block text-[15px] text-cream">Botez, cununie, spovedanie, Maslu, parastas</span>
+          </span>
+          <span aria-hidden className="text-2xl text-gold">›</span>
+        </Link>
+
         <div className="mt-3 grid grid-cols-3 gap-2.5">
           {BUTOANE.map((b) => {
             const ext = b.href.startsWith('http');
