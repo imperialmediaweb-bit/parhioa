@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Download, Bell, Check, Share, Plus } from 'lucide-react';
+import { Download, Bell, Check, Share, Plus, ArrowDown } from 'lucide-react';
 
 type BIPEvent = Event & {
   prompt: () => Promise<void>;
@@ -28,6 +28,7 @@ export function InstallCTA() {
   const [done, setDone] = useState<null | 'instalat' | 'anunturi' | 'manual'>(null);
   const [inApp, setInApp] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
+  const [isCriOS, setIsCriOS] = useState(false);
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -42,6 +43,7 @@ export function InstallCTA() {
     // deschis din WhatsApp / Facebook / Instagram: acolo nu se poate instala
     setInApp(/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp/i.test(ua));
     setIsAndroid(/android/i.test(ua));
+    setIsCriOS(/CriOS/i.test(ua));
 
     const onBIP = (e: Event) => {
       e.preventDefault();
@@ -120,7 +122,7 @@ export function InstallCTA() {
   if (done === 'manual' || (inApp && !isIOS && !standalone)) {
     return (
       <div className="mx-auto max-w-sm rounded-2xl border border-gold/50 bg-white p-5 text-left">
-        <p className="mb-2 font-display text-burgundy">Instalați din meniul Chrome:</p>
+        <p className="mb-2 font-display text-burgundy">{inApp ? 'Încă un pas: deschideți în Chrome' : 'Instalați din meniul Chrome:'}</p>
         <ol className="space-y-2 text-sm text-ink">
           {inApp && isAndroid && (
             <li className="pb-1">
@@ -158,25 +160,69 @@ export function InstallCTA() {
     );
   }
 
-  // iPhone/iPad: can't trigger install programmatically — show the steps.
+  // iPhone/iPad: Apple nu permite instalarea dintr-un buton — arătăm pașii, mari și clari.
   if (isIOS && !standalone) {
+    const nr = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-base font-semibold text-cream';
+    const ico = 'mx-0.5 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-burgundy/30 bg-cream-card align-middle text-burgundy';
+    const host = typeof window !== 'undefined' ? window.location.host : 'parohiasfteodoradelasihla.ro';
     return (
-      <div className="rounded-2xl border border-gold/50 bg-white p-5 text-left max-w-sm mx-auto">
-        <p className="font-display text-burgundy mb-2">Pe iPhone / iPad:</p>
-        <ol className="text-sm text-ink space-y-2">
-          <li className="flex items-center gap-2">
-            <span className="h-6 w-6 rounded-full bg-burgundy text-cream text-xs flex items-center justify-center shrink-0">1</span>
-            Apasă <Share className="inline h-4 w-4 text-burgundy" /> (Partajează), jos în Safari.
+      <div className="mx-auto max-w-sm rounded-3xl border border-gold/50 bg-white p-5 text-left shadow-lg">
+        <p className="font-display text-xl text-burgundy">Pe iPhone, în 3 pași</p>
+
+        {inApp && (
+          <div className="mt-3 rounded-2xl bg-burgundy/5 p-3 ring-1 ring-burgundy/15">
+            <p className="text-[14px] text-ink">Ați venit de pe Facebook. Apăsați întâi butonul de mai jos, apoi urmați cei 3 pași:</p>
+            <a
+              href={`x-safari-https://${host}/instaleaza`}
+              className="mt-2 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-burgundy px-5 text-base font-semibold text-cream shadow"
+            >
+              <Download className="h-5 w-5" /> Deschide și instalează
+            </a>
+            <p className="mt-2 text-[12.5px] text-ink-muted">
+              Dacă butonul nu face nimic: apăsați „···” (jos sau sus, în dreapta) și alegeți „Deschide în browserul extern”.
+            </p>
+          </div>
+        )}
+
+        <ol className="mt-4 space-y-4 text-[15px] leading-snug text-ink">
+          <li className="flex items-start gap-3">
+            <span className={nr}>1</span>
+            <span>
+              Apăsați butonul <strong>Partajează</strong>{' '}
+              <span className={ico}>
+                <Share className="h-4 w-4" />
+              </span>
+              <span className="mt-0.5 block text-[13px] text-ink-muted">
+                {isCriOS ? 'În Chrome e sus, în dreapta barei de adresă.' : 'E jos, în mijlocul ecranului. Dacă nu-l vedeți, apăsați întâi „···”.'}
+              </span>
+            </span>
           </li>
-          <li className="flex items-center gap-2">
-            <span className="h-6 w-6 rounded-full bg-burgundy text-cream text-xs flex items-center justify-center shrink-0">2</span>
-            Alege <Plus className="inline h-4 w-4 text-burgundy" /> „Adaugă la ecranul principal”.
+          <li className="flex items-start gap-3">
+            <span className={nr}>2</span>
+            <span>
+              Derulați în jos și alegeți <strong>„Adaugă la ecranul principal”</strong>{' '}
+              <span className={ico}>
+                <Plus className="h-4 w-4" />
+              </span>
+            </span>
           </li>
-          <li className="flex items-center gap-2">
-            <span className="h-6 w-6 rounded-full bg-burgundy text-cream text-xs flex items-center justify-center shrink-0">3</span>
-            Deschide aplicația și apasă „Primește anunțuri”.
+          <li className="flex items-start gap-3">
+            <span className={nr}>3</span>
+            <span>
+              Apăsați <strong>„Adaugă”</strong>, sus în dreapta.
+              <span className="mt-0.5 block text-[13px] text-ink-muted">Iconița „Sf. Teodora” apare pe ecranul telefonului.</span>
+            </span>
           </li>
         </ol>
+        <p className="mt-4 flex items-start gap-2 rounded-2xl bg-cream-card px-3 py-2.5 text-[13.5px] text-ink">
+          <Bell className="mt-0.5 h-4 w-4 shrink-0 text-burgundy" />
+          La final, deschideți aplicația de pe ecran și apăsați „Primește anunțuri”, ca să primiți notificările pentru slujbe.
+        </p>
+        {!inApp && !isCriOS && (
+          <p aria-hidden className="mt-4 flex animate-bounce items-center justify-center gap-1.5 text-[13px] font-semibold text-burgundy">
+            <ArrowDown className="h-4 w-4" /> butonul Partajează e aici, jos
+          </p>
+        )}
       </div>
     );
   }
