@@ -25,7 +25,8 @@ export function InstallCTA() {
   const [standalone, setStandalone] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<null | 'instalat' | 'anunturi' | 'manual'>(null);
+  const [inApp, setInApp] = useState(false);
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -37,6 +38,8 @@ export function InstallCTA() {
     setStandalone(s);
     const ua = window.navigator.userAgent;
     setIsIOS(/iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream);
+    // deschis din WhatsApp / Facebook / Instagram: acolo nu se poate instala
+    setInApp(/; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(ua));
 
     const onBIP = (e: Event) => {
       e.preventDefault();
@@ -70,24 +73,72 @@ export function InstallCTA() {
   const onClick = async () => {
     setBusy(true);
     try {
-      if (deferred) {
-        await deferred.prompt();
-        try {
-          await deferred.userChoice;
-        } catch {}
-        setDeferred(null);
+      if (standalone) {
+        await subscribePush();
+        setDone('anunturi');
+        return;
       }
+      if (!deferred) {
+        // Chrome nu oferă instalarea (deja instalată, dezinstalată recent sau browser din WhatsApp):
+        // NU spunem „instalată”; arătăm pașii. Anunțurile le pornim oricum.
+        await subscribePush();
+        setDone('manual');
+        return;
+      }
+      await deferred.prompt();
+      let outcome: 'accepted' | 'dismissed' = 'dismissed';
+      try {
+        outcome = (await deferred.userChoice).outcome;
+      } catch {}
+      setDeferred(null);
+      if (outcome !== 'accepted') return; // a renunțat: rămâne butonul
       await subscribePush();
-      setDone(true);
+      setDone('instalat');
     } finally {
       setBusy(false);
     }
   };
 
-  if (done) {
+  if (done === 'instalat' || done === 'anunturi') {
     return (
-      <div className="inline-flex items-center gap-2 rounded-full bg-green-600 text-white px-6 py-3 font-medium">
-        <Check className="h-5 w-5" /> Gata! Aplicația e instalată și vei primi anunțuri.
+      <div className="mx-auto max-w-sm rounded-2xl bg-green-600 px-6 py-4 text-left text-white">
+        <p className="flex items-center gap-2 font-medium">
+          <Check className="h-5 w-5" /> {done === 'instalat' ? 'Se instalează!' : 'Gata! Vei primi anunțurile.'}
+        </p>
+        {done === 'instalat' && (
+          <p className="mt-1.5 text-sm text-white/90">
+            Iconița „Sf. Teodora” apare în câteva secunde. Dacă nu e pe ecran, trageți în sus de jos și căutați „Teodora” în lista de
+            aplicații.
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  if (done === 'manual' || (inApp && !isIOS && !standalone)) {
+    return (
+      <div className="mx-auto max-w-sm rounded-2xl border border-gold/50 bg-white p-5 text-left">
+        <p className="mb-2 font-display text-burgundy">Instalați din meniul Chrome:</p>
+        <ol className="space-y-2 text-sm text-ink">
+          {inApp && (
+            <li className="flex gap-2">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">!</span>
+              Pagina e deschisă din WhatsApp sau Facebook. Apăsați cele 3 puncte de sus și alegeți „Deschide în Chrome”.
+            </li>
+          )}
+          <li className="flex gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">1</span>
+            În Chrome, apăsați cele 3 puncte din dreapta sus.
+          </li>
+          <li className="flex gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">2</span>
+            Alegeți „Instalați aplicația” sau „Adăugați pe ecranul de pornire”.
+          </li>
+          <li className="flex gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">3</span>
+            Dacă scrie „Deschideți aplicația”, e deja instalată: căutați „Teodora” în lista de aplicații și trageți iconița pe ecran.
+          </li>
+        </ol>
       </div>
     );
   }
