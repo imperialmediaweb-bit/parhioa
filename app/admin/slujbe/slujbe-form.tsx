@@ -11,6 +11,7 @@ export function SlujbeForm({ adminKey }: { adminKey?: string }) {
   const [time, setTime] = useState('18:00');
   const [name, setName] = useState('Priveghere');
   const [place, setPlace] = useState('');
+  const [notify, setNotify] = useState(true);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const q = adminKey ? `?key=${encodeURIComponent(adminKey)}` : '';
@@ -21,12 +22,16 @@ export function SlujbeForm({ adminKey }: { adminKey?: string }) {
     const res = await fetch(`/api/admin/slujbe${q}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ date, time, name, place }),
+      body: JSON.stringify({ date, time, name, place, notify }),
     });
     const d = await res.json().catch(() => ({}));
     setBusy(false);
     if (!res.ok) return setMsg(d.error || 'Nu s-a putut salva.');
-    setMsg('Adăugată. Oamenii primesc reamintire cu o zi înainte, seara.');
+    setMsg(
+      d.notificari
+        ? `Adăugată. Anunț trimis acum pe ${d.notificari.sent} telefoane; reamintire și cu o zi înainte, seara.`
+        : 'Adăugată. Oamenii primesc reamintire cu o zi înainte, seara.',
+    );
     setDate('');
     router.refresh();
   };
@@ -53,6 +58,10 @@ export function SlujbeForm({ adminKey }: { adminKey?: string }) {
       <label className="block sm:col-span-2">
         <span className="text-[13px] font-semibold text-navy">Locul (opțional)</span>
         <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="implicit: Biserica „Buna-Vestire”" className={inp} />
+      </label>
+      <label className="sm:col-span-2 flex items-center gap-2.5 text-[14px] text-navy">
+        <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-5 w-5 accent-burgundy" />
+        Anunță acum pe telefoane (notificare în aplicație)
       </label>
       <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
         <button disabled={busy} className="rounded-full bg-burgundy px-6 py-2.5 text-sm font-semibold text-cream disabled:opacity-60">
