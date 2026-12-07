@@ -101,8 +101,8 @@ export function nextService(now = new Date(), specials: Special[] = []): NextSer
   return null;
 }
 
-/** Slujbele fixe pentru care se trimite reamintire cu o zi înainte (Liturghia și Maslul, nu acatistele). */
-const deReamintit = (name: string) => /Liturghie|Maslu/.test(name);
+/** Seara dinainte: tot ce e dimineața (înainte de ora 12); ce e după-amiază se anunță în aceeași zi, la ora 10. */
+const deReamintit = (time: string) => time < '12:00';
 
 /**
  * Reamintirea pentru mâine (sau null dacă mâine nu e nimic de anunțat):
@@ -110,9 +110,9 @@ const deReamintit = (name: string) => /Liturghie|Maslu/.test(name);
  */
 export function reamintirePentruMaine(specials: Special[] = [], now = new Date()) {
   const zi = slujbeleZilei(1, specials, now);
-  const deAnuntat = zi.list.filter((s) => s.speciala || deReamintit(s.name));
+  const deAnuntat = zi.list.filter((s) => s.speciala || deReamintit(s.time));
   if (!deAnuntat.length) return null;
-  const principala = deAnuntat.find((s) => s.speciala) || deAnuntat[deAnuntat.length - 1];
+  const principala = deAnuntat.find((s) => s.speciala) || deAnuntat[0];
   const loc = principala.place || LOC_SLUJBE.nume;
   const altele = deAnuntat.filter((s) => s !== principala).map((s) => `${s.name} la ${s.time}`);
   return {
