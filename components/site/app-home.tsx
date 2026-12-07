@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Heart, ScrollText, CalendarDays, Newspaper, Phone, MapPin, Bell } from 'lucide-react';
+import { Heart, ScrollText, CalendarDays, Newspaper, Phone, MapPin, Bell, BellRing } from 'lucide-react';
+import { stareNotificari, pornesteNotificari, TEXT_NOTIFICARI_BLOCATE, type StareNotificari } from '@/lib/push-client';
 import { nextService, catMaiEste, LOC_SLUJBE, type NextService, type Special } from '@/lib/program-slujbe';
 
 type Anunt = { title: string; slug: string } | null;
@@ -60,11 +61,14 @@ const BUTOANE = [
 export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Special[] }) {
   const [show, setShow] = useState(false);
   const [next, setNext] = useState<NextService | null>(null);
+  const [notif, setNotif] = useState<StareNotificari | null>(null);
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!isApp()) return;
     setShow(true);
     ping();
+    stareNotificari().then(setNotif);
     const tick = () => setNext(nextService(new Date(), specials));
     tick();
     const t = setInterval(tick, 30_000);
@@ -108,6 +112,34 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
               <span className="line-clamp-2 text-[15px] text-cream">{anunt.title}</span>
             </span>
           </Link>
+        )}
+
+        {(notif === 'oprit' || notif === 'blocat') && (
+          <div className="mt-3 rounded-2xl border border-gold/60 bg-gold/15 p-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl">
+            {notif === 'oprit' ? (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={async () => {
+                  setBusy(true);
+                  setNotif(await pornesteNotificari());
+                  setBusy(false);
+                }}
+                className="flex w-full items-center gap-3 text-left disabled:opacity-60"
+              >
+                <BellRing className="h-6 w-6 shrink-0 text-gold" />
+                <span>
+                  <span className="block text-[15px] font-semibold text-cream">{busy ? 'Un moment…' : 'Pornește notificările'}</span>
+                  <span className="block text-[13px] text-cream/80">Apăsați aici, apoi „Permite”. Vă anunțăm înainte de slujbe.</span>
+                </span>
+              </button>
+            ) : (
+              <p className="flex items-start gap-3 text-[13.5px] leading-snug text-cream">
+                <BellRing className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
+                {TEXT_NOTIFICARI_BLOCATE}
+              </p>
+            )}
+          </div>
         )}
 
         <Link

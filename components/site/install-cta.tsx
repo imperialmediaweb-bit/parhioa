@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Download, Bell, Check, Share, Plus, ArrowDown } from 'lucide-react';
+import { TEXT_NOTIFICARI_BLOCATE } from '@/lib/push-client';
 
 type BIPEvent = Event & {
   prompt: () => Promise<void>;
@@ -25,7 +26,8 @@ export function InstallCTA() {
   const [standalone, setStandalone] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<null | 'instalat' | 'anunturi' | 'manual'>(null);
+  const [done, setDone] = useState<null | 'instalat' | 'anunturi' | 'manual' | 'refuz'>(null);
+  const [faraNotif, setFaraNotif] = useState(false);
   const [inApp, setInApp] = useState(false);
   const [isAndroid, setIsAndroid] = useState(false);
   const [isCriOS, setIsCriOS] = useState(false);
@@ -53,12 +55,12 @@ export function InstallCTA() {
     return () => window.removeEventListener('beforeinstallprompt', onBIP);
   }, []);
 
-  const subscribePush = async () => {
-    if (!VAPID || !('serviceWorker' in navigator) || !('PushManager' in window)) return;
+  const subscribePush = async (): Promise<boolean> => {
+    if (!VAPID || !('serviceWorker' in navigator) || !('PushManager' in window)) return false;
     try {
-      if (!('Notification' in window)) return;
+      if (!('Notification' in window)) return false;
       const perm = await Notification.requestPermission();
-      if (perm !== 'granted') return;
+      if (perm !== 'granted') return false;
       const reg = await navigator.serviceWorker.ready;
       const sub =
         (await reg.pushManager.getSubscription()) ||
@@ -71,15 +73,17 @@ export function InstallCTA() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ subscription: sub }),
       });
-    } catch {}
+      return true;
+    } catch {
+      return false;
+    }
   };
 
   const onClick = async () => {
     setBusy(true);
     try {
       if (standalone) {
-        await subscribePush();
-        setDone('anunturi');
+        setDone((await subscribePush()) ? 'anunturi' : 'refuz');
         return;
       }
       if (!deferred) {
@@ -96,12 +100,22 @@ export function InstallCTA() {
       } catch {}
       setDeferred(null);
       if (outcome !== 'accepted') return; // a renunțat: rămâne butonul
-      await subscribePush();
+      setFaraNotif(!(await subscribePush()));
       setDone('instalat');
     } finally {
       setBusy(false);
     }
   };
+
+  if (done === 'refuz') {
+    return (
+      <div className="mx-auto max-w-sm rounded-2xl border border-gold/60 bg-white px-5 py-4 text-left text-[14.5px] leading-snug text-ink">
+        <p className="flex items-start gap-2">
+          <Bell className="mt-0.5 h-5 w-5 shrink-0 text-burgundy" /> {TEXT_NOTIFICARI_BLOCATE}
+        </p>
+      </div>
+    );
+  }
 
   if (done === 'instalat' || done === 'anunturi') {
     return (
@@ -113,6 +127,11 @@ export function InstallCTA() {
           <p className="mt-1.5 text-sm text-white/90">
             Iconița „Sf. Teodora” apare în câteva secunde. Dacă nu e pe ecran, trageți în sus de jos și căutați „Teodora” în lista de
             aplicații.
+          </p>
+        )}
+        {done === 'instalat' && faraNotif && (
+          <p className="mt-2 rounded-xl bg-white/15 px-3 py-2 text-sm text-white">
+            Notificările nu sunt pornite încă. Deschideți aplicația și apăsați „Pornește notificările”.
           </p>
         )}
       </div>

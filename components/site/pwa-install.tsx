@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { TEXT_NOTIFICARI_BLOCATE } from '@/lib/push-client';
 import { Download, X, Share, Bell, Check } from 'lucide-react';
 
 type BIPEvent = Event & {
@@ -37,6 +38,7 @@ export function PwaInstall() {
   const [subscribed, setSubscribed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
+  const [refuz, setRefuz] = useState(false);
 
   useEffect(() => {
     if ('serviceWorker' in navigator) {
@@ -148,15 +150,20 @@ export function PwaInstall() {
         setDeferred(null);
       }
       // 2) Turn on announcements (asks permission once).
-      await subscribePush();
-      setDone(true);
-      setTimeout(() => setShow(false), 2200);
+      const ok = await subscribePush();
+      if (ok) {
+        setDone(true);
+        setTimeout(() => setShow(false), 2200);
+      } else {
+        setRefuz(true); // nu spunem „Gata” dacă notificările nu s-au pornit
+      }
     } finally {
       setBusy(false);
     }
   };
 
-  if (!show || pathname === '/instaleaza') return null;
+  // pe /instaleaza e butonul mare; în aplicație, pe prima pagină, e placa „Pornește notificările”
+  if (!show || pathname === '/instaleaza' || (standalone && pathname === '/')) return null;
 
   const label = standalone ? 'Primește anunțuri' : 'Instalează + anunțuri';
 
@@ -178,6 +185,8 @@ export function PwaInstall() {
               (Partajează) în Safari → „Adaugă la ecranul principal”. Apoi deschide
               aplicația și pornești anunțurile.
             </p>
+          ) : refuz ? (
+            <p className="text-xs text-ink mt-1 leading-snug">{TEXT_NOTIFICARI_BLOCATE}</p>
           ) : done ? (
             <p className="text-xs text-green-700 mt-1 leading-snug flex items-center gap-1">
               <Check className="h-3.5 w-3.5" /> Gata! Vei primi anunțurile parohiei.
@@ -188,7 +197,7 @@ export function PwaInstall() {
               anunță ceva nou.
             </p>
           )}
-          {!iosHint && !done && (
+          {!iosHint && !done && !refuz && (
             <button
               onClick={onClick}
               disabled={busy}
