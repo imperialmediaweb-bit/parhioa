@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { Download, X, Share, Bell, Check } from 'lucide-react';
 
 type BIPEvent = Event & {
@@ -27,6 +28,8 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
  * notification permission and subscribes to push.
  */
 export function PwaInstall() {
+  // pe /instaleaza e deja butonul mare din pagină: fără al doilea buton peste el
+  const pathname = usePathname();
   const [deferred, setDeferred] = useState<BIPEvent | null>(null);
   const [show, setShow] = useState(false);
   const [iosHint, setIosHint] = useState(false);
@@ -153,7 +156,7 @@ export function PwaInstall() {
     }
   };
 
-  if (!show) return null;
+  if (!show || pathname === '/instaleaza') return null;
 
   const label = standalone ? 'Primește anunțuri' : 'Instalează + anunțuri';
 
