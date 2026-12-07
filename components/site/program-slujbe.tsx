@@ -128,6 +128,11 @@ export function ProgramSlujbe() {
                         >
                           {s.name}
                         </p>
+                        {s.place && (
+                          <p className={`mt-0.5 text-[9.5px] sm:text-[10.5px] italic ${isToday ? 'text-cream/75' : 'text-burgundy/60'}`}>
+                            {s.place}
+                          </p>
+                        )}
                       </div>
                     ))
                   )}

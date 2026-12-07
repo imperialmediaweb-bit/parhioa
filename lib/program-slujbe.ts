@@ -2,22 +2,29 @@
  * Programul săptămânal al slujbelor (un singur loc pentru site și aplicație)
  * + calculul „următoarei slujbe”, în ora României.
  */
-export type Service = { time: string; name: string };
+export type Service = { time: string; name: string; place?: string };
 
+const SPOVEDANIE: Service = { time: '16:00', name: 'Taina Sfintei Spovedanii', place: 'Casa de prăznuire' };
+
+/** Programul săptămânal din decembrie, dat de părintele Cătălin (luni–miercuri: fără slujbe). */
 export const WEEK: { day: string; services: Service[] }[] = [
-  { day: 'Luni', services: [{ time: '08:00', name: 'Acatistul Sf. Arhangheli' }] },
-  { day: 'Marți', services: [{ time: '08:00', name: 'Acatistul Sf. Ioan Botezătorul' }] },
-  { day: 'Miercuri', services: [{ time: '08:00', name: 'Acatistul Maicii Domnului' }] },
-  { day: 'Joi', services: [{ time: '08:00', name: 'Acatistul Sf. Nicolae' }] },
-  { day: 'Vineri', services: [{ time: '08:30', name: 'Sf. Maslu' }] },
-  { day: 'Sâmbătă', services: [{ time: '10:00', name: 'Pomenirea morților' }] },
+  { day: 'Luni', services: [] },
+  { day: 'Marți', services: [] },
+  { day: 'Miercuri', services: [] },
+  { day: 'Joi', services: [SPOVEDANIE] },
   {
-    day: 'Duminică',
+    day: 'Vineri',
+    services: [{ time: '08:30', name: 'Aghiasma Mică și Sfântul Maslu' }, SPOVEDANIE],
+  },
+  {
+    day: 'Sâmbătă',
     services: [
-      { time: '08:00', name: 'Utrenia' },
-      { time: '09:30', name: 'Sfânta Liturghie' },
+      { time: '07:30', name: 'Sfânta Liturghie' },
+      { time: '09:30', name: 'Pomenirea celor adormiți' },
+      SPOVEDANIE,
     ],
   },
+  { day: 'Duminică', services: [{ time: '08:00', name: 'Utrenia și Sfânta Liturghie' }] },
 ];
 
 export const LOC_SLUJBE = {
@@ -74,7 +81,7 @@ export function slujbeleZilei(add: number, specials: Special[] = [], now = new D
   const { wd } = nowInRomania(now);
   const d = (wd + add) % 7;
   const date = dataPeste(add, now);
-  const fixe = (WEEK.find((w) => DAY_INDEX[w.day] === d)?.services || []).map((s) => ({ ...s, place: null as string | null, speciala: false }));
+  const fixe = (WEEK.find((w) => DAY_INDEX[w.day] === d)?.services || []).map((s) => ({ time: s.time, name: s.name, place: (s.place || null) as string | null, speciala: false }));
   const spec = specials.filter((s) => s.date === date).map((s) => ({ time: s.time, name: s.name, place: s.place || null, speciala: true }));
   return { day: ZILE[d], date, list: [...spec, ...fixe].sort((a, b) => a.time.localeCompare(b.time)) };
 }
@@ -94,8 +101,8 @@ export function nextService(now = new Date(), specials: Special[] = []): NextSer
   return null;
 }
 
-/** Slujbele fixe pentru care se trimite reamintire cu o zi înainte (nu acatistele zilnice). */
-const REAMINTIRE_FIXE = ['Sfânta Liturghie', 'Sf. Maslu'];
+/** Slujbele fixe pentru care se trimite reamintire cu o zi înainte (Liturghia și Maslul, nu acatistele). */
+const deReamintit = (name: string) => /Liturghie|Maslu/.test(name);
 
 /**
  * Reamintirea pentru mâine (sau null dacă mâine nu e nimic de anunțat):
@@ -103,7 +110,7 @@ const REAMINTIRE_FIXE = ['Sfânta Liturghie', 'Sf. Maslu'];
  */
 export function reamintirePentruMaine(specials: Special[] = [], now = new Date()) {
   const zi = slujbeleZilei(1, specials, now);
-  const deAnuntat = zi.list.filter((s) => s.speciala || REAMINTIRE_FIXE.includes(s.name));
+  const deAnuntat = zi.list.filter((s) => s.speciala || deReamintit(s.name));
   if (!deAnuntat.length) return null;
   const principala = deAnuntat.find((s) => s.speciala) || deAnuntat[deAnuntat.length - 1];
   const loc = principala.place || LOC_SLUJBE.nume;

@@ -65,12 +65,12 @@ export default async function AdminSlujbePage({ searchParams }: { searchParams: 
       )}
 
       <h2 className="mt-8 font-display text-xl text-burgundy">Programul săptămânal</h2>
-      <p className="mt-1 text-[12px] text-ink-soft">Reamintire automată pentru Sfânta Liturghie (sâmbătă seara) și Sf. Maslu (joi seara).</p>
+      <p className="mt-1 text-[12px] text-ink-soft">Reamintire automată, cu o zi înainte, pentru Sfânta Liturghie și Sfântul Maslu.</p>
       <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {WEEK.map((w) => (
           <li key={w.day} className="rounded-xl border border-border bg-white px-4 py-2.5 text-sm">
             <span className="font-semibold text-navy">{w.day}:</span>{' '}
-            {w.services.map((s) => `${s.time} ${s.name}`).join(' · ')}
+            {w.services.map((s) => `${s.time} ${s.name}${s.place ? ` (${s.place})` : ''}`).join(' · ')}
           </li>
         ))}
       </ul>
