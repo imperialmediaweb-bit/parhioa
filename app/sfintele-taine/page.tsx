@@ -42,12 +42,8 @@ const TAINE: Taina[] = [
     titlu: 'Sfântul Botez',
     subtitlu: 'Nașterea din nou, prin apă și prin Duh',
     simbol: '✢',
-    text: 'Prin Botez, pruncul devine fiu al lui Dumnezeu și mădular al Bisericii. Botezul se face cu programare, de obicei după Sfânta Liturghie.',
-    acte: [
-      'Certificatul de naștere al copilului (copie)',
-      'Actele de identitate ale părinților și ale nașilor',
-      'Certificatul de căsătorie religioasă al nașilor, dacă sunt căsătoriți',
-    ],
+    text: 'Prin Sfânta Taină a Botezului, pruncul se naște duhovnicește din apă și din Duh Sfânt, se îmbracă în Hristos, devine fiu al lui Dumnezeu după har și mădular al Sfintei Biserici, pășind pe calea mântuirii.\nSfânta Taină a Botezului se poate săvârși în orice zi a anului, cu programare prealabilă, de comun acord cu preotul paroh.',
+    acte: ['Certificatul de naștere al copilului (copie)'],
     aduceti: ['Lumânarea de botez', 'Trusoul: cămășuța albă, prosopul și scutecul', 'Un prosop pentru preot'],
     mesaj: 'Bună ziua, părinte! Aș dori să programez un botez.',
   },
@@ -57,13 +53,8 @@ const TAINE: Taina[] = [
     subtitlu: 'Binecuvântarea familiei creștine',
     simbol: '♁',
     text: 'Mirii se pregătesc prin spovedanie și împărtășanie. Cununia religioasă se face după cea civilă. În posturi nu se fac cununii, așa că e bine să vorbiți cu părintele din timp.',
-    acte: [
-      'Certificatul de căsătorie civilă (original și copie)',
-      'Actele de identitate ale mirilor și ale nașilor',
-      'Certificatele de botez ale mirilor, dacă le aveți',
-      'Dacă mirii nu sunt din parohie: acordul (biletul de voie) de la parohia lor',
-    ],
-    aduceti: ['Lumânările de cununie', 'Verighetele', 'Ștergarul (prosopul) și batistele'],
+    acte: ['Certificatul de căsătorie civilă (copie)'],
+    aduceti: ['Lumânările de cununie', 'Verighetele', 'O sticlă cu vin'],
     mesaj: 'Bună ziua, părinte! Aș dori să vorbim despre o cununie religioasă.',
   },
   {
@@ -202,7 +193,7 @@ export default async function SfinteleTainePage() {
                 </span>
                 <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy/70">{t.subtitlu}</p>
                 <h2 className="mt-1.5 font-display text-2xl text-burgundy sm:text-3xl">{t.titlu}</h2>
-                <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{t.text}</p>
+                <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-ink-muted">{t.text}</p>
 
                 {t.cand && (
                   <p className="mt-4 inline-flex items-start gap-2 rounded-2xl bg-burgundy/5 px-3.5 py-2.5 text-[14px] font-semibold text-burgundy ring-1 ring-burgundy/10">
