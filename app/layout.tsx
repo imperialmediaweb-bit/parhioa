@@ -9,7 +9,7 @@ import { PwaInstall } from '@/components/site/pwa-install';
 import { MobileDonateCta } from '@/components/site/mobile-donate-cta';
 import { SmoothScrollProvider } from '@/components/site/smooth-scroll-provider';
 import { JsonLd } from '@/components/site/jsonld';
-import { SITE_URL, DEFAULT_OG_IMAGE } from '@/lib/site';
+import { SITE_URL, SHARE_IMAGE } from '@/lib/site';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/jsonld';
 import './globals.css';
 
@@ -87,9 +87,9 @@ export const metadata: Metadata = {
     title: 'Parohia Sf. Cuvioasă Teodora de la Sihla · Botoșani',
     description:
       'Vino să te rogi cu noi și să fii parte din zidirea unei biserici sub ocrotirea Cuvioasei Teodora.',
-    images: [{ url: DEFAULT_OG_IMAGE, width: 512, height: 512, alt: 'Sfânta Cuvioasă Teodora de la Sihla' }],
+    images: [{ url: SHARE_IMAGE, width: 1200, height: 630, alt: 'Biserica Parohiei Sf. Cuvioasă Teodora de la Sihla, Botoșani' }],
   },
-  twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [SHARE_IMAGE] },
   formatDetection: { telephone: false, email: false, address: false },
   icons: {
     icon: [

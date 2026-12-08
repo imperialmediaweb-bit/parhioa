@@ -18,7 +18,7 @@ import { CopyButton } from '@/components/site/copy-button';
 import { ShieldCheck, Building2, Landmark, User } from 'lucide-react';
 import { isStripeConfigured } from '@/lib/stripe';
 import { findCampaign } from '@/lib/campaigns';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { SHARE_IMAGE } from '@/lib/site';
 import { getImages } from '@/lib/images';
 import { LandingHero } from '@/components/site/landing-hero';
 import { SponsorizareFirme } from '@/components/site/sponsorizare-firme';
@@ -80,9 +80,9 @@ export async function generateMetadata({
       url,
       title: c.title,
       description,
-      images: [{ url: DEFAULT_OG_IMAGE, alt: c.title }],
+      images: [{ url: SHARE_IMAGE, width: 1200, height: 630, alt: c.title }],
     },
-    twitter: { card: 'summary_large_image', title: c.title, description, images: [DEFAULT_OG_IMAGE] },
+    twitter: { card: 'summary_large_image', title: c.title, description, images: [SHARE_IMAGE] },
   };
 }
 
