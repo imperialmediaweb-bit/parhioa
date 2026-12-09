@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion, useInView } from 'framer-motion';
 import { Flacari, type Flacara } from './flacari';
 
 /** Cruce cu trei brațe, ca ornament. */
@@ -107,20 +107,22 @@ export function ArchImage({
 /** Titlu care apare cuvânt cu cuvânt. */
 export function TitluViu({ text, className = '' }: { text: string; className?: string }) {
   const reduce = useReducedMotion();
+  const ref = useRef<HTMLHeadingElement>(null);
+  // urmărim titlul întreg (nu cuvintele ascunse), ca să pornească sigur
+  const inView = useInView(ref, { once: true, margin: '-8% 0px' });
   const words = text.split(' ');
   return (
-    <h2 className={className}>
+    <h2 ref={ref} className={className}>
       {words.map((w, i) => (
         <span key={i} className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span
             className="inline-block"
             initial={reduce ? false : { y: '110%' }}
-            whileInView={{ y: '0%' }}
-            viewport={{ once: true, margin: '-8% 0px' }}
+            animate={{ y: inView || reduce ? '0%' : '110%' }}
             transition={{ duration: 0.8, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
             {w}
-            {i < words.length - 1 ? ' ' : ''}
+            {i < words.length - 1 ? '\u00A0' : ''}
           </motion.span>
         </span>
       ))}
