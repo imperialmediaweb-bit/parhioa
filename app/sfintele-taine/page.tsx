@@ -189,7 +189,7 @@ export default async function SfinteleTainePage() {
         <div className="container max-w-6xl">
           <div className="text-center">
             <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">Alături de dumneavoastră</p>
-            <TitluViu text="Și la bucurie, și la durere" className="mt-3 font-display text-3xl text-burgundy sm:text-5xl" />
+            <TitluViu text="În toate clipele vieții" className="mt-3 font-display text-3xl text-burgundy sm:text-5xl" />
             <Brau className="mt-5" />
           </div>
           <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
