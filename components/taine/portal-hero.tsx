@@ -80,7 +80,7 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
           className="absolute inset-x-0 top-[13%] z-10 px-5 text-center sm:top-[12%]"
           style={{ y: reduce ? 0 : titleY }}
         >
-          <p className="font-ceremonial text-[11px] uppercase tracking-[0.3em] text-gold sm:text-[12px]">Servicii religioase în Botoșani</p>
+          <p className="font-ceremonial text-[11px] uppercase tracking-[0.3em] text-gold sm:text-[12px]">Parohia Sf. Cuv. Teodora de la Sihla · Botoșani</p>
           <h1 className="mx-auto mt-3 max-w-4xl font-display text-[2.6rem] leading-[1.05] !text-cream drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)] sm:text-6xl md:text-7xl">
             Sfintele Taine <span className="italic text-gold">și slujbe</span>
           </h1>

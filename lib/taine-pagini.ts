@@ -256,7 +256,7 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     seoTitle: 'Parastase și pomeniri în Botoșani · Slujba de pomenire a celor adormiți',
     seoDescription:
       'Parastase la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: slujba de pomenire de sâmbătă, când se fac pomenirile, ce aduceți și cum trimiteți pomelnicul.',
-    titlu: 'Dragostea nu se oprește la mormânt',
+    titlu: 'Îi purtăm în rugăciune',
     intro:
       'Cei dragi care au plecat dintre noi nu sunt uitați. În rugăciunea Bisericii, cei vii și cei adormiți rămân împreună.',
     ceEste: {
