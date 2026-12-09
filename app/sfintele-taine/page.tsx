@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Phone, MessageCircle, CalendarDays, MapPin, FileText, ScrollText, ArrowDown } from 'lucide-react';
+import { Phone, MessageCircle, CalendarDays, MapPin, FileText, ScrollText } from 'lucide-react';
 import { FadeIn } from '@/components/magicui/fade-in';
-import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { Brau } from '@/components/site/brau';
 import { Faq } from '@/components/site/faq';
-import { getImages } from '@/lib/images';
+import { PortalHero } from '@/components/taine/portal-hero';
+import { ArchImage, TitluViu, Cruce } from '@/components/taine/arch-image';
 import { SITE_URL } from '@/lib/site';
 import { PAROH_TELEFON } from '@/lib/firme';
 import { LOC_SLUJBE } from '@/lib/program-slujbe';
@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Sfintele Taine și slujbe — Parohia Sf. Cuv. Teodora de la Sihla, Botoșani',
     description: 'Botez, cununie, spovedanie, Maslu, parastase: ce acte trebuie și programarea la părinte.',
+    images: [`${SITE_URL}/taine/cununie.jpg`],
   },
 };
 
@@ -26,6 +27,10 @@ const WA = (text: string) => `https://wa.me/4${TEL}?text=${encodeURIComponent(te
 
 type Taina = {
   id: string;
+  img: string;
+  alt: string;
+  detail?: string;
+  detailAlt?: string;
   titlu: string;
   subtitlu: string;
   simbol: string;
@@ -39,6 +44,10 @@ type Taina = {
 const TAINE: Taina[] = [
   {
     id: 'botez',
+    img: '/taine/botez.jpg',
+    alt: 'Botez ortodox: pruncul deasupra cristelniței',
+    detail: '/taine/lumanare.jpg',
+    detailAlt: 'Lumânarea de botez și trusoul',
     titlu: 'Sfântul Botez',
     subtitlu: 'Nașterea din nou, prin apă și prin Duh',
     simbol: '✢',
@@ -49,6 +58,10 @@ const TAINE: Taina[] = [
   },
   {
     id: 'cununie',
+    img: '/taine/cununie-v.jpg',
+    alt: 'Miri cu cununiile pe cap, în fața catapetesmei',
+    detail: '/taine/verighete.jpg',
+    detailAlt: 'Verighetele pe Sfânta Evanghelie, lângă cununii',
     titlu: 'Taina Cununiei',
     subtitlu: 'Binecuvântarea familiei creștine',
     simbol: '♁',
@@ -59,6 +72,10 @@ const TAINE: Taina[] = [
   },
   {
     id: 'spovedanie',
+    img: '/taine/spovedanie.jpg',
+    alt: 'Spovedanie sub epitrahil',
+    detail: '/taine/impartasanie.jpg',
+    detailAlt: 'Sfântul Potir',
     titlu: 'Spovedania și Împărtășania',
     subtitlu: 'Taina pocăinței și a iertării',
     simbol: '☦',
@@ -68,6 +85,8 @@ const TAINE: Taina[] = [
   },
   {
     id: 'maslu',
+    img: '/taine/maslu.jpg',
+    alt: 'Sfântul Maslu: șapte lumânări, untdelemn și Evanghelia',
     titlu: 'Sfântul Maslu',
     subtitlu: 'Taina vindecării sufletului și a trupului',
     simbol: '✚',
@@ -78,6 +97,8 @@ const TAINE: Taina[] = [
   },
   {
     id: 'parastase',
+    img: '/taine/parastas.jpg',
+    alt: 'Colivă, colac și vin pentru parastas',
     titlu: 'Parastase și pomeniri',
     subtitlu: 'Rugăciunea pentru cei adormiți',
     simbol: '✝',
@@ -88,6 +109,8 @@ const TAINE: Taina[] = [
   },
   {
     id: 'inmormantare',
+    img: '/taine/inmormantare.jpg',
+    alt: 'Lumânări aprinse și cruce',
     titlu: 'Slujba înmormântării',
     subtitlu: 'Petrecerea la cele veșnice',
     simbol: '✞',
@@ -97,6 +120,8 @@ const TAINE: Taina[] = [
   },
   {
     id: 'sfestanie',
+    img: '/taine/sfestanie.jpg',
+    alt: 'Sfeștanie: busuioc, aghiasmă și cruce',
     titlu: 'Sfeștanie și binecuvântări',
     subtitlu: 'Casă, mașină, loc de muncă',
     simbol: '❈',
@@ -128,8 +153,54 @@ const FAQ_ITEMS = [
   },
 ];
 
+const NUMERE = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const MARI = TAINE.slice(0, 4);
+const ALTE = TAINE.slice(4);
+
+function Lista({ titlu, icon: Icon, items, dark }: { titlu: string; icon: typeof FileText; items: string[]; dark?: boolean }) {
+  return (
+    <div className="mt-5">
+      <p className={`flex items-center gap-1.5 font-ceremonial text-[11.5px] uppercase tracking-[0.18em] ${dark ? 'text-gold' : 'text-burgundy'}`}>
+        <Icon className="h-4 w-4" /> {titlu}
+      </p>
+      <ul className={`mt-2.5 space-y-2 text-[15px] ${dark ? 'text-cream/90' : 'text-ink'}`}>
+        {items.map((a) => (
+          <li key={a} className="flex gap-2.5">
+            <span className="mt-[8px] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-dark" />
+            {a}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Butoane({ t, dark }: { t: Taina; dark?: boolean }) {
+  return (
+    <div className="mt-7 flex flex-wrap gap-2.5">
+      <a
+        href={`tel:${TEL}`}
+        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 ${
+          dark ? 'bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] text-burgundy-dark' : 'bg-gradient-to-r from-burgundy to-burgundy-light text-cream'
+        }`}
+      >
+        <Phone className="h-4 w-4" /> Programare
+      </a>
+      <a
+        href={WA(t.mesaj)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border px-6 text-sm font-semibold transition hover:-translate-y-0.5 ${
+          dark ? 'border-cream/40 text-cream hover:bg-cream hover:text-burgundy' : 'border-gold/60 bg-white text-navy'
+        }`}
+      >
+        <MessageCircle className="h-4 w-4 text-[#25D366]" /> WhatsApp
+      </a>
+    </div>
+  );
+}
+
 export default async function SfinteleTainePage() {
-  const IMG = await getImages();
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -140,144 +211,149 @@ export default async function SfinteleTainePage() {
     <div className="bg-cream">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-[#2a0b08] text-cream">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={IMG.liturghie} alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1f0906]/80 via-[#2a0b08]/70 to-[#2a0b08]" />
-        <div className="container max-w-4xl py-20 text-center sm:py-28">
-          <p className="font-ceremonial text-[11px] uppercase tracking-[0.26em] text-gold">Servicii religioase în Botoșani</p>
-          <h1 className="mt-3 font-display text-4xl leading-tight !text-cream sm:text-6xl">Sfintele Taine și slujbe</h1>
-          <Brau dark className="mt-6" />
-          <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-relaxed text-cream/85 sm:text-lg">
-            Botez, cununie, spovedanie, Sfântul Maslu, parastase și sfeștanii. Aici găsiți ce acte trebuie și cum faceți programarea la părinte.
+      <PortalHero tel={TEL} wa={WA('Bună ziua, părinte!')} />
+
+      {/* cuprins: fiecare taină, cu poza ei */}
+      <nav aria-label="Sfintele Taine" className="relative z-10 border-y border-gold/30 bg-gradient-to-b from-cream-card to-cream">
+        <div className="container flex max-w-6xl gap-3 overflow-x-auto py-5 [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden">
+          {TAINE.map((t) => (
+            <a key={t.id} href={`#${t.id}`} className="group flex w-[86px] shrink-0 flex-col items-center gap-2 text-center sm:w-[104px]">
+              <span className="block h-[70px] w-[70px] rounded-full bg-gradient-to-b from-[#f5dca6] to-[#b88a2e] p-[2.5px] shadow-md transition group-hover:scale-105 sm:h-[84px] sm:w-[84px]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={t.img} alt="" loading="lazy" className="h-full w-full rounded-full border-2 border-cream object-cover" />
+              </span>
+              <span className="font-ceremonial text-[10.5px] uppercase leading-tight tracking-[0.08em] text-burgundy sm:text-[11.5px]">
+                {t.titlu.replace('Sfântul ', '').replace('Taina ', '').replace('Slujba ', '').replace(' și Împărtășania', '').replace(' și pomeniri', '').replace(' și binecuvântări', '')}
+              </span>
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* cele patru Taine mari: secțiuni întregi, alternând deschis / închis */}
+      {MARI.map((t, i) => {
+        const dark = i % 2 === 1;
+        const flip = i % 2 === 1;
+        return (
+          <section
+            key={t.id}
+            id={t.id}
+            className={`relative scroll-mt-20 overflow-hidden py-16 sm:py-24 ${dark ? 'bg-[#2a0b08] text-cream' : 'bg-gradient-to-b from-cream to-cream-card/60'}`}
+          >
+            {/* numărul mare și crucea, în fundal */}
+            <span
+              aria-hidden
+              className={`pointer-events-none absolute -top-6 select-none font-display text-[200px] leading-none sm:text-[300px] ${flip ? 'left-2 sm:left-10' : 'right-2 sm:right-10'} ${dark ? 'text-gold/[0.07]' : 'text-burgundy/[0.05]'}`}
+            >
+              {NUMERE[i]}
+            </span>
+            <div className="container relative grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
+              <div className={flip ? 'md:order-2' : ''}>
+                <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark={dark} flip={flip} />
+              </div>
+              <div className={`${flip ? 'md:order-1' : ''} pt-4 md:pt-0`}>
+                <FadeIn>
+                  <p className={`flex items-center gap-2.5 font-ceremonial text-[11.5px] uppercase tracking-[0.24em] ${dark ? 'text-gold' : 'text-burgundy/80'}`}>
+                    <Cruce className="h-5 w-4" /> {t.subtitlu}
+                  </p>
+                </FadeIn>
+                <TitluViu text={t.titlu} className={`mt-3 font-display text-4xl leading-[1.08] sm:text-5xl ${dark ? '!text-cream' : 'text-burgundy'}`} />
+                <FadeIn delay={0.1}>
+                  <Brau dark={dark} className="mt-5 justify-start" />
+                  <p className={`mt-5 whitespace-pre-line text-[16.5px] leading-relaxed ${dark ? 'text-cream/85' : 'text-ink-muted'}`}>{t.text}</p>
+                  {t.cand && (
+                    <p
+                      className={`mt-5 inline-flex items-start gap-2 rounded-2xl px-4 py-3 text-[15px] font-semibold ${
+                        dark ? 'bg-gold/15 text-gold ring-1 ring-gold/40' : 'bg-burgundy/5 text-burgundy ring-1 ring-burgundy/15'
+                      }`}
+                    >
+                      <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" /> {t.cand}
+                    </p>
+                  )}
+                  {t.acte && <Lista titlu="Acte necesare" icon={FileText} items={t.acte} dark={dark} />}
+                  {t.aduceti && <Lista titlu="Ce aduceți" icon={ScrollText} items={t.aduceti} dark={dark} />}
+                  <Butoane t={t} dark={dark} />
+                </FadeIn>
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      {/* celelalte slujbe: carduri cu poză în arc */}
+      <section className="relative bg-gradient-to-b from-cream-card/60 to-cream py-16 sm:py-24">
+        <div className="container max-w-6xl">
+          <div className="text-center">
+            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">Alături de dumneavoastră</p>
+            <TitluViu text="Și la bucurie, și la durere" className="mt-3 font-display text-3xl text-burgundy sm:text-5xl" />
+            <Brau className="mt-5" />
+          </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
+            {ALTE.map((t, i) => (
+              <FadeIn key={t.id} delay={i * 0.08}>
+                <article
+                  id={t.id}
+                  className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-b-3xl rounded-t-[220px] border border-gold/40 bg-white shadow-[0_40px_80px_-50px_rgba(101,26,20,0.7)] transition duration-500 hover:-translate-y-1.5"
+                >
+                  <div className="relative m-2 aspect-[5/4] overflow-hidden rounded-b-2xl rounded-t-[212px]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={t.img} alt={t.alt} loading="lazy" className="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-110" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/55 to-transparent" />
+                  </div>
+                  <div className="flex flex-1 flex-col px-6 pb-7 pt-4">
+                    <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy/70">{t.subtitlu}</p>
+                    <h3 className="mt-1.5 font-display text-2xl text-burgundy">{t.titlu}</h3>
+                    <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{t.text}</p>
+                    {t.cand && (
+                      <p className="mt-4 inline-flex items-start gap-2 rounded-2xl bg-burgundy/5 px-3.5 py-2.5 text-[14px] font-semibold text-burgundy ring-1 ring-burgundy/10">
+                        <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" /> {t.cand}
+                      </p>
+                    )}
+                    {t.acte && <Lista titlu="Acte necesare" icon={FileText} items={t.acte} />}
+                    {t.aduceti && <Lista titlu="Ce aduceți" icon={ScrollText} items={t.aduceti} />}
+                    <div className="mt-auto">
+                      <Butoane t={t} />
+                    </div>
+                  </div>
+                </article>
+              </FadeIn>
+            ))}
+          </div>
+          <p className="mt-10 text-center text-[13px] italic text-ink-soft">
+            Lista actelor este orientativă. Părintele vă spune la programare dacă mai e nevoie de ceva.
           </p>
+        </div>
+      </section>
+
+      {/* chemarea de la final, peste poza Sfântului Potir */}
+      <section className="relative isolate overflow-hidden bg-[#1c0705] py-20 text-center text-cream sm:py-28">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/taine/impartasanie.jpg" alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1c0705] via-[#1c0705]/60 to-[#1c0705]" />
+        <div className="container max-w-3xl">
+          <Cruce className="mx-auto h-10 w-8 text-gold" />
+          <TitluViu text="Vă așteptăm cu drag" className="mt-4 font-display text-4xl !text-cream sm:text-6xl" />
+          <Brau dark className="mt-5" />
+          <p className="mt-5 font-display text-xl !text-cream sm:text-2xl">{LOC_SLUJBE.nume}</p>
+          <p className="mt-1 text-cream/80">{LOC_SLUJBE.adresa} · spovedania, în casa de prăznuire din curtea bisericii</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={`tel:${TEL}`}
               className="inline-flex min-h-[54px] items-center gap-2 rounded-full bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] px-7 font-ceremonial text-[13px] uppercase tracking-[0.16em] text-burgundy-dark shadow-lg"
             >
-              <Phone className="h-5 w-5" /> Sunați la părinte
+              <Phone className="h-5 w-5" /> {PAROH_TELEFON}
             </a>
-            <a
-              href={WA('Bună ziua, părinte!')}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-cream/40 px-6 font-ceremonial text-[12px] uppercase tracking-[0.16em] text-cream hover:bg-cream hover:text-burgundy"
-            >
-              <MessageCircle className="h-5 w-5" /> WhatsApp
-            </a>
-          </div>
-          <nav aria-label="Taine" className="mx-auto mt-10 flex max-w-3xl flex-wrap justify-center gap-2">
-            {TAINE.map((t) => (
-              <a key={t.id} href={`#${t.id}`} className="rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] text-cream ring-1 ring-white/20 backdrop-blur hover:bg-white/20">
-                {t.titlu}
-              </a>
-            ))}
-          </nav>
-          <ArrowDown className="mx-auto mt-8 h-5 w-5 animate-bounce text-gold/80" />
-        </div>
-      </section>
-
-      {/* TAINELE */}
-      <section className="container max-w-5xl py-14 sm:py-20">
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {TAINE.map((t, i) => (
-            <FadeIn key={t.id} delay={Math.min(i, 3) * 0.05}>
-              <article
-                id={t.id}
-                className="relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border border-gold/35 bg-gradient-to-br from-white via-cream-card to-white p-6 shadow-[0_30px_70px_-50px_rgba(101,26,20,0.6)] sm:p-7"
-              >
-                <span aria-hidden className="pointer-events-none absolute -right-4 -top-6 font-display text-[120px] leading-none text-gold/15">
-                  {t.simbol}
-                </span>
-                <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy/70">{t.subtitlu}</p>
-                <h2 className="mt-1.5 font-display text-2xl text-burgundy sm:text-3xl">{t.titlu}</h2>
-                <p className="mt-3 whitespace-pre-line text-[15px] leading-relaxed text-ink-muted">{t.text}</p>
-
-                {t.cand && (
-                  <p className="mt-4 inline-flex items-start gap-2 rounded-2xl bg-burgundy/5 px-3.5 py-2.5 text-[14px] font-semibold text-burgundy ring-1 ring-burgundy/10">
-                    <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" /> {t.cand}
-                  </p>
-                )}
-
-                {t.acte && (
-                  <div className="mt-4">
-                    <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-navy">
-                      <FileText className="h-4 w-4 text-burgundy" /> Acte necesare
-                    </p>
-                    <ul className="mt-2 space-y-1.5 text-[14px] text-ink">
-                      {t.acte.map((a) => (
-                        <li key={a} className="flex gap-2">
-                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-dark" />
-                          {a}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {t.aduceti && (
-                  <div className="mt-4">
-                    <p className="flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-navy">
-                      <ScrollText className="h-4 w-4 text-burgundy" /> Ce aduceți
-                    </p>
-                    <ul className="mt-2 space-y-1.5 text-[14px] text-ink">
-                      {t.aduceti.map((a) => (
-                        <li key={a} className="flex gap-2">
-                          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rotate-45 bg-gold-dark" />
-                          {a}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                  <a
-                    href={`tel:${TEL}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-gradient-to-r from-burgundy to-burgundy-light px-5 text-sm font-semibold text-cream shadow"
-                  >
-                    <Phone className="h-4 w-4" /> Programare
-                  </a>
-                  <a
-                    href={WA(t.mesaj)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-gold/50 bg-white px-5 text-sm font-semibold text-navy"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#25D366]" /> WhatsApp
-                  </a>
-                </div>
-              </article>
-            </FadeIn>
-          ))}
-        </div>
-        <p className="mt-8 text-center text-[13px] italic text-ink-soft">
-          Lista actelor este orientativă. Părintele vă spune la programare dacă mai e nevoie de ceva.
-        </p>
-      </section>
-
-      {/* LOC */}
-      <section className="container max-w-4xl pb-6">
-        <div className="rounded-3xl border border-gold/40 bg-[#2a0b08] p-6 text-center text-cream sm:p-10">
-          <SectionEyebrow align="center" className="!text-gold">
-            Unde ne găsiți
-          </SectionEyebrow>
-          <p className="mt-2 font-display text-2xl !text-cream sm:text-3xl">{LOC_SLUJBE.nume}</p>
-          <p className="mt-1 text-cream/80">{LOC_SLUJBE.adresa} · spovedania, în casa de prăznuire din curtea bisericii</p>
-          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={LOC_SLUJBE.harta}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-cream/40 px-6 text-sm font-semibold text-cream hover:bg-cream hover:text-burgundy"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-cream/40 px-6 text-sm font-semibold text-cream hover:bg-cream hover:text-burgundy"
             >
               <MapPin className="h-4 w-4" /> Deschide harta
             </a>
             <Link
               href="/#program"
-              className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-cream/40 px-6 text-sm font-semibold text-cream hover:bg-cream hover:text-burgundy"
+              className="inline-flex min-h-[50px] items-center gap-2 rounded-full border border-cream/40 px-6 text-sm font-semibold text-cream hover:bg-cream hover:text-burgundy"
             >
               <CalendarDays className="h-4 w-4" /> Programul slujbelor
             </Link>
