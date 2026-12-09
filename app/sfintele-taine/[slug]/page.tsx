@@ -128,8 +128,8 @@ export default function PaginaTainaPage({ params }: { params: { slug: string } }
       <section className="relative overflow-hidden bg-[#2a0b08] py-16 text-cream sm:py-24">
         <div className="container max-w-6xl">
           <div className="text-center">
-            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-gold">Pas cu pas</p>
-            <TitluViu text="Cum decurge slujba" className="mt-3 font-display text-3xl !text-cream sm:text-5xl" />
+            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-gold">{p.pasiEyebrow || 'Pas cu pas'}</p>
+            <TitluViu text={p.pasiTitlu || 'Cum decurge slujba'} className="mt-3 font-display text-3xl !text-cream sm:text-5xl" />
             <Brau dark className="mt-5" />
           </div>
           {p.pozaLata && (

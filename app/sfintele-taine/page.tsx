@@ -220,6 +220,11 @@ export default async function SfinteleTainePage() {
                     {t.aduceti && <Lista titlu="Ce aduceți" icon={ScrollText} items={t.aduceti} />}
                     <div className="mt-auto">
                       <Butoane t={t} />
+                      {PAGINI_TAINE[t.id] && (
+                        <Link href={`/sfintele-taine/${t.id}`} className="mt-4 inline-flex font-ceremonial text-[12px] uppercase tracking-[0.14em] text-burgundy underline-offset-4 hover:underline">
+                          Citiți mai mult →
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </article>

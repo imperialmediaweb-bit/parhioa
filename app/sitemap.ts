@@ -26,6 +26,12 @@ const EVERGREEN_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq
   { path: '/firme', priority: 0.8, changeFreq: 'monthly' },
   { path: '/sfintele-taine', priority: 0.8, changeFreq: 'monthly' },
   { path: '/sfintele-taine/botez', priority: 0.7, changeFreq: 'monthly' },
+  { path: '/sfintele-taine/cununie', priority: 0.7, changeFreq: 'monthly' },
+  { path: '/sfintele-taine/spovedanie', priority: 0.7, changeFreq: 'monthly' },
+  { path: '/sfintele-taine/maslu', priority: 0.7, changeFreq: 'monthly' },
+  { path: '/sfintele-taine/parastase', priority: 0.7, changeFreq: 'monthly' },
+  { path: '/sfintele-taine/inmormantare', priority: 0.7, changeFreq: 'monthly' },
+  { path: '/sfintele-taine/sfestanie', priority: 0.7, changeFreq: 'monthly' },
   { path: '/termeni-si-conditii', priority: 0.2, changeFreq: 'yearly' },
   { path: '/politica-de-confidentialitate', priority: 0.2, changeFreq: 'yearly' },
 ];
