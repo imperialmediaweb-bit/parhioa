@@ -3,8 +3,13 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useMotionTemplate, useReducedMotion } from 'framer-motion';
 import { Phone, MessageCircle, ChevronDown } from 'lucide-react';
-import { FloatingEmbers } from '@/components/site/floating-embers';
 import { Brau } from '@/components/site/brau';
+import { Flacari, type Flacara } from './flacari';
+
+const FLACARI_HERO: Flacara[] = [
+  [16.8, 50.2, 1.3], [9.3, 52.5, 1.2], [22.4, 59.1, 1.1], [4.2, 56.7, 1.1], [1.2, 57.4, 1], [14.3, 56.9, 1.1], [12.1, 48.6, 1.1], [7.3, 56.4, 1], [19.5, 54, 1.2], [21.5, 55.9, 1],
+  [40.5, 30, 1], [82.8, 25.8, 1], [29, 35, 0.9],
+];
 
 /**
  * Intrarea în pagină: o arcadă de biserică prin care se vede interiorul.
@@ -21,7 +26,6 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
   const radius = useTransform(scrollYProgress, [0, 0.55, 0.7], [999, 999, 0]);
   const clipGold = useMotionTemplate`inset(${top}% ${side}% 0% ${side}% round ${radius}px ${radius}px 0px 0px)`;
   const clipImg = useMotionTemplate`inset(calc(${top}% + 3px) calc(${side}% + 3px) 0% calc(${side}% + 3px) round ${radius}px ${radius}px 0px 0px)`;
-  const zoom = useTransform(scrollYProgress, [0, 1], [1.18, 1]);
   const shade = useTransform(scrollYProgress, [0.35, 0.8], [0, 1]);
   const titleY = useTransform(scrollYProgress, [0, 0.7], ['0%', '14%']);
   const ctaOpacity = useTransform(scrollYProgress, [0.62, 0.85], [0, 1]);
@@ -52,19 +56,23 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
           style={{ clipPath: reduce ? full : clipGold }}
         />
         <motion.div aria-hidden className="absolute inset-0" style={{ clipPath: reduce ? full : clipImg }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <motion.img
-            src="/taine/hero.jpg"
-            alt=""
-            fetchPriority="high"
-            className="h-full w-full object-cover"
-            style={{ scale: reduce ? 1 : zoom }}
-          />
+          {/* stratul pozei acoperă ecranul păstrând proporția 3:2, ca flăcările să stea pe lumânări */}
+          <div
+            className="absolute left-[calc(50%-max(100vw,150svh)/2)] max-sm:left-[-5svh]"
+            style={{
+              width: 'max(100vw, 150svh)',
+              height: 'max(100svh, 66.667vw)',
+              top: 'calc(50% - max(100svh, 66.667vw) / 2)',
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/taine/hero.jpg" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+            <Flacari puncte={FLACARI_HERO} />
+          </div>
           <motion.div
             className="absolute inset-0 bg-gradient-to-b from-[#1c0705]/80 via-[#1c0705]/45 to-[#1c0705]/85"
             style={{ opacity: reduce ? 1 : shade }}
           />
-          <FloatingEmbers density={18} className="absolute inset-0" />
         </motion.div>
 
         {/* titlul */}

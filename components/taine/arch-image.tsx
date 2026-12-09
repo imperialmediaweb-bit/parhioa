@@ -2,6 +2,7 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { Flacari, type Flacara } from './flacari';
 
 /** Cruce cu trei brațe, ca ornament. */
 export function Cruce({ className = '' }: { className?: string }) {
@@ -23,9 +24,14 @@ export function ArchImage({
   detailAlt = '',
   dark = false,
   flip = false,
+  ratio = 1.5,
+  flacari,
 }: {
   src: string;
   alt: string;
+  /** lățime / înălțime a pozei (1.5 = pe lat, 0.667 = pe înalt) */
+  ratio?: number;
+  flacari?: Flacara[];
   /** a doua poză, mică, rotundă, suprapusă în colț (ex. verighetele) */
   detail?: string;
   detailAlt?: string;
@@ -51,14 +57,19 @@ export function ArchImage({
       >
         <div className={`rounded-b-[21px] rounded-t-[999px] p-[6px] ${dark ? 'bg-[#2a0b08]' : 'bg-cream'}`}>
           <div className="relative aspect-[4/5] overflow-hidden rounded-b-[16px] rounded-t-[999px]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <motion.img
-              src={src}
-              alt={alt}
-              loading="lazy"
-              className="absolute inset-0 h-[114%] w-full object-cover"
-              style={{ y: reduce ? 0 : y, top: '-7%' }}
-            />
+            {/* stratul pozei: are exact proporția pozei, ca flăcările să cadă pe lumânări */}
+            <motion.div
+              className="absolute"
+              style={
+                ratio >= 0.702
+                  ? { height: '114%', aspectRatio: String(ratio), left: '50%', top: '-7%', x: '-50%', y: reduce ? 0 : y }
+                  : { width: '100%', aspectRatio: String(ratio), left: 0, top: `${-((0.8 / ratio - 1) * 50)}%`, y: reduce ? 0 : y }
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+              <Flacari puncte={flacari} />
+            </motion.div>
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/35 via-transparent to-transparent" />
           </div>
         </div>

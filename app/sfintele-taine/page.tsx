@@ -6,6 +6,7 @@ import { Brau } from '@/components/site/brau';
 import { Faq } from '@/components/site/faq';
 import { PortalHero } from '@/components/taine/portal-hero';
 import { ArchImage, TitluViu, Cruce } from '@/components/taine/arch-image';
+import { Flacari, type Flacara } from '@/components/taine/flacari';
 import { SITE_URL } from '@/lib/site';
 import { PAROH_TELEFON } from '@/lib/firme';
 import { LOC_SLUJBE } from '@/lib/program-slujbe';
@@ -27,6 +28,8 @@ const WA = (text: string) => `https://wa.me/4${TEL}?text=${encodeURIComponent(te
 
 type Taina = {
   id: string;
+  flacari?: Flacara[];
+  ratio?: number;
   img: string;
   alt: string;
   detail?: string;
@@ -44,6 +47,7 @@ type Taina = {
 const TAINE: Taina[] = [
   {
     id: 'botez',
+    flacari: [[54.4, 57.5, 2.2], [59.7, 55, 2.2], [65.1, 57.2, 2.2], [87.8, 25.8, 2.2], [75.9, 9.5, 1.2], [62.4, 34.7, 1]],
     img: '/taine/botez.jpg',
     alt: 'Botez ortodox: pruncul deasupra cristelniței',
     detail: '/taine/lumanare.jpg',
@@ -58,6 +62,8 @@ const TAINE: Taina[] = [
   },
   {
     id: 'cununie',
+    flacari: [[45.4, 43.4, 2.4], [87, 44.4, 2.4], [16.7, 11.7, 1.6], [86.3, 15, 1.6], [41.7, 33.3, 1.3], [50.5, 33, 1.3], [33, 30, 1.1]],
+    ratio: 0.6667,
     img: '/taine/cununie-v.jpg',
     alt: 'Miri cu cununiile pe cap, în fața catapetesmei',
     detail: '/taine/verighete.jpg',
@@ -72,6 +78,7 @@ const TAINE: Taina[] = [
   },
   {
     id: 'spovedanie',
+    flacari: [[78.1, 6.7, 1.6], [24.4, 18.8, 1.5], [27.2, 22.5, 1.5], [29.1, 24.2, 1.4], [24.7, 26.7, 1.3]],
     img: '/taine/spovedanie.jpg',
     alt: 'Spovedanie sub epitrahil',
     detail: '/taine/impartasanie.jpg',
@@ -85,6 +92,7 @@ const TAINE: Taina[] = [
   },
   {
     id: 'maslu',
+    flacari: [[27.6, 25.3, 2], [31.1, 26.7, 2], [34.8, 25, 2], [38.1, 23, 2.1], [40.2, 28.3, 1.9], [43.4, 25, 2], [46.8, 26.3, 2], [9.8, 22, 1.1], [11.1, 32.5, 1.1], [51.9, 28.7, 1.1], [64.8, 28.3, 1.1], [71.7, 30.5, 1.1], [28.9, 2.3, 1.2]],
     img: '/taine/maslu.jpg',
     alt: 'Sfântul Maslu: șapte lumânări, untdelemn și Evanghelia',
     titlu: 'Sfântul Maslu',
@@ -97,6 +105,7 @@ const TAINE: Taina[] = [
   },
   {
     id: 'parastase',
+    flacari: [[41.3, 28.7, 2.4], [61.9, 21.3, 1.3], [64.8, 23.8, 1.3], [67.2, 26.3, 1.2], [68.9, 27.5, 1.2], [60.3, 26.3, 1.2], [70.9, 18, 1.3], [95.3, 26.2, 1.3], [96.7, 23, 1.3], [98.3, 21.7, 1.2], [58.9, 6.3, 1.2]],
     img: '/taine/parastas.jpg',
     alt: 'Colivă, colac și vin pentru parastas',
     titlu: 'Parastase și pomeniri',
@@ -109,6 +118,7 @@ const TAINE: Taina[] = [
   },
   {
     id: 'inmormantare',
+    flacari: [[9.7, 54.2, 1.8], [13, 56.7, 1.8], [14.1, 45.3, 2], [16.3, 51.3, 1.9], [19.2, 59.5, 1.8], [20.3, 48.3, 2], [22.6, 62.5, 1.7], [26.7, 48.8, 2.1], [28.6, 60.3, 1.8], [31.1, 58.3, 1.9], [34.4, 54.7, 1.9], [37, 56.7, 1.8], [38.9, 51.3, 2], [40, 56.7, 1.8], [47.8, 11.3, 1.5]],
     img: '/taine/inmormantare.jpg',
     alt: 'Lumânări aprinse și cruce',
     titlu: 'Slujba înmormântării',
@@ -120,6 +130,7 @@ const TAINE: Taina[] = [
   },
   {
     id: 'sfestanie',
+    flacari: [[12.2, 43, 2.4]],
     img: '/taine/sfestanie.jpg',
     alt: 'Sfeștanie: busuioc, aghiasmă și cruce',
     titlu: 'Sfeștanie și binecuvântări',
@@ -249,7 +260,7 @@ export default async function SfinteleTainePage() {
             </span>
             <div className="container relative grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
               <div className={flip ? 'md:order-2' : ''}>
-                <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark={dark} flip={flip} />
+                <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark={dark} flip={flip} ratio={t.ratio} flacari={t.flacari} />
               </div>
               <div className={`${flip ? 'md:order-1' : ''} pt-4 md:pt-0`}>
                 <FadeIn>
@@ -297,7 +308,10 @@ export default async function SfinteleTainePage() {
                 >
                   <div className="relative m-2 aspect-[5/4] overflow-hidden rounded-b-2xl rounded-t-[212px]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={t.img} alt={t.alt} loading="lazy" className="h-full w-full object-cover transition duration-[1400ms] group-hover:scale-110" />
+                    <div className="absolute left-1/2 top-0 aspect-[3/2] h-full -translate-x-1/2 transition duration-[1400ms] group-hover:scale-110">
+                      <img src={t.img} alt={t.alt} loading="lazy" className="h-full w-full object-cover" />
+                      <Flacari puncte={t.flacari} />
+                    </div>
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/55 to-transparent" />
                   </div>
                   <div className="flex flex-1 flex-col px-6 pb-7 pt-4">
