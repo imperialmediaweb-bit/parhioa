@@ -1,6 +1,7 @@
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import Link from 'next/link';
+import { EmailLink } from '@/components/site/email-link';
 
 export const metadata = {
   title: 'Termeni și condiții',
@@ -29,7 +30,7 @@ export default function TermsPage() {
           <p>
             Acest site este administrat de <strong>Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani</strong>, cu
             sediul în Strada Pacea 45B, Botoșani. Cod fiscal: <strong>48801453</strong>. Email de contact:{' '}
-            <a href="mailto:contact@parohiasfteodoradelasihla.ro">contact@parohiasfteodoradelasihla.ro</a>.
+            <EmailLink address="contact@parohiasfteodoradelasihla.ro" />.
           </p>
           <p>
             Site-ul are scop pastoral, informativ și de sprijinire a lucrării parohiei (zidirea bisericii, anunțuri,
@@ -72,8 +73,7 @@ export default function TermsPage() {
           </p>
           <p>
             <strong>Restituire / rambursare:</strong> donațiile sunt nerambursabile. În cazuri excepționale (eroare de
-            sumă, dublă plată), scrieți la{' '}
-            <a href="mailto:contact@parohiasfteodoradelasihla.ro">contact@parohiasfteodoradelasihla.ro</a> în maximum 14
+            sumă, dublă plată), scrieți la <EmailLink address="contact@parohiasfteodoradelasihla.ro" /> în maximum 14
             zile de la plată — analizăm fiecare situație individual.
           </p>
         </Section>
@@ -134,7 +134,7 @@ export default function TermsPage() {
         <Section title="10. Contact">
           <p>
             Pentru întrebări legate de acești termeni, scrieți-ne la{' '}
-            <a href="mailto:contact@parohiasfteodoradelasihla.ro">contact@parohiasfteodoradelasihla.ro</a> sau folosiți{' '}
+            <EmailLink address="contact@parohiasfteodoradelasihla.ro" /> sau folosiți{' '}
             <Link href="/contact" className="underline">
               formularul de contact
             </Link>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { MapPin, Mail, Phone, User } from 'lucide-react';
 import { FacebookIcon, YoutubeIcon } from '@/components/icons/brand';
 import { OrthodoxCross } from './cross-divider';
+import { EmailLink } from '@/components/site/email-link';
 
 const INFO = [
   { label: 'Despre', href: '/despre' },
@@ -104,9 +105,10 @@ export function SiteFooter() {
                 </span>
               </ContactRow>
               <ContactRow icon={Mail}>
-                <a href="mailto:contact@parohiasfteodoradelasihla.ro" className="hover:text-gold transition break-all">
-                  contact@parohiasfteodoradelasihla.ro
-                </a>
+                <EmailLink
+                  address="contact@parohiasfteodoradelasihla.ro"
+                  className="hover:text-gold transition break-all"
+                />
               </ContactRow>
               <ContactRow icon={Phone}>
                 <a href="tel:+40754857903" className="hover:text-gold transition">

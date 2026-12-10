@@ -8,6 +8,8 @@ import { SignedUpload } from '@/components/firme/signed-upload';
 import { AutoDownload } from '@/components/firme/auto-download';
 import { whatsappLink, mailtoLink, STATUS_LABEL, PAROH_TELEFON, PAROHIE_EMAIL } from '@/lib/firme';
 import { formatData } from '@/lib/contract-sponsorizare-pdf';
+import { EmailLink } from '@/components/site/email-link';
+import { protectEmails } from '@/lib/protect-emails';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
@@ -122,15 +124,16 @@ export default async function ContractFirmaPage(props: {
                 >
                   <MessageCircle className="h-5 w-5" /> Pe WhatsApp
                 </a>
-                <a
+                <EmailLink
+                  address={PAROHIE_EMAIL}
                   href={mailtoLink(c)}
                   className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-gold/50 px-4 text-sm font-semibold text-navy"
                 >
                   <Mail className="h-5 w-5" /> Pe e-mail
-                </a>
+                </EmailLink>
               </div>
               <p className="mt-2 text-center text-[12px] text-ink-soft">
-                WhatsApp {PAROH_TELEFON} · {PAROHIE_EMAIL} — atașați fișierul semnat.
+                WhatsApp {PAROH_TELEFON} · {protectEmails(PAROHIE_EMAIL)} — atașați fișierul semnat.
               </p>
             </div>
           </div>

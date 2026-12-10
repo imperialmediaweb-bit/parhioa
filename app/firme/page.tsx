@@ -23,6 +23,8 @@ import { ContractForm } from '@/components/firme/contract-form';
 import { FiscalCalculator } from '@/components/firme/fiscal-calculator';
 import { Brau } from '@/components/site/brau';
 import { SITE_URL } from '@/lib/site';
+import { EmailLink } from '@/components/site/email-link';
+import { PAROHIE_EMAIL } from '@/lib/firme';
 
 export const metadata: Metadata = {
   title: 'Pentru firme: ctitor din impozitul pe profit — contract de sponsorizare',
@@ -430,12 +432,12 @@ export default function FirmePage() {
             >
               <Send className="h-4 w-4" /> WhatsApp
             </a>
-            <a
-              href="mailto:parohiasfantateodora@gmail.com"
+            <EmailLink
+              address={PAROHIE_EMAIL}
               className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy"
             >
               <Mail className="h-4 w-4" /> E-mail
-            </a>
+            </EmailLink>
           </div>
           <Link
             href="/donations/strangere-de-fonduri-pentru-construirea-bisericii"

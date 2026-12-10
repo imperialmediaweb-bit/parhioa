@@ -4,6 +4,9 @@ import { Card } from '@/components/ui/card';
 import { FadeIn } from '@/components/magicui/fade-in';
 import { CopyButton } from '@/components/site/copy-button';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
+import { EmailLink } from '@/components/site/email-link';
+import { protectEmails } from '@/lib/protect-emails';
+import { PAROHIE_EMAIL } from '@/lib/firme';
 
 /**
  * „Pentru firme: deveniți ctitori” — sponsorizare din impozitul pe profit.
@@ -100,12 +103,12 @@ export function SponsorizareFirme() {
               <a href="tel:+40754857903" className="inline-flex items-center gap-1.5 hover:text-burgundy">
                 <Phone className="h-4 w-4 text-burgundy" /> 0754 857 903
               </a>
-              <a
-                href="mailto:parohiasfantateodora@gmail.com"
+              <EmailLink
+                address={PAROHIE_EMAIL}
                 className="inline-flex items-center gap-1.5 hover:text-burgundy break-all"
               >
-                <Mail className="h-4 w-4 text-burgundy" /> parohiasfantateodora@gmail.com
-              </a>
+                <Mail className="h-4 w-4 text-burgundy" /> {protectEmails(PAROHIE_EMAIL)}
+              </EmailLink>
             </div>
           </Card>
         </FadeIn>

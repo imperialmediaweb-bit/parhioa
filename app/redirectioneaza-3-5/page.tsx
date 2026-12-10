@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { CheckCircle2, Mail, Pin, Calendar, Building2, Download, FileText, MessageCircle, Phone } from 'lucide-react';
 import { getImages } from '@/lib/images';
 import { pageMetadata } from '@/lib/site';
+import { EmailLink } from '@/components/site/email-link';
 
 export const metadata = pageMetadata({
   title: 'Redirecționează 3,5%',
@@ -168,10 +169,7 @@ export default async function Redirect35Page() {
                 </span>
                 <p className="text-ink-muted leading-relaxed pt-1">
                   <strong className="text-ink">Trimite PDF-ul completat</strong> pe e-mail la{' '}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-burgundy hover:underline">
-                    {CONTACT_EMAIL}
-                  </a>{' '}
-                  sau pe{' '}
+                  <EmailLink address={CONTACT_EMAIL} className="text-burgundy hover:underline" /> sau pe{' '}
                   <a href={`https://wa.me/${WHATSAPP_PHONE}`} className="text-burgundy hover:underline">
                     WhatsApp la {WHATSAPP_DISPLAY}
                   </a>
@@ -221,11 +219,8 @@ export default async function Redirect35Page() {
                 </a>
                 <p className="text-xs text-ink-soft mt-4 leading-relaxed">
                   Se deschide PDF-ul oficial al ANAF. Îl completați acasă cu pixul sau electronic, apoi îl trimiteți la
-                  ANAF sau direct nouă la{' '}
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-burgundy underline">
-                    {CONTACT_EMAIL}
-                  </a>{' '}
-                  — îl depunem noi pentru dumneavoastră.
+                  ANAF sau direct nouă la <EmailLink address={CONTACT_EMAIL} className="text-burgundy underline" /> — îl
+                  depunem noi pentru dumneavoastră.
                 </p>
               </div>
             </Card>
@@ -263,13 +258,13 @@ export default async function Redirect35Page() {
       {/* Quick contact buttons */}
       <section className="container py-10">
         <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
+          <EmailLink
+            address={CONTACT_EMAIL}
             className="flex items-center justify-center gap-3 p-4 rounded-2xl bg-cream-card hover:bg-cream-deep transition border border-border"
           >
             <Mail className="h-5 w-5 text-burgundy" />
             <span className="text-sm font-medium">Trimite pe email</span>
-          </a>
+          </EmailLink>
           <a
             href={`https://wa.me/${WHATSAPP_PHONE}`}
             target="_blank"
@@ -351,9 +346,7 @@ export default async function Redirect35Page() {
               </h3>
               <p className="flex items-center justify-center gap-2 text-ink">
                 <Mail className="h-4 w-4 text-burgundy" />
-                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-burgundy">
-                  {CONTACT_EMAIL}
-                </a>
+                <EmailLink address={CONTACT_EMAIL} className="hover:text-burgundy" />
               </p>
               <p className="text-ink">
                 <strong>WhatsApp:</strong>{' '}

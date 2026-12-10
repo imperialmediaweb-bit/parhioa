@@ -2,6 +2,7 @@ import { JsonLd } from './jsonld';
 import { Brau } from '@/components/site/brau';
 import { faqPageJsonLd } from '@/lib/jsonld';
 import { SectionEyebrow } from './section-eyebrow';
+import { protectEmails } from '@/lib/protect-emails';
 
 /**
  * Visible FAQ section + matching FAQPage JSON-LD. The questions use real
@@ -37,7 +38,7 @@ export function Faq({
                   +
                 </span>
               </summary>
-              <p className="mt-3 text-ink-muted leading-relaxed text-[15px] sm:text-base">{it.a}</p>
+              <p className="mt-3 text-ink-muted leading-relaxed text-[15px] sm:text-base">{protectEmails(it.a)}</p>
             </details>
           ))}
         </div>

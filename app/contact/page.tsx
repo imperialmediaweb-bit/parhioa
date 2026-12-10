@@ -8,6 +8,7 @@ import { getImages } from '@/lib/images';
 import { ContactForm } from '@/components/site/contact-form';
 
 import { pageMetadata } from '@/lib/site';
+import { EmailLink } from '@/components/site/email-link';
 
 export const metadata = pageMetadata({
   title: 'Contact',
@@ -153,9 +154,10 @@ export default async function ContactPage() {
                 <Mail className="h-5 w-5 text-burgundy flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-semibold mb-0.5">Email:</p>
-                  <a href="mailto:contact@parohiasfteodoradelasihla.ro" className="text-ink-muted hover:text-burgundy">
-                    contact@parohiasfteodoradelasihla.ro
-                  </a>
+                  <EmailLink
+                    address="contact@parohiasfteodoradelasihla.ro"
+                    className="text-ink-muted hover:text-burgundy"
+                  />
                 </div>
               </div>
               <div className="flex items-start gap-3">

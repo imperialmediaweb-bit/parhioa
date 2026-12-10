@@ -38,8 +38,6 @@ export function middleware(request: NextRequest) {
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set('Content-Security-Policy', csp);
-  // Proxy-urile (Cloudflare) nu au voie să rescrie HTML-ul: ar strica hidratarea React și CSP-ul.
-  response.headers.set('Cache-Control', 'private, no-cache, no-store, max-age=0, must-revalidate, no-transform');
   return response;
 }
 

@@ -1,6 +1,7 @@
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import Link from 'next/link';
+import { EmailLink } from '@/components/site/email-link';
 
 export const metadata = {
   title: 'Politică de confidențialitate',
@@ -29,7 +30,7 @@ export default function PrivacyPage() {
           <p>
             <strong>Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani</strong>, sediul în Strada Pacea 45B,
             Botoșani. CIF: <strong>48801453</strong>. Contact:{' '}
-            <a href="mailto:contact@parohiasfteodoradelasihla.ro">contact@parohiasfteodoradelasihla.ro</a>, tel.{' '}
+            <EmailLink address="contact@parohiasfteodoradelasihla.ro" />, tel.{' '}
             <a href="tel:+40754857903">+40 754 857 903</a>.
           </p>
           <p>Persoana de contact pentru chestiuni privind datele personale: Pr. Cătălin Ailenei.</p>
@@ -169,9 +170,8 @@ export default function PrivacyPage() {
             </li>
           </ul>
           <p>
-            Pentru oricare din aceste cereri, scrieți la{' '}
-            <a href="mailto:contact@parohiasfteodoradelasihla.ro">contact@parohiasfteodoradelasihla.ro</a> cu subiectul
-            „Cerere date personale”. Răspundem în maximum 30 zile.
+            Pentru oricare din aceste cereri, scrieți la <EmailLink address="contact@parohiasfteodoradelasihla.ro" /> cu
+            subiectul „Cerere date personale”. Răspundem în maximum 30 zile.
           </p>
         </Section>
 
@@ -206,7 +206,7 @@ export default function PrivacyPage() {
 
         <Section title="Contact pentru date personale">
           <p>
-            Email: <a href="mailto:contact@parohiasfteodoradelasihla.ro">contact@parohiasfteodoradelasihla.ro</a>
+            Email: <EmailLink address="contact@parohiasfteodoradelasihla.ro" />
             <br />
             Telefon: <a href="tel:+40754857903">+40 754 857 903</a>
             <br />
