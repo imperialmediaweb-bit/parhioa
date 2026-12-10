@@ -38,7 +38,7 @@ export function Hero({ title, subtitle, breadcrumb, className, legibleTitle }: H
         className="relative px-6 py-24 sm:py-32 text-center text-cream"
         style={{
           backgroundImage:
-            'linear-gradient(180deg, rgba(26, 6, 4, 0.85) 0%, rgba(61, 15, 10, 0.92) 100%), url("https://images.unsplash.com/photo-1543968996-ee822b8176ba?auto=format&fit=crop&w=2000&q=70")',
+            'linear-gradient(180deg, rgba(26, 6, 4, 0.85) 0%, rgba(61, 15, 10, 0.92) 100%), url("/firme/render-biserica.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}

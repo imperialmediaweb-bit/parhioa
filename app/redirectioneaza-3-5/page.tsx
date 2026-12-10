@@ -32,8 +32,8 @@ export const metadata = pageMetadata({
 // pre-printed in the "Susține parohia" sub-section just below.
 const ANAF_230_PDF_URL =
   'https://static.anaf.ro/static/10/Anaf/formulare/Anexa_1_OPANAF_15_2021_an2023.pdf';
-const WHATSAPP_PHONE = '40754510167';
-const WHATSAPP_DISPLAY = '+40 754 510 167';
+const WHATSAPP_PHONE = '40754857903';
+const WHATSAPP_DISPLAY = '+40 754 857 903';
 const CONTACT_EMAIL = 'contact@parohiasfteodoradelasihla.ro';
 
 export default async function Redirect35Page() {
