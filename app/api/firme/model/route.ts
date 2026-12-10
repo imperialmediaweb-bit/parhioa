@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { buildSponsorshipContractPdf, type ContractData } from '@/lib/contract-sponsorizare-pdf';
 import { buildSponsorshipContractDocx } from '@/lib/contract-sponsorizare-docx';
+import { limitByIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const revalidate = 86400;
@@ -15,6 +16,9 @@ const GOL: ContractData = {
 
 /** GET /api/firme/model?format=pdf|docx — contractul gol, de completat de mână. */
 export async function GET(req: NextRequest) {
+  const limited = limitByIp(req, 'contract-model', 20, 60_000);
+  if (limited) return limited;
+
   const word = req.nextUrl.searchParams.get('format') === 'docx';
   const data = { ...GOL, data: new Date() };
   if (word) {

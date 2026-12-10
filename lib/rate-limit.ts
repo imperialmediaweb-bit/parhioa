@@ -85,3 +85,21 @@ export function clientIp(req: { headers: Headers }): string {
     'unknown'
   );
 }
+
+/**
+ * Per-IP limit for a route. Returns a ready 429 response when the caller is
+ * over the limit, otherwise null.
+ */
+export function limitByIp(
+  req: { headers: Headers },
+  name: string,
+  max: number,
+  windowMs: number,
+): Response | null {
+  const { ok, retryAfterMs } = rateLimit(`${name}:${clientIp(req)}`, max, windowMs);
+  if (ok) return null;
+  return Response.json(
+    { error: 'Prea multe cereri. Încercați din nou peste puțin timp.' },
+    { status: 429, headers: { 'Retry-After': String(Math.max(1, Math.ceil(retryAfterMs / 1000))) } },
+  );
+}

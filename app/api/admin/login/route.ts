@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { isAdminKeyValid, adminCookieToken, ADMIN_COOKIE } from '@/lib/admin-auth';
+import { isAdminKeyValid, createAdminSessionToken, ADMIN_COOKIE, ADMIN_SESSION_SECONDS } from '@/lib/admin-auth';
 import { rateLimitMulti } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -21,10 +21,10 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const body = await req.json().catch(() => ({}) as any);
+  const body: { code?: unknown } = await req.json().catch(() => ({}));
   // telefonul pune uneori spații la capete — le ignorăm
-  const code = String(body.code || '').trim();
-  const token = adminCookieToken();
+  const code = String(body.code ?? '').trim();
+  const token = createAdminSessionToken();
 
   if (!token || !isAdminKeyValid(code)) {
     return NextResponse.json({ error: 'Cod greșit.' }, { status: 401 });
@@ -34,10 +34,9 @@ export async function POST(req: NextRequest) {
   res.cookies.set(ADMIN_COOKIE, token, {
     httpOnly: true,
     secure: true,
-    sameSite: 'lax',
+    sameSite: 'strict',
     path: '/',
-    // Session cookie — expires when the browser closes, so the code is
-    // re-entered each session (more secure than a key sitting in the URL).
+    maxAge: ADMIN_SESSION_SECONDS,
   });
   return res;
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { CAMPAIGNS } from '@/lib/campaigns';
+import { limitByIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -45,7 +46,10 @@ const STATIC_PAGES: { title: string; url: string; keywords: string }[] = [
 ];
 
 export async function GET(req: Request) {
-  const q = new URL(req.url).searchParams.get('q') || '';
+  const limited = limitByIp(req, 'search', 60, 60_000);
+  if (limited) return limited;
+
+  const q = (new URL(req.url).searchParams.get('q') || '').slice(0, 80);
   const needle = fold(q);
   if (needle.length < 2) {
     return NextResponse.json({ results: [] });

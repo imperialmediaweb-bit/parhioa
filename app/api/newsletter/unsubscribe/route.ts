@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { limitByIp } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -13,6 +14,9 @@ export const runtime = 'nodejs';
  * they can do is unsubscribe a stranger (we can recover by re-subscribing).
  */
 export async function GET(req: NextRequest) {
+  const limited = limitByIp(req, 'newsletter-unsubscribe', 20, 60_000);
+  if (limited) return limited;
+
   const idStr = req.nextUrl.searchParams.get('id');
   const id = Number(idStr);
   if (!Number.isFinite(id)) {

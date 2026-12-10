@@ -3,6 +3,7 @@ import { prisma } from '@/lib/prisma';
 import { rateLimit, clientIp } from '@/lib/rate-limit';
 import { notifyParishContract } from '@/lib/email';
 import { SITE_URL } from '@/lib/site';
+import { detectUploadKind, UPLOAD_MIME } from '@/lib/file-signature';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -33,11 +34,15 @@ export async function POST(req: NextRequest, props: { params: Promise<{ token: s
   if (file.size > MAX) return NextResponse.json({ error: 'Fișierul e prea mare (maxim 12 MB).' }, { status: 400 });
 
   const data = Buffer.from(await file.arrayBuffer());
-  const filename = `Contract-${c.nr}-semnat.${ext}`;
+  // conținutul trebuie să fie chiar PDF/poză, indiferent ce declară browserul
+  const kind = detectUploadKind(data);
+  if (!kind) return NextResponse.json({ error: 'Trimiteți un PDF sau o poză (JPG/PNG).' }, { status: 400 });
+  const mime = UPLOAD_MIME[kind];
+  const filename = `Contract-${c.nr}-semnat.${kind}`;
   await prisma.sponsorshipSignedFile.upsert({
     where: { contractId: c.id },
-    create: { contractId: c.id, filename, mime: file.type, size: data.length, data },
-    update: { filename, mime: file.type, size: data.length, data, createdAt: new Date() },
+    create: { contractId: c.id, filename, mime, size: data.length, data },
+    update: { filename, mime, size: data.length, data, createdAt: new Date() },
   });
   await prisma.sponsorshipContract.update({
     where: { id: c.id },
