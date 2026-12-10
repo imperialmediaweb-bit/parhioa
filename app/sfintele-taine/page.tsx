@@ -73,10 +73,10 @@ function Lista({ titlu, icon: Icon, items, dark }: { titlu: string; icon: typeof
 
 function Butoane({ t, dark }: { t: Taina; dark?: boolean }) {
   return (
-    <div className="mt-7 flex flex-wrap gap-2.5">
+    <div className="mt-7 flex flex-wrap gap-2">
       <a
         href={`tel:${TEL}`}
-        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-6 text-sm font-semibold shadow-lg transition hover:-translate-y-0.5 ${
+        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-lg sm:px-6 transition hover:-translate-y-0.5 ${
           dark ? 'bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] text-burgundy-dark' : 'bg-gradient-to-r from-burgundy to-burgundy-light text-cream'
         }`}
       >
@@ -86,7 +86,7 @@ function Butoane({ t, dark }: { t: Taina; dark?: boolean }) {
         href={WA(t.mesaj)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border px-6 text-sm font-semibold transition hover:-translate-y-0.5 ${
+        className={`inline-flex min-h-[48px] items-center gap-2 rounded-full border px-5 text-sm font-semibold sm:px-6 transition hover:-translate-y-0.5 ${
           dark ? 'border-cream/40 text-cream hover:bg-cream hover:text-burgundy' : 'border-gold/60 bg-white text-navy'
         }`}
       >
@@ -174,7 +174,7 @@ export default async function SfinteleTainePage() {
                       href={`/sfintele-taine/${t.id}`}
                       className={`mt-5 inline-flex items-center gap-2 font-ceremonial text-[12.5px] uppercase tracking-[0.16em] underline-offset-4 hover:underline ${dark ? 'text-gold' : 'text-burgundy'}`}
                     >
-                      Citiți mai mult despre {t.titlu} →
+                      Citiți mai mult&nbsp;→
                     </Link>
                   )}
                 </FadeIn>
@@ -222,7 +222,7 @@ export default async function SfinteleTainePage() {
                       <Butoane t={t} />
                       {PAGINI_TAINE[t.id] && (
                         <Link href={`/sfintele-taine/${t.id}`} className="mt-4 inline-flex font-ceremonial text-[12px] uppercase tracking-[0.14em] text-burgundy underline-offset-4 hover:underline">
-                          Citiți mai mult →
+                          Citiți mai mult&nbsp;→
                         </Link>
                       )}
                     </div>

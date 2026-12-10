@@ -81,7 +81,7 @@ export default function PaginaTainaPage({ params }: { params: { slug: string } }
           }}
         />
         <div className="container relative grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
-          <div className="order-2 md:order-1">
+          <div className="order-2 -mt-4 md:order-1 md:mt-0">
             <Link href="/sfintele-taine" className="inline-flex items-center gap-2 font-ceremonial text-[11.5px] uppercase tracking-[0.2em] text-gold/90 hover:text-gold">
               <ArrowLeft className="h-4 w-4" /> Sfintele Taine și slujbe
             </Link>
@@ -94,7 +94,10 @@ export default function PaginaTainaPage({ params }: { params: { slug: string } }
             {butoane(true)}
           </div>
           <div className="order-1 pt-6 md:order-2 md:pt-0">
-            <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark ratio={t.ratio} flacari={t.flacari} />
+            {/* pe telefon poza e mai mică, ca titlul să se vadă din primul ecran */}
+            <div className="mx-auto max-w-[250px] min-[400px]:max-w-[290px] md:max-w-none">
+              <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark ratio={t.ratio} flacari={t.flacari} />
+            </div>
           </div>
         </div>
       </section>
@@ -117,7 +120,7 @@ export default function PaginaTainaPage({ params }: { params: { slug: string } }
               <span className="absolute left-1/2 top-0 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-b from-[#f5dca6] to-[#c9a361] text-burgundy-dark shadow-lg">
                 <Cruce className="h-6 w-5" />
               </span>
-              <blockquote className="font-display text-xl italic leading-relaxed text-burgundy sm:text-2xl">„{p.citat.text}”</blockquote>
+              <blockquote className="font-serif text-[19px] italic leading-relaxed text-burgundy sm:text-2xl">„{p.citat.text}”</blockquote>
               <figcaption className="mt-4 font-ceremonial text-[12px] uppercase tracking-[0.22em] text-gold-dark">{p.citat.sursa}</figcaption>
             </figure>
           </FadeIn>
@@ -232,7 +235,7 @@ export default function PaginaTainaPage({ params }: { params: { slug: string } }
           <TitluViu text={p.gand.titlu} className="mt-4 font-display text-3xl !text-cream sm:text-5xl" />
           <Brau dark className="mt-5" />
           <FadeIn>
-            <p className="mt-6 font-display text-xl italic leading-relaxed !text-cream/95 sm:text-2xl">{p.gand.text}</p>
+            <p className="mt-6 font-serif text-[19px] italic leading-relaxed text-cream/95 sm:text-2xl">{p.gand.text}</p>
           </FadeIn>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
