@@ -637,7 +637,7 @@ export default function Church3D({
           blur={2.6}
           far={6}
         />
-        <Environment preset="sunset" />
+        <Environment files="/3d/venice_sunset_1k.hdr" />
         <OrbitControls
           target={[0, 0.95, 0]}
           enablePan={false}

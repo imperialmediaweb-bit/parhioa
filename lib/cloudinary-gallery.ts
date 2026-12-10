@@ -1,5 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary';
-import { cache } from 'react';
+import { unstable_cache } from 'next/cache';
 
 if (process.env.CLOUDINARY_CLOUD_NAME) {
   cloudinary.config({
@@ -28,9 +28,9 @@ export type CloudinaryAsset = {
  *   "parohia/galerie"), only returns assets in that folder.
  * - Otherwise returns the latest uploads across all folders.
  *
- * Cached per request via React's `cache`.
+ * Cached across requests for 10 minutes (the Cloudinary Search API is rate-limited).
  */
-export const listGalleryAssets = cache(
+export const listGalleryAssets = unstable_cache(
   async (max = 30): Promise<CloudinaryAsset[]> => {
     if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY) {
       return [];
@@ -76,6 +76,8 @@ export const listGalleryAssets = cache(
       return [];
     }
   },
+  ['cloudinary-gallery'],
+  { revalidate: 600 },
 );
 
 function enhance(url: string): string {

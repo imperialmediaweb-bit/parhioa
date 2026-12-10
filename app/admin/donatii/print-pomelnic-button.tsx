@@ -66,9 +66,8 @@ export function PrintPomelnicButton({
   <p class="intro">Pentru sănătatea, mântuirea și binecuvântarea robilor lui Dumnezeu,<br/>ctitori și binefăcători ai sfântului lăcaș:</p>
   ${names.length ? `<ul>${items}</ul>` : '<p class="empty">(încă niciun donator)</p>'}
   <p class="foot">Întocmit automat · ${today} · ${names.length} prenume</p>
-  <button class="noprint" onclick="window.print()" style="display:block;margin:24px auto 0;padding:10px 20px;border:1px solid #651a14;background:#651a14;color:#fff;border-radius:999px;cursor:pointer;font-size:14px;">Printează / Salvează ca PDF</button>
+  <button class="noprint" data-print style="display:block;margin:24px auto 0;padding:10px 20px;border:1px solid #651a14;background:#651a14;color:#fff;border-radius:999px;cursor:pointer;font-size:14px;">Printează / Salvează ca PDF</button>
 </div>
-<script>window.onload=function(){setTimeout(function(){window.print()},400)}<\/script>
 </body></html>`;
     // Open a print-ready window (it auto-opens the print dialog, where the
     // priest can print OR „Salvează ca PDF" to download). If pop-ups are
@@ -78,6 +77,8 @@ export function PrintPomelnicButton({
       w.document.open();
       w.document.write(html);
       w.document.close();
+      w.document.querySelector('[data-print]')?.addEventListener('click', () => w.print());
+      setTimeout(() => w.print(), 400);
       return;
     }
     const slug =

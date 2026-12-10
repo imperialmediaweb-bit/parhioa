@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { MetaPixel } from '@/components/meta-pixel';
 import { Lora, Cinzel_Decorative, Marcellus_SC, Cinzel } from 'next/font/google';
 import { SiteHeader } from '@/components/site/header';
@@ -109,7 +110,8 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <html
       lang="ro"
@@ -125,7 +127,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <MobileDonateCta />
         <PwaInstall />
-        <MetaPixel />
+        <MetaPixel nonce={nonce} />
       </body>
     </html>
   );
