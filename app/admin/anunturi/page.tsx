@@ -9,13 +9,14 @@ import { AnnounceComposer } from './composer';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Anunțuri' };
 
-export default async function AnunturiPage({
-  searchParams,
-}: {
-  searchParams: { key?: string };
-}) {
+export default async function AnunturiPage(
+  props: {
+    searchParams: Promise<{ key?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const provided = searchParams.key;
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return <AdminGate />;
   }
   const keyParam = provided ? `?key=${encodeURIComponent(provided)}` : '';

@@ -6,8 +6,9 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /** GET — admin: contractul semnat încărcat de firmă. */
-export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
-  if (!isAdminAuthorized(req.nextUrl.searchParams.get('key'))) {
+export async function GET(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  if (!(await isAdminAuthorized(req.nextUrl.searchParams.get('key')))) {
     return NextResponse.json({ error: 'Neautorizat' }, { status: 401 });
   }
   const f = await prisma.sponsorshipSignedFile.findUnique({ where: { contractId: Number(params.id) } });

@@ -7,7 +7,7 @@ import { cld, cldAll } from '@/lib/img';
 
 export const revalidate = 60;
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 const RESERVED = new Set([
   'blog',
@@ -47,14 +47,16 @@ async function postExists(slug: string) {
   }
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   if (RESERVED.has(params.slug)) return {};
   const page = await getPage(params.slug);
   if (!page) return { title: 'Pagină negăsită' };
   return { title: page.title, description: page.excerpt || undefined };
 }
 
-export default async function DynamicPage({ params }: Props) {
+export default async function DynamicPage(props: Props) {
+  const params = await props.params;
   if (RESERVED.has(params.slug)) notFound();
 
   // If a Page exists for this slug, render it.

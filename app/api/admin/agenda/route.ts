@@ -10,7 +10,7 @@ export const runtime = 'nodejs';
 /** Create an agenda item from structured fields. */
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}) as any);
-  if (!isAdminAuthorized(body.key)) {
+  if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
 

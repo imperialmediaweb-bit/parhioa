@@ -15,7 +15,7 @@ import { JsonLd } from '@/components/site/jsonld';
 
 export const revalidate = 60;
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 async function getPost(slug: string) {
   try {
@@ -63,7 +63,8 @@ async function getPost(slug: string) {
   };
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const post = await getPost(params.slug);
   if (!post) return { title: 'Articol negăsit', robots: { index: false } };
 
@@ -92,7 +93,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function PostPage({ params }: Props) {
+export default async function PostPage(props: Props) {
+  const params = await props.params;
   const post = await getPost(params.slug);
   if (!post) notFound();
 

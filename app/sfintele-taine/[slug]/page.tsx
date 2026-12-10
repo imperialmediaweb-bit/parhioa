@@ -15,7 +15,8 @@ export function generateStaticParams() {
   return Object.keys(PAGINI_TAINE).map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const p = PAGINI_TAINE[params.slug];
   const t = TAINE.find((x) => x.id === params.slug);
   if (!p || !t) return {};
@@ -29,7 +30,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
 const NUMERE = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
 
-export default function PaginaTainaPage({ params }: { params: { slug: string } }) {
+export default async function PaginaTainaPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const p = PAGINI_TAINE[params.slug];
   const t = TAINE.find((x) => x.id === params.slug);
   if (!p || !t) notFound();

@@ -17,13 +17,14 @@ export const metadata: Metadata = {
 
 const IBAN = 'RO13CECEB00030RON2913441';
 
-export default async function ContractFirmaPage({
-  params,
-  searchParams,
-}: {
-  params: { token: string };
-  searchParams: { nou?: string };
-}) {
+export default async function ContractFirmaPage(
+  props: {
+    params: Promise<{ token: string }>;
+    searchParams: Promise<{ nou?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const c = await prisma.sponsorshipContract.findUnique({
     where: { token: params.token },
     include: { signedFile: { select: { id: true } } },

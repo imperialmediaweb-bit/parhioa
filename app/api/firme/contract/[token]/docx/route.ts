@@ -7,7 +7,8 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 /** GET — contractul completat, ca document Word (linkul personal al firmei). */
-export async function GET(_req: NextRequest, { params }: { params: { token: string } }) {
+export async function GET(_req: NextRequest, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   const c = await prisma.sponsorshipContract.findUnique({ where: { token: params.token } });
   if (!c || c.status === 'anulat') return NextResponse.json({ error: 'Contract inexistent.' }, { status: 404 });
   const docx = await buildSponsorshipContractDocx(toContractData(c));

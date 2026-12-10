@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Facebook, Youtube, MapPin, Mail, Phone, User } from 'lucide-react';
+import { MapPin, Mail, Phone, User } from 'lucide-react';
+import { FacebookIcon, YoutubeIcon } from '@/components/icons/brand';
 import { OrthodoxCross } from './cross-divider';
 
 const INFO = [
@@ -80,10 +81,10 @@ export function SiteFooter() {
             </p>
             <div className="flex gap-2.5 pt-1">
               <SocialLink href={FACEBOOK_URL} label="Facebook" external>
-                <Facebook className="h-4 w-4" />
+                <FacebookIcon className="h-4 w-4" />
               </SocialLink>
               <SocialLink href={YOUTUBE_URL} label="YouTube" external>
-                <Youtube className="h-4 w-4" />
+                <YoutubeIcon className="h-4 w-4" />
               </SocialLink>
             </div>
           </div>

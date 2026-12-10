@@ -76,7 +76,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     provided = body?.key;
   } catch {}
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
   if (

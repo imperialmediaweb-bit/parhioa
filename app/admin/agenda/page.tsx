@@ -26,13 +26,14 @@ function fmtTime(d: Date): string {
   }).format(d);
 }
 
-export default async function AgendaPage({
-  searchParams,
-}: {
-  searchParams: { key?: string };
-}) {
+export default async function AgendaPage(
+  props: {
+    searchParams: Promise<{ key?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const provided = searchParams.key;
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return <AdminGate />;
   }
   const keyParam = provided ? `?key=${encodeURIComponent(provided)}` : '';

@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 export async function POST(req: NextRequest) {
   const body = await req.json();
 
-  if (!isAdminAuthorized(body.key)) {
+  if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
 

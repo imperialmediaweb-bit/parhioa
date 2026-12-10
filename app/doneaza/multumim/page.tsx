@@ -28,11 +28,12 @@ async function constructionProgress() {
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Mulțumim' };
 
-export default async function MultumimPage({
-  searchParams,
-}: {
-  searchParams: { session_id?: string };
-}) {
+export default async function MultumimPage(
+  props: {
+    searchParams: Promise<{ session_id?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
   let amount: number | null = null;
   let recurring = false;
   let campaign = '';

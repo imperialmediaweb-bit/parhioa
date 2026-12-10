@@ -37,15 +37,7 @@ import { PLACEHOLDER_POSTS } from '@/lib/placeholder-posts';
 import { type GalleryImage } from '@/components/site/photo-gallery';
 import { type VideoItem } from '@/components/site/featured-video';
 
-const PhotoGallery = dynamic(
-  () => import('@/components/site/photo-gallery').then((m) => m.PhotoGallery),
-  { ssr: false, loading: () => <div className="min-h-[420px]" /> },
-);
-
-const VideoGallery = dynamic(
-  () => import('@/components/site/featured-video').then((m) => m.VideoGallery),
-  { ssr: false, loading: () => <div className="aspect-[16/9] max-w-5xl mx-auto rounded-[24px] bg-burgundy-dark/10" /> },
-);
+import { PhotoGallery, VideoGallery } from '@/components/site/lazy-media';
 import { listGalleryAssets } from '@/lib/cloudinary-gallery';
 import {
   CandleIcon,

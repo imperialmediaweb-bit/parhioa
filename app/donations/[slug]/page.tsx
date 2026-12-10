@@ -61,11 +61,12 @@ async function fetchCampaignProgress(slug: string, goalRon: number) {
   }
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+): Promise<Metadata> {
+  const params = await props.params;
   const c = findCampaign(params.slug);
   if (!c) return { title: 'Campanie inexistentă', robots: { index: false } };
 
@@ -86,11 +87,12 @@ export async function generateMetadata({
   };
 }
 
-export default async function DonationCampaignPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export default async function DonationCampaignPage(
+  props: {
+    params: Promise<{ slug: string }>;
+  }
+) {
+  const params = await props.params;
   const campaign = findCampaign(params.slug);
   if (!campaign) notFound();
 

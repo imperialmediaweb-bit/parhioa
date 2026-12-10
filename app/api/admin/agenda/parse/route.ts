@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 /** Extracts structured fields from dictated/typed text. Does NOT save. */
 export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => ({}) as any);
-  if (!isAdminAuthorized(body.key)) {
+  if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
   const text = String(body.text || '').slice(0, 600);

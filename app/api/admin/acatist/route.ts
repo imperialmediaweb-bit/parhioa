@@ -13,7 +13,7 @@ export const runtime = 'nodejs';
  */
 export async function GET(req: NextRequest) {
   const key = req.nextUrl.searchParams.get('key');
-  if (!isAdminAuthorized(key)) {
+  if (!(await isAdminAuthorized(key))) {
     return new NextResponse('Acces refuzat', { status: 403 });
   }
 

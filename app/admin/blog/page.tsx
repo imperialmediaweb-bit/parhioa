@@ -12,13 +12,14 @@ interface SearchParams {
   key?: string;
 }
 
-export default async function AdminBlogList({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
+export default async function AdminBlogList(
+  props: {
+    searchParams: Promise<SearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const provided = searchParams.key;
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return <AdminGate />;
   }
   const keyParam = provided ? `?key=${encodeURIComponent(provided)}` : '';

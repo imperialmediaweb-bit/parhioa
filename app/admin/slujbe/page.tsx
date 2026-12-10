@@ -7,8 +7,9 @@ import { WEEK, dataPeste, reamintirePentruMaine } from '@/lib/program-slujbe';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Slujbe speciale', robots: { index: false } };
 
-export default async function AdminSlujbePage({ searchParams }: { searchParams: { key?: string } }) {
-  if (!isAdminAuthorized(searchParams.key)) return <AdminGate />;
+export default async function AdminSlujbePage(props: { searchParams: Promise<{ key?: string }> }) {
+  const searchParams = await props.searchParams;
+  if (!(await isAdminAuthorized(searchParams.key))) return <AdminGate />;
   const azi = dataPeste(0);
   const [viitoare, ultimele] = await Promise.all([
     prisma.specialService.findMany({ where: { date: { gte: azi } }, orderBy: [{ date: 'asc' }, { time: 'asc' }] }).catch(() => []),

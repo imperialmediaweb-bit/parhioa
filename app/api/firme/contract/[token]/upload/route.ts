@@ -17,7 +17,8 @@ const OK_TYPES: Record<string, string> = {
 };
 
 /** POST (multipart, câmpul „file”) — firma încarcă contractul semnat și ștampilat. */
-export async function POST(req: NextRequest, { params }: { params: { token: string } }) {
+export async function POST(req: NextRequest, props: { params: Promise<{ token: string }> }) {
+  const params = await props.params;
   if (!rateLimit(`upload:${clientIp(req)}`, 10, 10 * 60_000).ok) {
     return NextResponse.json({ error: 'Prea multe încercări. Reîncercați peste câteva minute.' }, { status: 429 });
   }

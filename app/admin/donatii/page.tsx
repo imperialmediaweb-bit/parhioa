@@ -74,16 +74,17 @@ function firstNamesOf(full: string): string[] {
     .filter((n) => n.length > 1);
 }
 
-export default async function DonationsAdminPage({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
+export default async function DonationsAdminPage(
+  props: {
+    searchParams: Promise<SearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const provided = searchParams.key;
 
   // FAIL-CLOSED: donor PII (names, emails, phones) is never rendered unless
   // a valid ADMIN_KEY is configured and matched.
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return <AdminGate />;
   }
 

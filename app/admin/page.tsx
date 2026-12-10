@@ -15,14 +15,15 @@ interface SearchParams {
   key?: string;
 }
 
-export default async function AdminDashboard({
-  searchParams,
-}: {
-  searchParams: SearchParams;
-}) {
+export default async function AdminDashboard(
+  props: {
+    searchParams: Promise<SearchParams>;
+  }
+) {
+  const searchParams = await props.searchParams;
   const provided = searchParams.key;
 
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return <AdminGate />;
   }
 

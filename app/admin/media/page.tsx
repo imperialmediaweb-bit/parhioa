@@ -5,12 +5,13 @@ import { AdminGate } from '../admin-gate';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Media' };
 
-export default async function MediaAdminPage({
-  searchParams,
-}: {
-  searchParams: { key?: string };
-}) {
-  if (!isAdminAuthorized(searchParams.key)) {
+export default async function MediaAdminPage(
+  props: {
+    searchParams: Promise<{ key?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  if (!(await isAdminAuthorized(searchParams.key))) {
     return <AdminGate />;
   }
 

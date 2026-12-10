@@ -12,7 +12,7 @@ export const dynamic = 'force-dynamic';
  * Cu notify (implicit da), anunțul pleacă imediat pe telefoane; reamintirea din seara dinainte rămâne.
  */
 export async function POST(req: NextRequest) {
-  if (!isAdminAuthorized(req.nextUrl.searchParams.get('key'))) return NextResponse.json({ error: 'Neautorizat' }, { status: 401 });
+  if (!(await isAdminAuthorized(req.nextUrl.searchParams.get('key')))) return NextResponse.json({ error: 'Neautorizat' }, { status: 401 });
   const b = await req.json().catch(() => ({}));
   const date = String(b.date || '');
   const time = String(b.time || '');

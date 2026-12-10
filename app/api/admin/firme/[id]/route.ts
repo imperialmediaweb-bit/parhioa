@@ -8,8 +8,9 @@ export const dynamic = 'force-dynamic';
 const STATUSES = ['generat', 'semnat', 'platit', 'anulat'];
 
 /** PATCH — admin: schimbă statusul (ex. „plătit”), sursa contractului semnat, nota. */
-export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
-  if (!isAdminAuthorized(req.nextUrl.searchParams.get('key'))) {
+export async function PATCH(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  if (!(await isAdminAuthorized(req.nextUrl.searchParams.get('key')))) {
     return NextResponse.json({ error: 'Neautorizat' }, { status: 401 });
   }
   const id = Number(params.id);
@@ -27,8 +28,9 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 }
 
 /** DELETE — admin: șterge definitiv un contract ANULAT (ex. contracte de test). */
-export async function DELETE(req: NextRequest, { params }: { params: { id: string } }) {
-  if (!isAdminAuthorized(req.nextUrl.searchParams.get('key'))) {
+export async function DELETE(req: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  if (!(await isAdminAuthorized(req.nextUrl.searchParams.get('key')))) {
     return NextResponse.json({ error: 'Neautorizat' }, { status: 401 });
   }
   const id = Number(params.id);

@@ -7,15 +7,16 @@ import { AdminGate } from '../../../admin-gate';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Modifică articol' };
 
-export default async function EditPostPage({
-  params,
-  searchParams,
-}: {
-  params: { id: string };
-  searchParams: { key?: string };
-}) {
+export default async function EditPostPage(
+  props: {
+    params: Promise<{ id: string }>;
+    searchParams: Promise<{ key?: string }>;
+  }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const provided = searchParams.key;
-  if (!isAdminAuthorized(provided)) {
+  if (!(await isAdminAuthorized(provided))) {
     return <AdminGate />;
   }
 

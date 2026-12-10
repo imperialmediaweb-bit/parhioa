@@ -75,11 +75,11 @@ export function adminCookieToken(): string | null {
 }
 
 /** True when the request carries a valid admin session cookie. */
-export function isAdminCookieAuthed(): boolean {
+export async function isAdminCookieAuthed(): Promise<boolean> {
   const token = adminCookieToken();
   if (!token) return false;
   try {
-    const val = cookies().get(ADMIN_COOKIE)?.value;
+    const val = (await cookies()).get(ADMIN_COOKIE)?.value;
     return !!val && safeEqual(val, token);
   } catch {
     return false;
@@ -91,6 +91,6 @@ export function isAdminCookieAuthed(): boolean {
  * cookie is present OR a valid ?key is provided (kept as a fallback so a direct
  * keyed link still works and never locks the operator out).
  */
-export function isAdminAuthorized(providedKey?: string | null): boolean {
-  return isAdminCookieAuthed() || isAdminKeyValid(providedKey);
+export async function isAdminAuthorized(providedKey?: string | null): Promise<boolean> {
+  return isAdminKeyValid(providedKey) || (await isAdminCookieAuthed());
 }

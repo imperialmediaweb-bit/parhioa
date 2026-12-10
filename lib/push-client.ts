@@ -7,10 +7,10 @@ export type StareNotificari = 'pornit' | 'oprit' | 'blocat' | 'indisponibil';
 export const TEXT_NOTIFICARI_BLOCATE =
   'Notificările nu sunt pornite. Ca să le porniți: țineți apăsat pe iconița „Sf. Teodora” → Informații aplicație → Notificări → Permiteți.';
 
-function cheie(base64: string): Uint8Array {
+function cheie(base64: string): Uint8Array<ArrayBuffer> {
   const padding = '='.repeat((4 - (base64.length % 4)) % 4);
   const raw = atob((base64 + padding).replace(/-/g, '+').replace(/_/g, '/'));
-  const arr = new Uint8Array(raw.length);
+  const arr = new Uint8Array(new ArrayBuffer(raw.length));
   for (let i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
   return arr;
 }
@@ -38,7 +38,7 @@ export async function pornesteNotificari(): Promise<StareNotificari> {
     const reg = await navigator.serviceWorker.ready;
     const sub =
       (await reg.pushManager.getSubscription()) ||
-      (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cheie(VAPID) as BufferSource }));
+      (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: cheie(VAPID) }));
     const res = await fetch('/api/push/subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

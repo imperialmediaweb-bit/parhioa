@@ -15,8 +15,9 @@ const BADGE: Record<string, string> = {
   anulat: 'bg-gray-100 text-gray-500 ring-gray-200',
 };
 
-export default async function AdminFirmePage({ searchParams }: { searchParams: { key?: string; status?: string } }) {
-  if (!isAdminAuthorized(searchParams.key)) return <AdminGate />;
+export default async function AdminFirmePage(props: { searchParams: Promise<{ key?: string; status?: string }> }) {
+  const searchParams = await props.searchParams;
+  if (!(await isAdminAuthorized(searchParams.key))) return <AdminGate />;
   const keyParam = searchParams.key ? `?key=${encodeURIComponent(searchParams.key)}` : '';
   const kq = searchParams.key ? `?key=${encodeURIComponent(searchParams.key)}` : '';
   const filter = searchParams.status && STATUS_LABEL[searchParams.status] ? searchParams.status : undefined;
