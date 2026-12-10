@@ -26,7 +26,7 @@ function time(d: Date): string {
 }
 
 /**
- * „Slujbe & evenimente" — upcoming services (priveghere, maslu, acatist…)
+ * „Slujbe & evenimente” — upcoming services (priveghere, maslu, acatist…)
  * extracted from the parish announcements. Distinct from construction news.
  */
 export function Evenimente({ events }: { events: EventItem[] }) {

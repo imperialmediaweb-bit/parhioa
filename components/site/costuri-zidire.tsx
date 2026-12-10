@@ -1,7 +1,7 @@
 import { Landmark, Layers, HardHat, Coins } from 'lucide-react';
 
 /**
- * „Cât costă zidirea" — transparency of the estimated masonry-stage costs, so
+ * „Cât costă zidirea” — transparency of the estimated masonry-stage costs, so
  * donors see where their gift goes. Figures are estimates for the current
  * (masonry) stage; they build trust and complement the donation campaign.
  */

@@ -12,7 +12,7 @@ export const metadata = pageMetadata({
   title: 'Noutăți',
   path: '/blog',
   description:
-    'Noutăți, anunțuri și cuvinte duhovnicești de la Parohia „Sfânta Cuvioasă Teodora" din Botoșani: slujbe, pelerinaje și momente din viața parohiei.',
+    'Noutăți, anunțuri și cuvinte duhovnicești de la Parohia „Sfânta Cuvioasă Teodora” din Botoșani: slujbe, pelerinaje și momente din viața parohiei.',
 });
 
 type Card = {
@@ -84,7 +84,10 @@ export default async function BlogPage() {
         subtitle="Vești din parohie și din viața bisericii — gânduri, slujbe și momente împărtășite."
         breadcrumb={[{ label: 'Acasă', href: '/' }, { label: 'Blog' }]}
       />
-      <section className="container py-12">
+      <section className="container py-12" aria-labelledby="blog-lista">
+        <h2 id="blog-lista" className="sr-only">
+          Toate articolele
+        </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {cards.map((p, i) => (
             <FadeIn key={p.slug} delay={(i % 6) * 0.05}>

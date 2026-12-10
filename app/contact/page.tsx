@@ -14,7 +14,7 @@ export const metadata = pageMetadata({
   title: 'Contact',
   path: '/contact',
   description:
-    'Contactează Parohia „Sfânta Cuvioasă Teodora" din Botoșani: adresă pe Strada Pacea, telefon, e-mail și formular pentru întrebări sau rugăciuni.',
+    'Contactează Parohia „Sfânta Cuvioasă Teodora” din Botoșani: adresă pe Strada Pacea, telefon, e-mail și formular pentru întrebări sau rugăciuni.',
 });
 
 export default async function ContactPage() {

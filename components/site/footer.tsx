@@ -161,14 +161,14 @@ export function SiteFooter() {
 
 function FooterLogo() {
   return (
-    <Link href="/" className="group inline-flex flex-col gap-3" aria-label="Acasă">
+    <Link href="/" className="group inline-flex flex-col gap-3">
       <img
         src="/brand/sf-teodora-384.webp"
         width={384}
         height={344}
         loading="lazy"
         decoding="async"
-        alt="Parohia Sf. Cuvioasă Teodora de la Sihla"
+        alt=""
         className="h-28 sm:h-32 w-auto object-contain drop-shadow-[0_4px_20px_rgba(234,199,132,0.35)] transition-transform group-hover:scale-105"
       />
       <div className="leading-[1.1]">
@@ -196,7 +196,7 @@ function CrossBullet() {
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-5">
-      <h4 className="font-ceremonial text-sm uppercase tracking-[0.22em] text-gold mb-2">{children}</h4>
+      <h2 className="font-ceremonial text-sm uppercase tracking-[0.22em] text-gold mb-2">{children}</h2>
       <div className="flex items-center gap-2">
         <span className="h-px w-6 bg-gold" />
         <CrossBullet />

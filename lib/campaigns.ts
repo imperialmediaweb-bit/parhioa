@@ -14,6 +14,10 @@ export type Campaign = {
   bodyQuote: { text: string; author: string };
   /** Body paragraphs */
   description: string[];
+  /** Short summary for search results (≤ 160 characters). */
+  metaDescription?: string;
+  /** Titlul pentru Google, când cel de pe pagină e prea lung. */
+  seoTitle?: string;
   /** Status: active campaigns get the donate form; archived show only history */
   status: 'active' | 'archived';
   /** Bank transfer details, shown next to / above the Stripe form */
@@ -45,8 +49,11 @@ export const CAMPAIGNS: Campaign[] = [
       text: 'Nu zidurile fac Biserica, ci credința; dar fără ziduri, credința nu are unde se aduna.',
       author: 'Sfântul Ioan Gură de Aur',
     },
+    seoTitle: 'Donează pentru biserica din Botoșani · Sf. Teodora de la Sihla',
+    metaDescription:
+      'Ajutați la zidirea primei biserici a Parohiei Sf. Teodora de la Sihla din Botoșani. Donație unică sau lunară, cu cardul sau prin transfer bancar.',
     description: [
-      'Parohia „Sfânta Cuvioasă Teodora de la Sihla" – Botoșani începe lucrarea sfântă a ridicării primei biserici proprii – loc de rugăciune și binecuvântare pentru întreaga comunitate.',
+      'Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani începe lucrarea sfântă a ridicării primei biserici proprii – loc de rugăciune și binecuvântare pentru întreaga comunitate.',
       'Fiecare dar este o cărămidă vie. Donația ta — fie ea o singură dată sau lunară — devine parte din temelia unui loc unde generații întregi se vor ruga, se vor boteza, se vor cununa și vor primi binecuvântarea lui Dumnezeu.',
       'Slavă lui Dumnezeu pentru toate!',
     ],

@@ -45,7 +45,7 @@ export async function extractEvents(text: string, pubDate: Date | null): Promise
   const system = `Extragi evenimentele bisericești (slujbe) dintr-un anunț în română.
 Postarea a fost publicată în jurul datei ${anchor}; folosește-o pentru a rezolva zilele.
 Întoarce STRICT JSON: {"events":[{"title","date","time","allDay","location"}]}.
-- title: scurt, ce slujbă e (ex: „Priveghere — Sf. Arsenie Boca", „Taina Sfântului Maslu", „Acatist").
+- title: scurt, ce slujbă e (ex: „Priveghere — Sf. Arsenie Boca", „Taina Sfântului Maslu”, „Acatist”).
 - date: "YYYY-MM-DD" (data exactă a evenimentului).
 - time: "HH:MM" 24h, sau "" dacă nu se spune ora.
 - allDay: true dacă nu e oră.

@@ -57,7 +57,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
       />
 
       {/* Drawer */}
-      <aside
+      <div
         className={cn(
           'xl:hidden fixed right-0 top-0 bottom-0 w-[88%] max-w-sm bg-cream z-[101] shadow-2xl transition-transform duration-300 flex flex-col',
           open ? 'translate-x-0' : 'translate-x-full',
@@ -132,7 +132,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
             Parohia Sf. Cuv. Teodora de la Sihla · Botoșani
           </p>
         </div>
-      </aside>
+      </div>
     </>
   );
 }

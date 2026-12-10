@@ -53,7 +53,7 @@ export function romaniaToday(): { y: number; m1: number; d: number } {
 
 /**
  * Turn free Romanian text (typed or dictated) like
- *   „marți la 5 după-amiază cuvântare la Mănăstirea Vorona"
+ *   „marți la 5 după-amiază cuvântare la Mănăstirea Vorona”
  * into structured agenda fields. Uses today's Romania date as the anchor so
  * relative days resolve correctly. Returns best-effort empty fields on failure.
  */
@@ -72,7 +72,7 @@ export async function parseAgendaText(text: string): Promise<ParsedAgenda> {
   const todayISO = `${t.y}-${String(t.m1).padStart(2, '0')}-${String(t.d).padStart(2, '0')}`;
 
   const system = `Ești un asistent care transformă notițe în română (scrise sau dictate) despre programul unui preot ortodox în date structurate pentru o agendă.
-Astăzi este ${todayISO} (ora României). Rezolvă expresii relative („azi", „mâine", „poimâine", „marțea viitoare", „pe 5") față de această dată.
+Astăzi este ${todayISO} (ora României). Rezolvă expresii relative („azi”, „mâine”, „poimâine”, „marțea viitoare”, „pe 5”) față de această dată.
 Întoarce STRICT JSON valid:
 {
   "date": "YYYY-MM-DD sau \\"\\" dacă nu se poate deduce",
@@ -81,7 +81,7 @@ Astăzi este ${todayISO} (ora României). Rezolvă expresii relative („azi", �
   "title": "ce are de făcut, scurt, cu diacritice (ex: Cuvântare, Slujbă, Întâlnire)",
   "location": "locul, dacă e menționat, altfel \\"\\""
 }
-Reguli: „la 5" fără alt context pentru un preot înseamnă de obicei 17:00 (după-amiaza) dacă nu e dimineață clar. Nu inventa loc sau dată dacă nu reies din text.`;
+Reguli: „la 5” fără alt context pentru un preot înseamnă de obicei 17:00 (după-amiaza) dacă nu e dimineață clar. Nu inventa loc sau dată dacă nu reies din text.`;
 
   try {
     const completion = await client.chat.completions.create({

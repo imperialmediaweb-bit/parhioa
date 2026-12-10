@@ -69,7 +69,7 @@ export function PhotoGallery({ images }: { images: GalleryImage[] }) {
                   loading="lazy"
                   decoding="async"
                   src={img.src}
-                  alt={img.alt}
+                  alt={img.caption === img.alt ? '' : img.alt}
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 {img.video ? (

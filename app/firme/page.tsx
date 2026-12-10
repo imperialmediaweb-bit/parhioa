@@ -27,9 +27,9 @@ import { EmailLink } from '@/components/site/email-link';
 import { PAROHIE_EMAIL } from '@/lib/firme';
 
 export const metadata: Metadata = {
-  title: 'Pentru firme: ctitor din impozitul pe profit — contract de sponsorizare',
+  title: { absolute: 'Sponsorizare pentru firme · Ctitor din impozitul pe profit, Botoșani' },
   description:
-    'Firmele pot sprijini zidirea Bisericii „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani prin sponsorizare scăzută din impozitul pe profit. Contract completat automat cu datele de la ANAF, gata de semnat.',
+    'Firmele pot sprijini zidirea bisericii Sf. Teodora de la Sihla din Botoșani prin sponsorizare scăzută din impozitul pe profit. Contract completat automat de la ANAF.',
   alternates: { canonical: `${SITE_URL}/firme` },
   openGraph: {
     title: 'Deveniți ctitor din impozitul pe profit',

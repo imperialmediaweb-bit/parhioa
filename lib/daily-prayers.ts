@@ -1,8 +1,8 @@
 /**
  * Rugăciunile zilelor săptămânii — texte tradiționale, după cartea
- * „Dă-i voință, ia-i putere" (Protosinghel Nicodim Măndiță) și
- * Acatistul Maicii Domnului „Izbăvitoarea". Aceleași texte se regăsesc
- * la Biserica Ortodoxă Română „Nașterea Domnului" Luxembourg
+ * „Dă-i voință, ia-i putere” (Protosinghel Nicodim Măndiță) și
+ * Acatistul Maicii Domnului „Izbăvitoarea”. Aceleași texte se regăsesc
+ * la Biserica Ortodoxă Română „Nașterea Domnului” Luxembourg
  * (biserica.lu/rugaciuni/rugaciunile-zilelor-saptamanii).
  */
 

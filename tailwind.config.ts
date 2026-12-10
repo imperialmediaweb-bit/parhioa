@@ -26,9 +26,9 @@ const config: Config = {
       colors: {
         // Logo-derived palette (UNCHANGED — these are the brand colours)
         burgundy: { DEFAULT: '#81231B', dark: '#651a14', light: '#a02e23' },
-        ink: { DEFAULT: '#101840', muted: '#4a5275', soft: '#6f7693' },
+        ink: { DEFAULT: '#101840', muted: '#4a5275', soft: '#5f6684' },
         cream: { DEFAULT: '#FBF6EE', card: '#f4ead8', deep: '#ead8b8' },
-        gold: { DEFAULT: '#EAC784', light: '#f4dfb3', dark: '#c9a361' },
+        gold: { DEFAULT: '#EAC784', light: '#f4dfb3', dark: '#c9a361', ink: '#7c5d1d' },
         lavender: { DEFAULT: '#9b8caa', dark: '#7a6c8c', light: '#bcb0c8', soft: '#ebe5f0' },
         // Aliases for backwards compat
         navy: { DEFAULT: '#101840', dark: '#0a0e2d', soft: '#1c2454' },

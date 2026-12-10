@@ -48,7 +48,7 @@ export function MetaPixel({ nonce }: { nonce?: string }) {
   );
 }
 
-/** Pe pagina de mulțumire: o singură „donație" pe sesiunea de plată (eventID = sesiunea Stripe). */
+/** Pe pagina de mulțumire: o singură „donație” pe sesiunea de plată (eventID = sesiunea Stripe). */
 export function PixelDonatie({ valoare, id }: { valoare: number | null; id?: string }) {
   useEffect(() => {
     let incercari = 0;

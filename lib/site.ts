@@ -18,9 +18,14 @@ export function absoluteUrl(path = '/'): string {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
-/** Default social-share image. The parish patron icon — always available. */
-export const DEFAULT_OG_IMAGE =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+/** Default social-share image (1200×630): church render with the parish patron icon. */
+export const DEFAULT_OG_IMAGE = '/og/parohia.jpg';
+export const DEFAULT_OG = {
+  url: DEFAULT_OG_IMAGE,
+  width: 1200,
+  height: 630,
+  alt: 'Parohia Sfânta Cuvioasă Teodora de la Sihla, Botoșani',
+};
 
 /**
  * Build per-page metadata with a unique description that also flows into
@@ -34,10 +39,14 @@ export function pageMetadata(opts: { title?: string; description: string; path: 
     description,
     alternates: { canonical: path },
     openGraph: {
-      ...(title ? { title: `${title} — Parohia Sf. Cuvioasă Teodora de la Sihla` } : {}),
+      type: 'website',
+      locale: 'ro_RO',
+      siteName: 'Parohia Sf. Cuvioasă Teodora de la Sihla',
+      ...(title ? { title: `${title} · Parohia Sf. Teodora de la Sihla` } : {}),
       description,
       url: absoluteUrl(path),
+      images: [DEFAULT_OG],
     },
-    twitter: { description },
+    twitter: { card: 'summary_large_image', description, images: [DEFAULT_OG_IMAGE] },
   };
 }

@@ -36,7 +36,7 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   botez: {
     seoTitle: 'Sfântul Botez în Botoșani · Ce înseamnă, cum decurge și ce trebuie',
     seoDescription:
-      'Botezul la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: ce înseamnă Taina Sfântului Botez, cum decurge slujba, rolul nașilor, ce acte trebuie și cum faceți programarea.',
+      'Botezul la Parohia Sf. Teodora de la Sihla din Botoșani: ce înseamnă Taina Sfântului Botez, cum decurge slujba, rolul nașilor și ce acte trebuie.',
     titlu: 'Începutul vieții în Hristos',
     intro:
       'Un copil care vine pe lume este un dar. Prin Botez, părinții îl așază în brațele lui Hristos și ale Bisericii, iar pruncul primește un nume, un înger păzitor și o familie mai mare decât cea de acasă.',
@@ -122,7 +122,7 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   cununie: {
     seoTitle: 'Taina Cununiei în Botoșani · Cununia religioasă: înțeles, slujbă, acte',
     seoDescription:
-      'Cununia religioasă la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: ce înseamnă Taina Cununiei, cum decurge slujba, rolul nașilor, ce acte trebuie și cum faceți programarea.',
+      'Cununia religioasă la Parohia Sf. Teodora de la Sihla din Botoșani: ce înseamnă Taina Cununiei, cum decurge slujba, rolul nașilor și ce acte trebuie.',
     titlu: 'Doi oameni, o singură viață',
     intro:
       'Cununia nu este doar o zi frumoasă, cu flori și fotografii. Este clipa în care Dumnezeu Însuși unește doi oameni și le binecuvântează drumul împreună.',
@@ -196,7 +196,7 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   spovedanie: {
     seoTitle: 'Spovedanie în Botoșani · Program, pregătire și Sfânta Împărtășanie',
     seoDescription:
-      'Taina Spovedaniei la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: programul de spovedit, cum vă pregătiți, ce este Sfânta Împărtășanie.',
+      'Taina Spovedaniei la Parohia Sf. Teodora de la Sihla din Botoșani: programul de spovedit, cum vă pregătiți, ce este Sfânta Împărtășanie.',
     titlu: 'Întoarcerea acasă',
     intro:
       'Oricât de departe am fi ajuns, Dumnezeu ne așteaptă ca tatăl din pilda fiului risipitor. Spovedania este drumul înapoi spre casă.',
@@ -266,9 +266,9 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   },
 
   maslu: {
-    seoTitle: 'Sfântul Maslu în Botoșani · În fiecare vineri, la Biserica „Buna-Vestire”',
+    seoTitle: 'Sfântul Maslu în Botoșani · În fiecare vineri dimineața',
     seoDescription:
-      'Taina Sfântului Maslu la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: în fiecare vineri, de la ora 8:30. Ce este Maslul, cum decurge slujba și Maslul la casa bolnavului.',
+      'Taina Sfântului Maslu la Parohia Sf. Teodora de la Sihla din Botoșani: în fiecare vineri, de la ora 8:30. Ce este Maslul, cum decurge slujba și Maslul la casa bolnavului.',
     titlu: 'Rugăciune pentru vindecare',
     intro:
       'Când trupul sau sufletul sunt bolnave, Biserica nu ne lasă singuri. La Sfântul Maslu, toți cei de față se roagă pentru cei aflați în suferință.',
@@ -327,9 +327,9 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   },
 
   parastase: {
-    seoTitle: 'Parastase și pomeniri în Botoșani · Slujba de pomenire a celor adormiți',
+    seoTitle: 'Parastase și pomeniri în Botoșani · Pomenirea celor adormiți',
     seoDescription:
-      'Parastase la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: slujba de pomenire de sâmbătă, când se fac pomenirile, ce aduceți și cum trimiteți pomelnicul.',
+      'Parastase la Parohia Sf. Teodora de la Sihla din Botoșani: slujba de pomenire de sâmbătă, când se fac pomenirile, ce aduceți și cum trimiteți pomelnicul.',
     titlu: 'Îi purtăm în rugăciune',
     intro:
       'Cei dragi care au plecat dintre noi nu sunt uitați. În rugăciunea Bisericii, cei vii și cei adormiți rămân împreună.',
@@ -383,9 +383,9 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   },
 
   inmormantare: {
-    seoTitle: 'Slujba înmormântării în Botoșani · Ce aveți de făcut și cum vă ajută părintele',
+    seoTitle: 'Slujba înmormântării în Botoșani · Ce aveți de făcut',
     seoDescription:
-      'Slujba înmormântării la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: pe cine sunați, ce aveți de făcut și când se fac pomenirile.',
+      'Slujba înmormântării la Parohia Sf. Teodora de la Sihla din Botoșani: pe cine sunați, ce aveți de făcut și când se fac pomenirile.',
     titlu: 'Nădejdea Învierii',
     intro:
       'Când pleacă cineva drag, cuvintele sunt puține. Biserica vă stă alături cu rugăciunea și cu nădejdea că despărțirea nu este pentru totdeauna.',
@@ -450,7 +450,7 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
   sfestanie: {
     seoTitle: 'Sfeștanie în Botoșani · Sfințirea casei și alte binecuvântări',
     seoDescription:
-      'Sfeștanie la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: sfințirea casei, cum pregătiți locuința, binecuvântarea mașinii și rugăciunile de la nașterea pruncului.',
+      'Sfeștanie la Parohia Sf. Teodora de la Sihla din Botoșani: sfințirea casei, cum pregătiți locuința, binecuvântarea mașinii și rugăciunile de la nașterea pruncului.',
     titlu: 'Binecuvântarea casei',
     intro:
       'Casa în care se face rugăciune devine o mică biserică. Prin sfeștanie, cereți ca Dumnezeu să locuiască împreună cu familia dumneavoastră.',

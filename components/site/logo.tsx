@@ -7,7 +7,7 @@ interface LogoProps {
   showText?: boolean;
   size?: 'sm' | 'default' | 'lg' | 'xl';
   iconSrc?: string;
-  /** Present the icon inside a gilded „kiot" frame, like a venerated icon. */
+  /** Present the icon inside a gilded „kiot” frame, like a venerated icon. */
   framed?: boolean;
 }
 
@@ -47,11 +47,7 @@ export function Logo({
     />
   );
   return (
-    <Link
-      href="/"
-      className={cn('flex items-center gap-3 sm:gap-4 group whitespace-nowrap', className)}
-      aria-label="Parohia Sf. Cuvioasă Teodora de la Sihla — acasă"
-    >
+    <Link href="/" className={cn('flex items-center gap-3 sm:gap-4 group whitespace-nowrap', className)}>
       {framed ? (
         <span
           className="relative flex items-center justify-center rounded-[14px] p-1.5 sm:p-2 flex-shrink-0 shadow-[0_8px_22px_-10px_rgba(101,26,20,0.5)]"

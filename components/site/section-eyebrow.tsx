@@ -12,7 +12,7 @@ export function SectionEyebrow({
   return (
     <p
       className={cn(
-        'font-ceremonial uppercase tracking-[0.28em] text-[11px] sm:text-xs text-gold-dark mb-4 flex items-center gap-2.5',
+        'font-ceremonial uppercase tracking-[0.28em] text-[11px] sm:text-xs text-gold-ink mb-4 flex items-center gap-2.5',
         align === 'center' && 'justify-center',
         className,
       )}

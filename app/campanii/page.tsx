@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
   title: 'Campanii',
   path: '/campanii',
   description:
-    'Campaniile Parohiei „Sfânta Cuvioasă Teodora" din Botoșani: strângere de fonduri pentru biserică, ajutor pentru familii nevoiașe și lucrări de folos.',
+    'Campaniile Parohiei „Sfânta Cuvioasă Teodora” din Botoșani: strângere de fonduri pentru biserică, ajutor pentru familii nevoiașe și lucrări de folos.',
 });
 
 export default async function CampaniiPage() {
@@ -28,7 +28,7 @@ export default async function CampaniiPage() {
     slug: c.slug,
     image: IMG[c.image],
     title: c.title,
-    quote: c.bodyQuote ? `„${c.bodyQuote.text}"` : '',
+    quote: c.bodyQuote ? `„${c.bodyQuote.text}”` : '',
     excerpt: c.description[0] ?? '',
   }));
 

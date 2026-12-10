@@ -70,7 +70,7 @@ export function ProgramSlujbe() {
             Astăzi
             <span className="h-px w-8 bg-gold/70" />
           </p>
-          <h3 className="font-display text-2xl sm:text-3xl text-burgundy-dark">{todayLabel.dayName}</h3>
+          <h2 className="font-display text-2xl sm:text-3xl text-burgundy-dark">{todayLabel.dayName}</h2>
           <p className="font-serif italic text-sm text-burgundy/70 mt-1">{todayLabel.date}</p>
         </div>
 
@@ -147,7 +147,7 @@ export function ProgramSlujbe() {
         {anunt && (
           <div className="relative mt-6 rounded-2xl border-2 border-gold/50 bg-gradient-to-br from-burgundy via-burgundy-dark to-burgundy text-cream px-5 py-4 shadow-lg">
             <p className="font-ceremonial uppercase text-[10px] tracking-[0.24em] text-gold mb-1">☩ {anunt.eyebrow}</p>
-            <h4 className="font-display text-lg sm:text-xl font-semibold text-gold-light">{anunt.title}</h4>
+            <h3 className="font-display text-lg sm:text-xl font-semibold text-gold-light">{anunt.title}</h3>
             {anunt.lines.map((l, i) => (
               <p key={i} className="text-sm text-cream/95 mt-1">
                 {l}
@@ -172,7 +172,7 @@ export function ProgramSlujbe() {
             <span className="text-burgundy">☩</span>
             Rugăciunea zilei
           </p>
-          <h4 className="font-display text-lg sm:text-xl text-burgundy-dark italic text-center mb-4">{prayer.title}</h4>
+          <h3 className="font-display text-lg sm:text-xl text-burgundy-dark italic text-center mb-4">{prayer.title}</h3>
 
           <div className="relative">
             <div className="text-burgundy-dark/90 font-serif text-[14px] sm:text-[15px] leading-[1.85] space-y-3">

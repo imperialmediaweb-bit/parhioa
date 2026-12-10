@@ -32,7 +32,7 @@ export const ARTICOLE_STATICE: ArticolStatic[] = [
     contentHtml: `
 <p class="lead"><em>„Să ne unim în rugăciunea Psaltirii, ca într-un singur glas al Bisericii, cerând Domnului milă pentru cei bolnavi, mângâiere pentru cei întristați, iertare pentru cei păcătoși și pace pentru întreaga lume!"</em></p>
 
-<p>Dreptmăritori creștini, dragi credincioși ai Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani,</p>
+<p>Dreptmăritori creștini, dragi credincioși ai Parohiei „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani,</p>
 
 <p>Cu binecuvântarea și ajutorul Bunului Dumnezeu, în perioada <strong>15 noiembrie – 24 decembrie 2026</strong>, vă chemăm să ne unim inimile și glasurile în rugăciunea sfântă a Psaltirii, în această vreme binecuvântată de pregătire pentru marele praznic al Nașterii Domnului nostru Iisus Hristos.</p>
 
@@ -53,7 +53,7 @@ export const ARTICOLE_STATICE: ArticolStatic[] = [
 <p>Citirea să se facă cu binecuvântarea duhovnicului, cu evlavie, smerenie și luare-aminte, însoțită de post, spovedanie, împărtășire cu pregătirea cuvenită, iertarea aproapelui și fapte de milostenie.</p>
 
 <h3>Înscrierea credincioșilor</h3>
-<p>Acest îndemn se adresează în mod deosebit credincioșilor Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani. Cei care doresc să participe se pot înscrie telefonic, prin SMS sau WhatsApp, la numărul:</p>
+<p>Acest îndemn se adresează în mod deosebit credincioșilor Parohiei „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani. Cei care doresc să participe se pot înscrie telefonic, prin SMS sau WhatsApp, la numărul:</p>
 
 <blockquote>
   <p><strong>☎ 0754 857 903</strong> — Pr. Ailenei Cătălin</p>

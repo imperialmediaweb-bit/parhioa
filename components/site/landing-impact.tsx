@@ -5,7 +5,7 @@ import { FadeIn } from '@/components/magicui/fade-in';
 import { SectionEyebrow } from './section-eyebrow';
 
 /**
- * „Ce zidești cu darul tău" — concrete, price-anchored impact cards that mirror
+ * „Ce zidești cu darul tău” — concrete, price-anchored impact cards that mirror
  * the donation presets (brick 2,90 lei/buc). Icons are lucide components (render
  * everywhere, unlike emoji). No campaign money sum is shown.
  */

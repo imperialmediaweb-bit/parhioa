@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
   title: 'Despre parohia ortodoxă din Botoșani',
   path: '/despre',
   description:
-    'Află povestea Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani: nașterea comunității, parohul și drumul spre ridicarea primei biserici.',
+    'Află povestea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: nașterea comunității, parohul și drumul spre ridicarea primei biserici.',
 });
 
 export default async function DesprePage() {

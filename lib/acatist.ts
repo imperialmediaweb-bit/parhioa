@@ -1,4 +1,4 @@
-// Shared logic for the „acatist" (first-name list of living donors) — used by
+// Shared logic for the „acatist” (first-name list of living donors) — used by
 // the admin page and by the printable /api/admin/acatist route so it opens as a
 // normal page (works inside in-app browsers like WhatsApp, which block popups).
 
@@ -126,14 +126,14 @@ export function buildAcatistHtml(
     ${pdfUrl ? `<a class="btn" href="${pdfUrl}">⬇ Descarcă PDF</a>` : ''}
     <button onclick="window.print()">Printează</button>
   </div>
-  <p class="hint noprint">Apasă „Descarcă PDF" — merge oriunde, inclusiv în WhatsApp. (Apoi îl poți trimite sau printa.)</p>
+  <p class="hint noprint">Apasă „Descarcă PDF” — merge oriunde, inclusiv în WhatsApp. (Apoi îl poți trimite sau printa.)</p>
   <div class="wrap">
     <div class="head">
       <div class="sitecross">☩</div>
       <img src="${LOGO}" alt="Parohia Sf. Cuv. Teodora de la Sihla" />
       <h1>${adormiti ? 'Pomelnic' : 'Acatist'}</h1>
       <p class="forwhom">${adormiti ? 'pentru cei adormiți' : 'pentru ctitorii și binefăcătorii bisericii'}</p>
-      <p class="sub">Parohia „Sfânta Cuvioasă Teodora de la Sihla" — Botoșani</p>
+      <p class="sub">Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani</p>
       ${periodHtml}
     </div>
     <p class="intro">${

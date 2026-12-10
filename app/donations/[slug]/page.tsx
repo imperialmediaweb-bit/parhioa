@@ -18,7 +18,7 @@ import { CopyButton } from '@/components/site/copy-button';
 import { ShieldCheck, Building2, Landmark, User } from 'lucide-react';
 import { isStripeConfigured } from '@/lib/stripe';
 import { findCampaign } from '@/lib/campaigns';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
+import { DEFAULT_OG, DEFAULT_OG_IMAGE } from '@/lib/site';
 import { getImages } from '@/lib/images';
 import { LandingHero } from '@/components/site/landing-hero';
 import { SponsorizareFirme } from '@/components/site/sponsorizare-firme';
@@ -67,9 +67,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   if (!c) return { title: 'Campanie inexistentă', robots: { index: false } };
 
   const url = `/donations/${c.slug}`;
-  const description = c.description[0];
+  const description = c.metaDescription ?? c.description[0];
   return {
-    title: c.title,
+    title: c.seoTitle ? { absolute: c.seoTitle } : c.title,
     description,
     alternates: { canonical: url },
     openGraph: {
@@ -77,7 +77,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       url,
       title: c.title,
       description,
-      images: [{ url: DEFAULT_OG_IMAGE, alt: c.title }],
+      images: [{ ...DEFAULT_OG, alt: c.title }],
     },
     twitter: { card: 'summary_large_image', title: c.title, description, images: [DEFAULT_OG_IMAGE] },
   };
@@ -204,32 +204,32 @@ export default async function DonationCampaignPage(props: { params: Promise<{ sl
               <p className="text-sm text-ink-muted mb-5">
                 Pentru cei ce preferă viramentul direct, datele contului parohiei sunt:
               </p>
-              <dl className="grid sm:grid-cols-1 gap-3">
+              <div className="grid sm:grid-cols-1 gap-3">
                 <div className="flex items-center gap-3 bg-white rounded-xl p-4 border border-border">
                   <User className="h-5 w-5 text-burgundy flex-shrink-0" />
-                  <div className="flex-1 min-w-0">
+                  <dl className="flex-1 min-w-0">
                     <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">Titular</dt>
                     <dd className="font-medium text-ink mt-0.5 break-words">{campaign.bankDetails.holder}</dd>
-                  </div>
+                  </dl>
                   <CopyButton value={campaign.bankDetails.holder} />
                 </div>
                 <div className="flex items-center gap-3 bg-white rounded-xl p-4 border border-border">
                   <Landmark className="h-5 w-5 text-burgundy flex-shrink-0" />
-                  <div className="flex-1 min-w-0">
+                  <dl className="flex-1 min-w-0">
                     <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">IBAN</dt>
                     <dd className="font-mono font-bold text-ink mt-0.5 break-all">{campaign.bankDetails.iban}</dd>
-                  </div>
+                  </dl>
                   <CopyButton value={campaign.bankDetails.iban} />
                 </div>
                 <div className="flex items-center gap-3 bg-white rounded-xl p-4 border border-border">
                   <Building2 className="h-5 w-5 text-burgundy flex-shrink-0" />
-                  <div className="flex-1 min-w-0">
+                  <dl className="flex-1 min-w-0">
                     <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">Banca</dt>
                     <dd className="font-medium text-ink mt-0.5">{campaign.bankDetails.bank}</dd>
-                  </div>
+                  </dl>
                   <CopyButton value={campaign.bankDetails.bank} />
                 </div>
-              </dl>
+              </div>
               <p className="text-xs text-ink-soft italic text-center mt-4">
                 Sau alegeți <em>„Transfer bancar”</em> în formularul de mai sus pentru a ne anunța că ați făcut
                 transferul.

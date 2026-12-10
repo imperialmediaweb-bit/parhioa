@@ -4,7 +4,7 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 /**
- * „Biserica se ridică" — the REAL church rendering (photo), shown clearly, with
+ * „Biserica se ridică” — the REAL church rendering (photo), shown clearly, with
  * the donation progress below (bar + stages). The money sum is never shown.
  */
 const STAGES = [

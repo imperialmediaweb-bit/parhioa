@@ -61,7 +61,7 @@ export async function buildAcatistPdf(
   y -= 24;
   center(page, adormiti ? 'pentru cei adormiți' : 'pentru ctitorii și binefăcătorii bisericii', y, 12, regular, INK);
   y -= 18;
-  center(page, 'Parohia „Sfânta Cuvioasă Teodora de la Sihla" — Botoșani', y, 11, regular, SOFT);
+  center(page, 'Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani', y, 11, regular, SOFT);
   y -= 16;
   if (periodLabel) {
     center(page, periodLabel.toUpperCase(), y, 10, bold, GOLD);

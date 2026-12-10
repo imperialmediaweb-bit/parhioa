@@ -62,7 +62,7 @@ export async function sendThankYouEmail(opts: {
             </p>
             <div style="margin:24px 0;padding:18px 20px;background:#f3ead8;border-left:4px solid #c9a961;border-radius:8px;">
               <p style="margin:0;font-style:italic;font-size:15px;line-height:1.6;color:#3d2418;">
-                „Dăruind pentru Biserică, te faci moștenitor al comorilor veșnice."
+                „Dăruind pentru Biserică, te faci moștenitor al comorilor veșnice.”
               </p>
               <p style="margin:8px 0 0;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:#6b1f2b;">
                 — Sfântul Ioan Damaschin
@@ -208,7 +208,7 @@ ${opts.phone ? `<tr><td style="font-weight:bold;">Telefon:</td><td>${escape(opts
 ${opts.subject ? `<tr><td style="font-weight:bold;">Subiect:</td><td>${escape(opts.subject)}</td></tr>` : ''}
 </table>
 <div style="background:#fff;border:1px solid #d6c4a0;border-radius:8px;padding:16px;white-space:pre-wrap;line-height:1.6;font-size:15px;color:#2c1810;">${escape(opts.message)}</div>
-<p style="margin:16px 0 0;font-size:13px;color:#6b5544;">Pentru a răspunde, folosiți butonul „Reply" — va trimite direct la <strong>${escape(opts.email)}</strong>.</p>
+<p style="margin:16px 0 0;font-size:13px;color:#6b5544;">Pentru a răspunde, folosiți butonul „Reply” — va trimite direct la <strong>${escape(opts.email)}</strong>.</p>
 </td></tr>
 <tr><td style="background:#f3ead8;padding:14px 24px;text-align:center;font-size:12px;color:#6b5544;border-top:1px solid #d6c4a0;">
 Mesaj primit prin formularul de contact al parohiei
@@ -250,7 +250,7 @@ export async function sendNewsletterWelcome(opts: { to: string; unsubscribeUrl: 
 </td></tr>
 <tr><td style="padding:28px;">
 <p style="margin:0 0 14px;font-size:16px;line-height:1.6;">Mulțumim că dorești să primești foaia parohiei prin email.</p>
-<p style="margin:0 0 14px;font-size:15px;line-height:1.7;">Îți vom trimite ocazional: program pentru sărbători, anunțuri importante, gânduri duhovnicești pentru săptămâna în curs. Nu spam, nu reclame — doar lucruri din viața parohiei „Sfânta Cuvioasă Teodora de la Sihla".</p>
+<p style="margin:0 0 14px;font-size:15px;line-height:1.7;">Îți vom trimite ocazional: program pentru sărbători, anunțuri importante, gânduri duhovnicești pentru săptămâna în curs. Nu spam, nu reclame — doar lucruri din viața parohiei „Sfânta Cuvioasă Teodora de la Sihla”.</p>
 <p style="margin:18px 0 0;font-size:15px;line-height:1.7;">Cu binecuvântare,<br/><strong>Pr. Cătălin Ailenei</strong></p>
 </td></tr>
 <tr><td style="background:#f3ead8;padding:14px 24px;text-align:center;font-size:11px;color:#6b5544;border-top:1px solid #d6c4a0;">

@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { DEFAULT_OG_IMAGE } from '@/lib/site';
 
 /**
  * Web app manifest — lets users add the parish site to their phone's home
@@ -18,8 +17,9 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: 'ro-RO',
     orientation: 'portrait',
     icons: [
-      { src: DEFAULT_OG_IMAGE, sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: DEFAULT_OG_IMAGE, sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
 }

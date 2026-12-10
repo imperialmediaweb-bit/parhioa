@@ -2,12 +2,14 @@ import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import Link from 'next/link';
 import { EmailLink } from '@/components/site/email-link';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Politică de confidențialitate',
   description:
-    'Politica de confidențialitate a Parohiei „Sfânta Cuvioasă Teodora de la Sihla". Ce date colectăm, de ce, cât le păstrăm, ce drepturi aveți (GDPR).',
-};
+    'Politica de confidențialitate a Parohiei „Sfânta Cuvioasă Teodora de la Sihla”. Ce date colectăm, de ce, cât le păstrăm, ce drepturi aveți (GDPR).',
+  path: '/politica-de-confidentialitate',
+});
 
 export default function PrivacyPage() {
   const updated = '14 iunie 2026';

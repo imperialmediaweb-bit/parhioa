@@ -4,6 +4,9 @@ const nextConfig = {
   compress: true,
   productionBrowserSourceMaps: false,
   poweredByHeader: false,
+  // Render metadata in <head> for every client (not only known crawlers), so
+  // social previews and auditing tools always see the full tags.
+  htmlLimitedBots: /.*/,
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
   },

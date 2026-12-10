@@ -15,7 +15,7 @@ const Church3D = dynamic(() => import('./church-3d'), {
 });
 
 /**
- * „Biserica se ridică" — a 3D Orthodox church that rises stage by stage. It is
+ * „Biserica se ridică” — a 3D Orthodox church that rises stage by stage. It is
  * driven by the real building progress; a minimum floor keeps it dignified
  * (never an empty platform). The money sum is never shown.
  */

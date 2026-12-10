@@ -18,7 +18,7 @@ export const PLACEHOLDER_POSTS: PlaceholderPost[] = [
   {
     slug: '1-decembrie-2025-slujba-de-sfintire-a-locului-pentru-biserica-cu-hramul-sfanta-cuvioasa-teodora-de-la-sihla',
     title:
-      '1 decembrie 2025 — Slujba de sfințire a locului pentru Biserica cu hramul „Sfânta Cuvioasă Teodora de la Sihla"',
+      '1 decembrie 2025 — Slujba de sfințire a locului pentru Biserica cu hramul „Sfânta Cuvioasă Teodora de la Sihla”',
     excerpt:
       'Ziua de 1 decembrie 2025 rămâne adânc întipărită în sufletele credincioșilor parohiei noastre. A fost o zi cu o încărcătură duhovnicească deosebită.',
     publishedAt: new Date('2025-12-05T14:39:36Z'),
@@ -101,7 +101,7 @@ export const PLACEHOLDER_POSTS: PlaceholderPost[] = [
     slug: 'ajutor-si-milostenie-pentru-o-parohie-tanara',
     title: 'Ajutor și milostenie pentru o parohie tânără',
     excerpt:
-      'Într-o lume în care multe se ridică din piatră și se prăbușesc în uitare, la Botoșani se naște o lucrare vie: Parohia „Sfânta Cuvioasă Teodora de la Sihla".',
+      'Într-o lume în care multe se ridică din piatră și se prăbușesc în uitare, la Botoșani se naște o lucrare vie: Parohia „Sfânta Cuvioasă Teodora de la Sihla”.',
     publishedAt: new Date('2025-06-20T18:46:17Z'),
     featuredUrl: `${WP_BASE}/wp-content/uploads/2025/06/Screenshot_85-removebg-preview-2.webp`,
     category: 'Chemare',

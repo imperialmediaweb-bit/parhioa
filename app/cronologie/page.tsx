@@ -3,11 +3,13 @@ import { Brau } from '@/components/site/brau';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
 import { TimelineExperience, type Milestone } from '@/components/site/timeline-experience';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Cronologie',
   description: 'Pașii sfintei zidiri — momentele cheie din parcursul Parohiei Sf. Cuvioasă Teodora de la Sihla.',
-};
+  path: '/cronologie',
+});
 
 const MILESTONES: Milestone[] = [
   {
@@ -63,7 +65,7 @@ const MILESTONES: Milestone[] = [
     dateLabel: 'Sfințirea locului',
     eyebrow: 'Praznic al obștii',
     title: 'Slujba de sfințire a locului pentru biserică',
-    body: 'Ziua de 1 decembrie 2025 rămâne adânc întipărită în sufletele credincioșilor parohiei noastre. A fost o zi cu o încărcătură duhovnicească deosebită, în care s-a săvârșit slujba de sfințire a locului pentru biserica cu hramul „Sfânta Cuvioasă Teodora de la Sihla".',
+    body: 'Ziua de 1 decembrie 2025 rămâne adânc întipărită în sufletele credincioșilor parohiei noastre. A fost o zi cu o încărcătură duhovnicească deosebită, în care s-a săvârșit slujba de sfințire a locului pentru biserica cu hramul „Sfânta Cuvioasă Teodora de la Sihla”.',
     symbol: '☩',
     image: 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/parhioa/wp-28305.jpg',
     imageAlt: 'Slujba de sfințire a locului pentru biserică',

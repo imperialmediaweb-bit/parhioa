@@ -13,10 +13,10 @@ import { ParchmentFrame } from '@/components/site/parchment-frame';
 import { pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Misiunea parohiei — slujire, rugăciune și milostenie',
+  title: 'Misiunea parohiei',
   path: '/misiune',
   description:
-    'Misiunea Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani: slujire liturgică, milostenie și rugăciune, trăite împreună ca o familie duhovnicească.',
+    'Misiunea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani: slujire liturgică, milostenie și rugăciune, trăite împreună ca o familie duhovnicească.',
 });
 
 export default async function MisiunePage() {

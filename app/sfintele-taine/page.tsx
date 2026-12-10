@@ -14,9 +14,9 @@ import { PAROH_TELEFON } from '@/lib/firme';
 import { LOC_SLUJBE } from '@/lib/program-slujbe';
 
 export const metadata: Metadata = {
-  title: 'Sfintele Taine și slujbe · Servicii religioase în Botoșani',
+  title: { absolute: 'Sfintele Taine și slujbe · Servicii religioase în Botoșani' },
   description:
-    'Botez, cununie, spovedanie, Sfântul Maslu, parastase, sfeștanii și înmormântări la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani. Ce acte trebuie și cum faceți programarea la părinte.',
+    'Botez, cununie, spovedanie, Maslu, parastase, sfeștanii și înmormântări la Parohia Sf. Teodora de la Sihla din Botoșani. Ce acte trebuie și cum vă programați.',
   alternates: { canonical: `${SITE_URL}/sfintele-taine` },
   openGraph: {
     title: 'Sfintele Taine și slujbe — Parohia Sf. Cuv. Teodora de la Sihla, Botoșani',

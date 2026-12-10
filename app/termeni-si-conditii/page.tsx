@@ -2,12 +2,14 @@ import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import Link from 'next/link';
 import { EmailLink } from '@/components/site/email-link';
+import { pageMetadata } from '@/lib/site';
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Termeni și condiții',
   description:
-    'Termenii și condițiile de utilizare a site-ului Parohiei „Sfânta Cuvioasă Teodora de la Sihla" din Botoșani.',
-};
+    'Termenii și condițiile de utilizare a site-ului Parohiei „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani.',
+  path: '/termeni-si-conditii',
+});
 
 export default function TermsPage() {
   const updated = '14 iunie 2026';

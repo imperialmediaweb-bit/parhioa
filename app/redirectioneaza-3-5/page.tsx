@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
   title: 'Redirecționează 3,5%',
   path: '/redirectioneaza-3-5',
   description:
-    'Redirecționează 3,5% din impozit către Parohia „Sfânta Cuvioasă Teodora" din Botoșani. Completezi formularul 230 și sprijini zidirea bisericii.',
+    'Redirecționează 3,5% din impozit către Parohia „Sfânta Cuvioasă Teodora” din Botoșani. Completezi formularul 230 și sprijini zidirea bisericii.',
 });
 
 // Official ANAF form 230, hosted on the Romanian National Tax Authority's

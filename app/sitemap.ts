@@ -41,7 +41,6 @@ const DYNAMIC_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq }
   { path: '/', priority: 1.0, changeFreq: 'daily' },
   { path: '/blog', priority: 0.8, changeFreq: 'daily' },
   { path: '/campanii', priority: 0.8, changeFreq: 'weekly' },
-  { path: '/doneaza', priority: 0.9, changeFreq: 'weekly' },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

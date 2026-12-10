@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { preload } from 'react-dom';
 import { dataPeste } from '@/lib/program-slujbe';
@@ -52,6 +53,8 @@ import {
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { FadeIn } from '@/components/magicui/fade-in';
+
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export const revalidate = 60;
 

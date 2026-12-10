@@ -21,7 +21,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const t = TAINE.find((x) => x.id === params.slug);
   if (!p || !t) return {};
   return {
-    title: p.seoTitle,
+    title: { absolute: p.seoTitle },
     description: p.seoDescription,
     alternates: { canonical: `${SITE_URL}/sfintele-taine/${params.slug}` },
     openGraph: {

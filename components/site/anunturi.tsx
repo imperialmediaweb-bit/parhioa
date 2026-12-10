@@ -12,7 +12,7 @@ interface AnuntPost {
 }
 
 /**
- * „Anunțuri" board — the latest parish announcements (imported Facebook posts),
+ * „Anunțuri” board — the latest parish announcements (imported Facebook posts),
  * shown prominently and visually distinct from the blog so people read them as
  * notices (slujbe, privegheri, evenimente).
  */

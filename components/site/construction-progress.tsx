@@ -165,7 +165,7 @@ export function ConstructionProgress({ label = 'Stadiul zidirii bisericii' }: { 
             }}
           />
         </div>
-        {/* Clarify what the percentage measures, so „2 / 7 etape" and the
+        {/* Clarify what the percentage measures, so „2 / 7 etape” and the
             percentage don't look contradictory: it is weighted by the volume
             of work of each stage (and the current stage's own progress), not
             by the plain count of stages. */}
