@@ -538,7 +538,7 @@ export default async function HomePage() {
               nostru de YouTube.
             </p>
             <a
-              href="https://www.youtube.com/watch?v=w03-ddqY-AE"
+              href="https://www.youtube.com/@Sf%C3%A2ntaCuvioas%C4%83TeodoradelaSihla"
               target="_blank"
               rel="noopener"
               className="inline-flex flex-col items-center gap-4 group"
