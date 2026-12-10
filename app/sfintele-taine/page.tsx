@@ -240,7 +240,7 @@ export default async function SfinteleTainePage() {
       {/* chemarea de la final, peste poza Sfântului Potir */}
       <section className="relative isolate overflow-hidden bg-[#1c0705] py-20 text-center text-cream sm:py-28">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/taine/impartasanie.jpg" alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50" />
+        <img src="/taine/impartasanie.webp" alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1c0705] via-[#1c0705]/60 to-[#1c0705]" />
         <div className="container max-w-3xl">
           <Cruce className="mx-auto h-10 w-8 text-gold" />

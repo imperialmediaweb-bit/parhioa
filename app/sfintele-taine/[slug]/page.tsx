@@ -23,7 +23,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: p.seoTitle,
     description: p.seoDescription,
     alternates: { canonical: `${SITE_URL}/sfintele-taine/${params.slug}` },
-    openGraph: { title: `${t.titlu} — ${p.titlu}`, description: p.seoDescription, images: [`${SITE_URL}${t.img}`] },
+    openGraph: { title: `${t.titlu} — ${p.titlu}`, description: p.seoDescription, images: [`${SITE_URL}${t.img.replace('.webp', '.jpg')}`] },
   };
 }
 

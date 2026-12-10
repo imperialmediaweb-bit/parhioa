@@ -66,7 +66,7 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
             }}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/taine/hero.jpg" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+            <img src="/taine/hero.webp" alt="" fetchPriority="high" className="h-full w-full object-cover" />
             <Flacari puncte={FLACARI_HERO} />
           </div>
           <motion.div
