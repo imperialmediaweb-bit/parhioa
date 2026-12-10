@@ -10,15 +10,7 @@ import { ShimmerButton } from '@/components/magicui/shimmer-button';
  * rendering sits behind a warm burgundy veil, with a subtle scroll parallax,
  * a strong headline, two CTAs and real stat tickers. No money sum is shown.
  */
-export function LandingHero({
-  src,
-  donors,
-  percent,
-}: {
-  src: string;
-  donors: number;
-  percent: number;
-}) {
+export function LandingHero({ src, donors, percent }: { src: string; donors: number; percent: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
@@ -31,7 +23,11 @@ export function LandingHero({
     <section ref={ref} className="relative overflow-hidden">
       {/* Background rendering with parallax */}
       <motion.div className="absolute inset-0 -z-10" style={{ y: yImg, scale: scaleImg }}>
-        <img src={src} alt="Viitoarea biserică — Parohia Sf. Teodora de la Sihla" className="h-full w-full object-cover" />
+        <img
+          src={src}
+          alt="Viitoarea biserică — Parohia Sf. Teodora de la Sihla"
+          className="h-full w-full object-cover"
+        />
       </motion.div>
       {/* Warm veil for legibility — darker, centre-weighted behind the text */}
       <div
@@ -59,8 +55,11 @@ export function LandingHero({
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-cream text-4xl sm:text-6xl md:text-7xl leading-[1.05] mt-4 max-w-4xl [text-shadow:0_2px_4px_rgba(20,5,3,0.7),0_6px_30px_rgba(20,5,3,0.65)]"
         >
-          Să ridicăm împreună<br />
-          <em className="italic text-gold [text-shadow:0_2px_4px_rgba(20,5,3,0.7),0_6px_30px_rgba(20,5,3,0.6)]">o biserică</em>
+          Să ridicăm împreună
+          <br />
+          <em className="italic text-gold [text-shadow:0_2px_4px_rgba(20,5,3,0.7),0_6px_30px_rgba(20,5,3,0.6)]">
+            o biserică
+          </em>
         </motion.h1>
 
         <motion.p

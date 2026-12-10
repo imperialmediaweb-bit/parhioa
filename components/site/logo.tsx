@@ -49,8 +49,7 @@ export function Logo({
         <span
           className="relative flex items-center justify-center rounded-[14px] p-1.5 sm:p-2 flex-shrink-0 shadow-[0_8px_22px_-10px_rgba(101,26,20,0.5)]"
           style={{
-            background:
-              'radial-gradient(circle at 50% 38%, #fffaf0 0%, #f6ead1 60%, #efdcbb 100%)',
+            background: 'radial-gradient(circle at 50% 38%, #fffaf0 0%, #f6ead1 60%, #efdcbb 100%)',
           }}
         >
           {/* Double gilded border — kiot (icon case) feel */}

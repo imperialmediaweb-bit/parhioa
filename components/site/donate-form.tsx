@@ -20,6 +20,9 @@ import {
   AppWindow,
   type LucideIcon,
 } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { CopyButton } from './copy-button';
+import { errorMessage } from '@/lib/errors';
 
 /** Lucide icon for a preset (emoji don't render on every device). */
 function tierIcon(symbol: string): LucideIcon {
@@ -32,8 +35,6 @@ function tierIcon(symbol: string): LucideIcon {
   if (/fereastr/.test(s)) return AppWindow;
   return Heart;
 }
-import { cn } from '@/lib/utils';
-import { CopyButton } from './copy-button';
 
 export type PresetTier = {
   amount: number;
@@ -94,17 +95,14 @@ export function DonateForm({
   const [error, setError] = useState<string | null>(null);
   const [pledged, setPledged] = useState<boolean>(false);
 
-  const selectedAmount =
-    customAmount && Number(customAmount) > 0 ? Number(customAmount) : amount;
+  const selectedAmount = customAmount && Number(customAmount) > 0 ? Number(customAmount) : amount;
 
   const selectedTier = presets.find((p) => p.amount === selectedAmount);
 
   // Forces card when switching from bank back; recurring is card-only.
   const effectiveRecurring = method === 'card' ? recurring : false;
 
-  const reference = donorName
-    ? `Donatie Zidirea bisericii - ${donorName}`
-    : 'Donatie Zidirea bisericii';
+  const reference = donorName ? `Donatie Zidirea bisericii - ${donorName}` : 'Donatie Zidirea bisericii';
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -142,8 +140,8 @@ export function DonateForm({
           throw new Error(data.error || 'Nu am putut iniția plata.');
         }
         window.location.href = data.url;
-      } catch (err: any) {
-        setError(err.message || 'Eroare. Încearcă din nou.');
+      } catch (err) {
+        setError(errorMessage(err) || 'Eroare. Încearcă din nou.');
         setLoading(false);
       }
       return;
@@ -172,8 +170,8 @@ export function DonateForm({
         throw new Error(data.error || 'Nu am putut înregistra transferul.');
       }
       setPledged(true);
-    } catch (err: any) {
-      setError(err.message || 'Eroare. Încearcă din nou.');
+    } catch (err) {
+      setError(errorMessage(err) || 'Eroare. Încearcă din nou.');
     } finally {
       setLoading(false);
     }
@@ -186,17 +184,12 @@ export function DonateForm({
         <div className="mx-auto h-16 w-16 rounded-full bg-green-100 flex items-center justify-center mb-4">
           <CheckCircle2 className="h-9 w-9 text-green-700" />
         </div>
-        <h3 className="font-display text-2xl text-burgundy mb-2">
-          Slavă lui Dumnezeu!
-        </h3>
+        <h3 className="font-display text-2xl text-burgundy mb-2">Slavă lui Dumnezeu!</h3>
         <p className="text-ink-muted leading-relaxed max-w-sm mx-auto mb-4">
-          Am înregistrat transferul tău de{' '}
-          <strong className="text-burgundy">{selectedAmount} RON</strong>. Parohia va
+          Am înregistrat transferul tău de <strong className="text-burgundy">{selectedAmount} RON</strong>. Parohia va
           verifica primirea în cont și îți va trimite confirmarea pe email.
         </p>
-        <p className="text-xs text-ink-soft italic">
-          Numele tău va fi pomenit la Sfânta Liturghie.
-        </p>
+        <p className="text-xs text-ink-soft italic">Numele tău va fi pomenit la Sfânta Liturghie.</p>
       </div>
     );
   }
@@ -204,9 +197,7 @@ export function DonateForm({
   return (
     <form onSubmit={onSubmit} className={cn('space-y-6', className)}>
       <div className="text-center">
-        <p className="font-ceremonial uppercase text-xs tracking-[0.22em] text-burgundy mb-2">
-          {campaignTitle}
-        </p>
+        <p className="font-ceremonial uppercase text-xs tracking-[0.22em] text-burgundy mb-2">{campaignTitle}</p>
         <h3 className="font-display text-2xl sm:text-3xl font-semibold leading-tight">
           Devino <em className="italic text-burgundy">ctitor</em>
         </h3>
@@ -226,9 +217,7 @@ export function DonateForm({
             onClick={() => setMethod('card')}
             className={cn(
               'py-2.5 px-3 rounded-full text-sm font-semibold transition-all flex items-center justify-center gap-1.5',
-              method === 'card'
-                ? 'bg-burgundy text-white shadow-md'
-                : 'text-ink-muted hover:text-burgundy',
+              method === 'card' ? 'bg-burgundy text-white shadow-md' : 'text-ink-muted hover:text-burgundy',
             )}
           >
             <CreditCard className="h-4 w-4" /> Card
@@ -238,9 +227,7 @@ export function DonateForm({
             onClick={() => setMethod('bank')}
             className={cn(
               'py-2.5 px-3 rounded-full text-sm font-semibold transition-all flex items-center justify-center gap-1.5',
-              method === 'bank'
-                ? 'bg-burgundy text-white shadow-md'
-                : 'text-ink-muted hover:text-burgundy',
+              method === 'bank' ? 'bg-burgundy text-white shadow-md' : 'text-ink-muted hover:text-burgundy',
             )}
           >
             <Landmark className="h-4 w-4" /> Transfer bancar
@@ -256,9 +243,7 @@ export function DonateForm({
             onClick={() => setRecurring(false)}
             className={cn(
               'py-2.5 px-4 rounded-full text-sm font-semibold transition-all',
-              !recurring
-                ? 'bg-burgundy text-white shadow-md'
-                : 'text-ink-muted hover:text-burgundy',
+              !recurring ? 'bg-burgundy text-white shadow-md' : 'text-ink-muted hover:text-burgundy',
             )}
           >
             O singură dată
@@ -268,9 +253,7 @@ export function DonateForm({
             onClick={() => setRecurring(true)}
             className={cn(
               'py-2.5 px-4 rounded-full text-sm font-semibold transition-all flex items-center justify-center gap-1.5',
-              recurring
-                ? 'bg-burgundy text-white shadow-md'
-                : 'text-ink-muted hover:text-burgundy',
+              recurring ? 'bg-burgundy text-white shadow-md' : 'text-ink-muted hover:text-burgundy',
             )}
           >
             Lunar <Sparkles className="h-3.5 w-3.5" />
@@ -316,9 +299,7 @@ export function DonateForm({
                 </div>
                 <div className="font-display font-bold text-xl leading-none">
                   {tier.amount}{' '}
-                  <span className={cn('text-xs font-sans', isActive ? 'text-gold' : 'text-ink-soft')}>
-                    RON
-                  </span>
+                  <span className={cn('text-xs font-sans', isActive ? 'text-gold' : 'text-ink-soft')}>RON</span>
                 </div>
                 <div
                   className={cn(
@@ -329,12 +310,7 @@ export function DonateForm({
                   {tier.symbol}
                 </div>
                 {tier.subtitle && (
-                  <div
-                    className={cn(
-                      'text-[11px] italic mt-0.5',
-                      isActive ? 'text-white/80' : 'text-ink-soft',
-                    )}
-                  >
+                  <div className={cn('text-[11px] italic mt-0.5', isActive ? 'text-white/80' : 'text-ink-soft')}>
                     pentru {tier.subtitle}
                   </div>
                 )}
@@ -354,16 +330,13 @@ export function DonateForm({
       {/* Symbolic-amounts disclaimer */}
       <p className="text-[11px] text-ink-soft italic text-center -mt-2 px-2 leading-relaxed">
         Sumele și unitățile (cărămidă, sac de ciment, grindă…) sunt{' '}
-        <em className="not-italic font-medium text-burgundy/80">orientative</em> —
-        fiecare donație contribuie la zidirea bisericii în ansamblu, nu la un
-        element anume.
+        <em className="not-italic font-medium text-burgundy/80">orientative</em> — fiecare donație contribuie la zidirea
+        bisericii în ansamblu, nu la un element anume.
       </p>
 
       {/* Custom amount */}
       <div>
-        <label className="text-sm font-medium text-ink mb-2 block">
-          Sau altă sumă
-        </label>
+        <label className="text-sm font-medium text-ink mb-2 block">Sau altă sumă</label>
         <div className="relative">
           <input
             type="number"
@@ -374,14 +347,12 @@ export function DonateForm({
             onChange={(e) => setCustomAmount(e.target.value)}
             className="w-full px-5 py-4 pr-16 rounded-2xl border-2 border-border focus:outline-none focus:border-burgundy text-lg font-bold text-ink transition-colors"
           />
-          <span className="absolute right-5 top-1/2 -translate-y-1/2 text-ink-muted font-medium text-sm">
-            RON
-          </span>
+          <span className="absolute right-5 top-1/2 -translate-y-1/2 text-ink-muted font-medium text-sm">RON</span>
         </div>
         {Number(customAmount) > 0 && (
           <p className="mt-2 text-xs text-burgundy flex items-center gap-1.5">
-            <BrickWall className="h-3.5 w-3.5" />
-            ≈ {Math.max(1, Math.floor(Number(customAmount) / 2.9)).toLocaleString('ro-RO')} cărămizi
+            <BrickWall className="h-3.5 w-3.5" />≈{' '}
+            {Math.max(1, Math.floor(Number(customAmount) / 2.9)).toLocaleString('ro-RO')} cărămizi
             <span className="text-ink-soft">(2,90 lei bucata)</span>
           </p>
         )}
@@ -478,8 +449,8 @@ export function DonateForm({
             className="mt-1 h-4 w-4 accent-burgundy"
           />
           <span className="text-xs text-ink-muted leading-relaxed">
-            Doresc să apar în lista publică de ctitori. Dacă debifați, donația apare ca{' '}
-            <em>„Anonim"</em> — dar zidește biserica la fel.
+            Doresc să apar în lista publică de ctitori. Dacă debifați, donația apare ca <em>„Anonim”</em> — dar zidește
+            biserica la fel.
           </span>
         </label>
       </div>
@@ -489,13 +460,11 @@ export function DonateForm({
         <div className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-cream-card via-cream-deep/40 to-cream-card p-5 space-y-3">
           <div className="flex items-center gap-2">
             <Landmark className="h-5 w-5 text-burgundy" />
-            <h4 className="font-display text-lg font-semibold text-navy">
-              Datele bancare ale parohiei
-            </h4>
+            <h4 className="font-display text-lg font-semibold text-navy">Datele bancare ale parohiei</h4>
           </div>
           <p className="text-xs text-ink-muted">
-            Efectuați transferul de <strong className="text-burgundy">{selectedAmount} RON</strong>{' '}
-            din aplicația băncii dvs., apoi apăsați butonul de la final.
+            Efectuați transferul de <strong className="text-burgundy">{selectedAmount} RON</strong> din aplicația băncii
+            dvs., apoi apăsați butonul de la final.
           </p>
 
           <div className="space-y-2">
@@ -517,11 +486,8 @@ export function DonateForm({
         <div className="bg-gradient-to-r from-cream-card via-cream-deep to-cream-card rounded-2xl p-4 text-center">
           <p className="text-sm text-ink-muted">
             Donați <strong className="text-burgundy text-lg">{selectedAmount} RON</strong>
-            {effectiveRecurring && <span className="text-sm"> / lună</span>}{' '}
-            prin{' '}
-            <strong className="text-burgundy">
-              {method === 'card' ? 'card bancar' : 'transfer bancar'}
-            </strong>
+            {effectiveRecurring && <span className="text-sm"> / lună</span>} prin{' '}
+            <strong className="text-burgundy">{method === 'card' ? 'card bancar' : 'transfer bancar'}</strong>
             {selectedTier && (
               <span className="mt-1 flex items-center justify-center gap-1.5 text-xs">
                 {(() => {
@@ -553,9 +519,7 @@ export function DonateForm({
       )}
 
       {error && (
-        <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-center">
-          {error}
-        </div>
+        <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 text-center">{error}</div>
       )}
 
       <Button
@@ -604,9 +568,7 @@ function BankRow({
   return (
     <div className="flex items-center gap-3 bg-white rounded-xl p-3 border border-border">
       <div className="flex-1 min-w-0">
-        <p className="text-[10px] uppercase font-bold tracking-wider text-ink-soft">
-          {label}
-        </p>
+        <p className="text-[10px] uppercase font-bold tracking-wider text-ink-soft">{label}</p>
         <p
           className={cn(
             'text-ink mt-0.5 break-all',

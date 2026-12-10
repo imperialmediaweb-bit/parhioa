@@ -7,8 +7,19 @@ import { Brau } from '@/components/site/brau';
 import { Flacari, type Flacara } from './flacari';
 
 const FLACARI_HERO: Flacara[] = [
-  [16.8, 50.2, 1.3], [9.3, 52.5, 1.2], [22.4, 59.1, 1.1], [4.2, 56.7, 1.1], [1.2, 57.4, 1], [14.3, 56.9, 1.1], [12.1, 48.6, 1.1], [7.3, 56.4, 1], [19.5, 54, 1.2], [21.5, 55.9, 1],
-  [40.5, 30, 1], [82.8, 25.8, 1], [29, 35, 0.9],
+  [16.8, 50.2, 1.3],
+  [9.3, 52.5, 1.2],
+  [22.4, 59.1, 1.1],
+  [4.2, 56.7, 1.1],
+  [1.2, 57.4, 1],
+  [14.3, 56.9, 1.1],
+  [12.1, 48.6, 1.1],
+  [7.3, 56.4, 1],
+  [19.5, 54, 1.2],
+  [21.5, 55.9, 1],
+  [40.5, 30, 1],
+  [82.8, 25.8, 1],
+  [29, 35, 0.9],
 ];
 
 /**
@@ -65,7 +76,6 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
               top: 'calc(50% - max(100svh, 66.667vw) / 2)',
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/taine/hero.webp" alt="" fetchPriority="high" className="h-full w-full object-cover" />
             <Flacari puncte={FLACARI_HERO} />
           </div>
@@ -80,7 +90,9 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
           className="absolute inset-x-0 top-[13%] z-10 px-5 text-center sm:top-[12%]"
           style={{ y: reduce ? 0 : titleY }}
         >
-          <p className="whitespace-nowrap font-ceremonial text-[9.5px] uppercase tracking-[0.14em] text-gold min-[400px]:text-[10.5px] sm:text-[12px] sm:tracking-[0.3em]">Parohia Sf. Cuv. Teodora de la Sihla · Botoșani</p>
+          <p className="whitespace-nowrap font-ceremonial text-[9.5px] uppercase tracking-[0.14em] text-gold min-[400px]:text-[10.5px] sm:text-[12px] sm:tracking-[0.3em]">
+            Parohia Sf. Cuv. Teodora de la Sihla · Botoșani
+          </p>
           <h1 className="mx-auto mt-3 max-w-4xl font-display text-[2.6rem] leading-[1.05] !text-cream drop-shadow-[0_4px_24px_rgba(0,0,0,0.6)] sm:text-6xl md:text-7xl">
             Sfintele Taine <span className="italic text-gold">și slujbe</span>
           </h1>
@@ -93,8 +105,8 @@ export function PortalHero({ tel, wa }: { tel: string; wa: string }) {
           style={reduce ? undefined : { opacity: ctaOpacity, y: ctaY }}
         >
           <p className="mx-auto max-w-xl text-[16px] leading-relaxed text-cream/90 sm:text-lg">
-            De la Botez până la Cununie, Biserica ne însoțește în fiecare clipă mare a vieții. Aici găsiți ce trebuie și cum
-            vorbiți cu părintele.
+            De la Botez până la Cununie, Biserica ne însoțește în fiecare clipă mare a vieții. Aici găsiți ce trebuie și
+            cum vorbiți cu părintele.
           </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a

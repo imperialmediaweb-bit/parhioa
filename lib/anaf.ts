@@ -41,8 +41,11 @@ export function faraPrefixStrada(s: string): string {
   return fixDiacritice(s).replace(/^(str\.?|strada)\s+/i, '');
 }
 
-export function normalizeCui(raw: string): string {
-  return String(raw || '').toUpperCase().replace(/^RO/, '').replace(/\D/g, '');
+export function normalizeCui(raw: unknown): string {
+  return String(raw || '')
+    .toUpperCase()
+    .replace(/^RO/, '')
+    .replace(/\D/g, '');
 }
 
 export async function lookupAnaf(rawCui: string): Promise<AnafFirma | null> {

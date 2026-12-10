@@ -4,6 +4,7 @@ import { Megaphone } from 'lucide-react';
 import { anuntPostActiv } from '@/lib/anunt-post';
 import { ARTICOLE_STATICE } from '@/lib/articole-statice';
 import { stripEmoji } from '@/lib/utils';
+import type { Prisma } from '@prisma/client';
 
 const CATEGORY_LABEL: Record<string, string> = {
   evenimente: 'Eveniment',
@@ -22,7 +23,7 @@ function formatDate(d: Date | null): string {
  * Facebook-imported announcements as a marquee. Animation is CSS-only.
  */
 export async function NewsTicker() {
-  let posts: any[] = [];
+  let posts: Prisma.PostGetPayload<{ include: { categories: true } }>[] = [];
   try {
     // Only show recent posts on the ticker — anything older than 14 days
     // has already happened and shouldn't keep scrolling.
@@ -134,9 +135,7 @@ export async function NewsTicker() {
                     {it.label}
                   </span>
                 )}
-                {it.date && (
-                  <span className="text-gold/75 text-xs font-medium">{it.date}</span>
-                )}
+                {it.date && <span className="text-gold/75 text-xs font-medium">{it.date}</span>}
                 <span className="font-serif text-cream">{it.text}</span>
               </>
             );
@@ -149,10 +148,7 @@ export async function NewsTicker() {
                 {inner}
               </Link>
             ) : (
-              <span
-                key={`${it.key}-${i}`}
-                className="flex items-center gap-2.5 text-sm"
-              >
+              <span key={`${it.key}-${i}`} className="flex items-center gap-2.5 text-sm">
                 {inner}
               </span>
             );

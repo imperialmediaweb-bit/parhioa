@@ -9,24 +9,21 @@ interface Props {
   className?: string;
 }
 
-const ICON_URL =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const ICON_URL = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 function PlaceholderArt({ alt, className }: { alt: string; className?: string }) {
   return (
     <div
       className={`relative flex flex-col items-center justify-center overflow-hidden ${className || ''}`}
       style={{
-        background:
-          'radial-gradient(130% 130% at 50% 0%, #7a201a 0%, #4f120d 58%, #350b08 100%)',
+        background: 'radial-gradient(130% 130% at 50% 0%, #7a201a 0%, #4f120d 58%, #350b08 100%)',
       }}
     >
       {/* Warm gold glow */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background:
-            'radial-gradient(60% 85% at 50% 32%, rgba(234,199,132,0.28), transparent 72%)',
+          background: 'radial-gradient(60% 85% at 50% 32%, rgba(234,199,132,0.28), transparent 72%)',
         }}
       />
       {/* Subtle grain */}

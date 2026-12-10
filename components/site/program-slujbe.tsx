@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { OrthodoxCross } from './cross-divider';
@@ -8,15 +9,7 @@ import { anuntPostActiv } from '@/lib/anunt-post';
 
 import { WEEK } from '@/lib/program-slujbe';
 
-const DAY_NAMES_RO = [
-  'Duminică',
-  'Luni',
-  'Marți',
-  'Miercuri',
-  'Joi',
-  'Vineri',
-  'Sâmbătă',
-];
+const DAY_NAMES_RO = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
 
 const MONTHS_RO = [
   'ianuarie',
@@ -77,9 +70,7 @@ export function ProgramSlujbe() {
             Astăzi
             <span className="h-px w-8 bg-gold/70" />
           </p>
-          <h3 className="font-display text-2xl sm:text-3xl text-burgundy-dark">
-            {todayLabel.dayName}
-          </h3>
+          <h3 className="font-display text-2xl sm:text-3xl text-burgundy-dark">{todayLabel.dayName}</h3>
           <p className="font-serif italic text-sm text-burgundy/70 mt-1">{todayLabel.date}</p>
         </div>
 
@@ -104,11 +95,7 @@ export function ProgramSlujbe() {
                 </p>
                 <div className="space-y-2 sm:space-y-2.5">
                   {d.services.length === 0 ? (
-                    <p
-                      className={`text-[11px] italic text-center ${
-                        isToday ? 'text-cream/70' : 'text-burgundy/40'
-                      }`}
-                    >
+                    <p className={`text-[11px] italic text-center ${isToday ? 'text-cream/70' : 'text-burgundy/40'}`}>
                       —
                     </p>
                   ) : (
@@ -129,7 +116,9 @@ export function ProgramSlujbe() {
                           {s.name}
                         </p>
                         {s.place && (
-                          <p className={`mt-0.5 text-[9.5px] sm:text-[10.5px] italic ${isToday ? 'text-cream/75' : 'text-burgundy/60'}`}>
+                          <p
+                            className={`mt-0.5 text-[9.5px] sm:text-[10.5px] italic ${isToday ? 'text-cream/75' : 'text-burgundy/60'}`}
+                          >
                             {s.place}
                           </p>
                         )}
@@ -143,37 +132,29 @@ export function ProgramSlujbe() {
         </div>
 
         <p className="relative text-center mt-5 text-[11px] sm:text-xs font-serif italic text-burgundy/70">
-          Slujbele se țin la <strong className="not-italic text-burgundy">Biserica „Buna-Vestire"</strong> până la
+          Slujbele se țin la <strong className="not-italic text-burgundy">Biserica „Buna-Vestire”</strong> până la
           finalizarea lăcașului de cult al parohiei.
         </p>
         <p className="relative text-center mt-2 text-xs font-serif italic text-burgundy/60">
           La sărbători mari, programul poate fi modificat. Vezi pagina{' '}
-          <a href="/contact" className="underline hover:text-burgundy">
+          <Link href="/contact" className="underline hover:text-burgundy">
             de contact
-          </a>{' '}
+          </Link>{' '}
           pentru detalii.
         </p>
 
         {/* ── Anunț de post (spovedanie etc.), afișat doar în perioada activă ── */}
         {anunt && (
           <div className="relative mt-6 rounded-2xl border-2 border-gold/50 bg-gradient-to-br from-burgundy via-burgundy-dark to-burgundy text-cream px-5 py-4 shadow-lg">
-            <p className="font-ceremonial uppercase text-[10px] tracking-[0.24em] text-gold mb-1">
-              ☩ {anunt.eyebrow}
-            </p>
-            <h4 className="font-display text-lg sm:text-xl font-semibold text-gold-light">
-              {anunt.title}
-            </h4>
+            <p className="font-ceremonial uppercase text-[10px] tracking-[0.24em] text-gold mb-1">☩ {anunt.eyebrow}</p>
+            <h4 className="font-display text-lg sm:text-xl font-semibold text-gold-light">{anunt.title}</h4>
             {anunt.lines.map((l, i) => (
               <p key={i} className="text-sm text-cream/95 mt-1">
                 {l}
               </p>
             ))}
             <p className="text-xs text-cream/80 mt-2 leading-relaxed">{anunt.location}</p>
-            {anunt.phoneNote && (
-              <p className="text-xs text-cream/75 mt-2 leading-relaxed italic">
-                {anunt.phoneNote}
-              </p>
-            )}
+            {anunt.phoneNote && <p className="text-xs text-cream/75 mt-2 leading-relaxed italic">{anunt.phoneNote}</p>}
             {anunt.phone && (
               <a
                 href={`tel:${anunt.phone.replace(/\s+/g, '')}`}
@@ -191,16 +172,11 @@ export function ProgramSlujbe() {
             <span className="text-burgundy">☩</span>
             Rugăciunea zilei
           </p>
-          <h4 className="font-display text-lg sm:text-xl text-burgundy-dark italic text-center mb-4">
-            {prayer.title}
-          </h4>
+          <h4 className="font-display text-lg sm:text-xl text-burgundy-dark italic text-center mb-4">{prayer.title}</h4>
 
           <div className="relative">
             <div className="text-burgundy-dark/90 font-serif text-[14px] sm:text-[15px] leading-[1.85] space-y-3">
-              {(expandedPrayer
-                ? prayer.paragraphs
-                : prayer.paragraphs.slice(0, 1)
-              ).map((p, i) => (
+              {(expandedPrayer ? prayer.paragraphs : prayer.paragraphs.slice(0, 1)).map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
             </div>
@@ -222,15 +198,13 @@ export function ProgramSlujbe() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-burgundy/30 bg-white/60 hover:bg-burgundy hover:text-cream hover:border-burgundy text-burgundy text-[11px] font-ceremonial uppercase tracking-[0.2em] transition-colors"
               >
                 {expandedPrayer ? 'Închide' : 'Citește mai mult'}
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform ${expandedPrayer ? 'rotate-180' : ''}`}
-                />
+                <ChevronDown className={`h-3.5 w-3.5 transition-transform ${expandedPrayer ? 'rotate-180' : ''}`} />
               </button>
             </div>
           )}
 
           <p className="text-center mt-4 text-[10px] sm:text-[11px] font-serif italic text-burgundy/55">
-            Din „Dă-i voință, ia-i putere" — Protosinghel Nicodim Măndiță
+            Din „Dă-i voință, ia-i putere” — Protosinghel Nicodim Măndiță
           </p>
         </div>
       </div>

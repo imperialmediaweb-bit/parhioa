@@ -3,7 +3,14 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-const SUGESTII = ['Priveghere', 'Sf. Maslu', 'Sfânta Liturghie', 'Vecernie', 'Taina Spovedaniei', 'Sfințirea Aghiasmei'];
+const SUGESTII = [
+  'Priveghere',
+  'Sf. Maslu',
+  'Sfânta Liturghie',
+  'Vecernie',
+  'Taina Spovedaniei',
+  'Sfințirea Aghiasmei',
+];
 
 export function SlujbeForm({ adminKey }: { adminKey?: string }) {
   const router = useRouter();
@@ -35,9 +42,13 @@ export function SlujbeForm({ adminKey }: { adminKey?: string }) {
     setDate('');
     router.refresh();
   };
-  const inp = 'w-full rounded-xl border border-gold/40 bg-white px-3 py-2.5 text-[15px] outline-none focus:border-burgundy';
+  const inp =
+    'w-full rounded-xl border border-gold/40 bg-white px-3 py-2.5 text-[15px] outline-none focus:border-burgundy';
   return (
-    <form onSubmit={add} className="grid grid-cols-1 gap-3 rounded-2xl border border-gold/40 bg-gradient-to-br from-white to-cream-card p-4 sm:grid-cols-2">
+    <form
+      onSubmit={add}
+      className="grid grid-cols-1 gap-3 rounded-2xl border border-gold/40 bg-gradient-to-br from-white to-cream-card p-4 sm:grid-cols-2"
+    >
       <label className="block">
         <span className="text-[13px] font-semibold text-navy">Data</span>
         <input type="date" required value={date} onChange={(e) => setDate(e.target.value)} className={inp} />
@@ -57,14 +68,27 @@ export function SlujbeForm({ adminKey }: { adminKey?: string }) {
       </label>
       <label className="block sm:col-span-2">
         <span className="text-[13px] font-semibold text-navy">Locul (opțional)</span>
-        <input value={place} onChange={(e) => setPlace(e.target.value)} placeholder="implicit: Biserica „Buna-Vestire”" className={inp} />
+        <input
+          value={place}
+          onChange={(e) => setPlace(e.target.value)}
+          placeholder="implicit: Biserica „Buna-Vestire”"
+          className={inp}
+        />
       </label>
       <label className="sm:col-span-2 flex items-center gap-2.5 text-[14px] text-navy">
-        <input type="checkbox" checked={notify} onChange={(e) => setNotify(e.target.checked)} className="h-5 w-5 accent-burgundy" />
+        <input
+          type="checkbox"
+          checked={notify}
+          onChange={(e) => setNotify(e.target.checked)}
+          className="h-5 w-5 accent-burgundy"
+        />
         Anunță acum pe telefoane (notificare în aplicație)
       </label>
       <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
-        <button disabled={busy} className="rounded-full bg-burgundy px-6 py-2.5 text-sm font-semibold text-cream disabled:opacity-60">
+        <button
+          disabled={busy}
+          className="rounded-full bg-burgundy px-6 py-2.5 text-sm font-semibold text-cream disabled:opacity-60"
+        >
           + Adaugă slujba
         </button>
         {msg && <span className="text-sm text-ink-muted">{msg}</span>}

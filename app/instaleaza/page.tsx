@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { InstallCTA } from '@/components/site/install-cta';
-import { Bell, CalendarCheck, Image as ImageIcon, Smartphone } from 'lucide-react';
+import { Bell, CalendarCheck, Image as ImageIcon, Smartphone, type LucideIcon } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Instalează aplicația parohiei',
@@ -10,8 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     title: 'Instalează aplicația parohiei',
-    description:
-      'Vești, slujbe și anunțuri din viața parohiei, direct pe telefon. Android și iPhone.',
+    description: 'Vești, slujbe și anunțuri din viața parohiei, direct pe telefon. Android și iPhone.',
     url: '/instaleaza',
     images: [
       {
@@ -25,8 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Instalează aplicația parohiei',
-    description:
-      'Vești, slujbe și anunțuri din viața parohiei, direct pe telefon. Android și iPhone.',
+    description: 'Vești, slujbe și anunțuri din viața parohiei, direct pe telefon. Android și iPhone.',
     images: ['/instaleaza-og.jpg'],
   },
 };
@@ -39,15 +37,11 @@ export default function InstaleazaPage() {
         alt="Aplicația Parohiei Sf. Teodora"
         className="h-24 w-24 rounded-2xl border border-gold/50 mx-auto shadow-md"
       />
-      <h1 className="font-display text-3xl sm:text-4xl text-burgundy mt-5">
-        Aplicația parohiei
-      </h1>
-      <p className="text-ink-muted mt-2">
-        Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani
-      </p>
+      <h1 className="font-display text-3xl sm:text-4xl text-burgundy mt-5">Aplicația parohiei</h1>
+      <p className="text-ink-muted mt-2">Parohia „Sfânta Cuvioasă Teodora de la Sihla” — Botoșani</p>
       <p className="text-ink mt-4 max-w-md mx-auto">
-        Instaleaz-o pe telefon și ai parohia la un click: veștile din viața
-        parohiei îți apar direct pe ecran, cu program, slujbe și anunțuri.
+        Instaleaz-o pe telefon și ai parohia la un click: veștile din viața parohiei îți apar direct pe ecran, cu
+        program, slujbe și anunțuri.
       </p>
 
       <div className="mt-7 flex justify-center">
@@ -74,9 +68,17 @@ export default function InstaleazaPage() {
             <Smartphone className="h-5 w-5" /> Pe Android
           </h3>
           <ol className="space-y-4">
-            <StepLine n={1}>Deschide <strong className="break-all [overflow-wrap:anywhere]">parohiasfteodoradelasihla.ro/instaleaza</strong> (sau scanează codul QR).</StepLine>
-            <StepLine n={2}>Apasă butonul <strong>„Instalează aplicația”</strong>.</StepLine>
-            <StepLine n={3}>Apasă <strong>„Instalează”</strong> în fereastra care apare și acceptă notificările.</StepLine>
+            <StepLine n={1}>
+              Deschide{' '}
+              <strong className="break-all [overflow-wrap:anywhere]">parohiasfteodoradelasihla.ro/instaleaza</strong>{' '}
+              (sau scanează codul QR).
+            </StepLine>
+            <StepLine n={2}>
+              Apasă butonul <strong>„Instalează aplicația”</strong>.
+            </StepLine>
+            <StepLine n={3}>
+              Apasă <strong>„Instalează”</strong> în fereastra care apare și acceptă notificările.
+            </StepLine>
             <StepLine n={4}>Gata — iconița cu Sfânta apare pe ecranul telefonului.</StepLine>
           </ol>
         </div>
@@ -86,10 +88,18 @@ export default function InstaleazaPage() {
             <Smartphone className="h-5 w-5" /> Pe iPhone
           </h3>
           <ol className="space-y-4">
-            <StepLine n={1}>Deschide link-ul în <strong>Safari</strong>.</StepLine>
-            <StepLine n={2}>Apasă butonul <strong>„Partajează”</strong> (pătratul cu o săgeată în sus, jos pe ecran).</StepLine>
-            <StepLine n={3}>Alege <strong>„Adaugă la ecranul principal”</strong>.</StepLine>
-            <StepLine n={4}>Deschide aplicația și apasă <strong>„Primește anunțuri”</strong>.</StepLine>
+            <StepLine n={1}>
+              Deschide link-ul în <strong>Safari</strong>.
+            </StepLine>
+            <StepLine n={2}>
+              Apasă butonul <strong>„Partajează”</strong> (pătratul cu o săgeată în sus, jos pe ecran).
+            </StepLine>
+            <StepLine n={3}>
+              Alege <strong>„Adaugă la ecranul principal”</strong>.
+            </StepLine>
+            <StepLine n={4}>
+              Deschide aplicația și apasă <strong>„Primește anunțuri”</strong>.
+            </StepLine>
           </ol>
         </div>
       </div>
@@ -112,15 +122,7 @@ function StepLine({ n, children }: { n: number; children: React.ReactNode }) {
   );
 }
 
-function Feature({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: any;
-  title: string;
-  children: React.ReactNode;
-}) {
+function Feature({ icon: Icon, title, children }: { icon: LucideIcon; title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-2xl border border-border bg-white p-4">
       <div className="h-9 w-9 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center mb-2">

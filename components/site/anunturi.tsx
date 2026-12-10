@@ -28,9 +28,7 @@ export function Anunturi({ posts }: { posts: AnuntPost[] }) {
             <BellRing className="h-5 w-5" />
           </span>
           <div>
-            <p className="font-display text-xl sm:text-2xl text-burgundy leading-none">
-              Anunțuri
-            </p>
+            <p className="font-display text-xl sm:text-2xl text-burgundy leading-none">Anunțuri</p>
             <p className="text-xs text-ink-soft mt-1">Slujbe, evenimente și vești — direct de la parohie</p>
           </div>
         </div>
@@ -46,15 +44,7 @@ export function Anunturi({ posts }: { posts: AnuntPost[] }) {
                 href={`/blog/${p.slug}`}
                 className="group flex flex-col rounded-2xl border border-gold/40 bg-white overflow-hidden hover:border-burgundy hover:shadow-lg transition-all"
               >
-                {img && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={img}
-                    alt={title}
-                    className="h-28 w-full object-cover"
-                    loading="lazy"
-                  />
-                )}
+                {img && <img src={img} alt={title} className="h-28 w-full object-cover" loading="lazy" />}
                 <div className="p-4 flex-1 flex flex-col">
                   <span className="inline-flex items-center gap-1 self-start rounded-full bg-burgundy/10 text-burgundy text-[11px] font-semibold px-2 py-0.5">
                     <CalendarDays className="h-3 w-3" />
@@ -63,9 +53,7 @@ export function Anunturi({ posts }: { posts: AnuntPost[] }) {
                   <h3 className="font-display text-burgundy mt-2 leading-snug line-clamp-3 group-hover:translate-x-0.5 transition-transform">
                     {title}
                   </h3>
-                  {excerpt && (
-                    <p className="text-xs text-ink-soft mt-1.5 line-clamp-2">{excerpt}…</p>
-                  )}
+                  {excerpt && <p className="text-xs text-ink-soft mt-1.5 line-clamp-2">{excerpt}…</p>}
                   <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-gold-dark group-hover:text-burgundy">
                     Vezi detalii <ArrowRight className="h-3.5 w-3.5" />
                   </span>

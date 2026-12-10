@@ -11,14 +11,12 @@ const buttonVariants = cva(
         default:
           'text-cream bg-gradient-to-b from-[#7a201a] to-[#4f120d] hover:from-[#651a14] hover:to-[#3a0d09] shadow-[0_8px_22px_-10px_rgba(101,26,20,0.65)] hover:shadow-[0_12px_28px_-10px_rgba(101,26,20,0.85)] ring-1 ring-gold/40 hover:ring-gold/70',
         // Matte gold — secondary, for "ctitor" highlight
-        gold:
-          'text-burgundy-dark bg-gradient-to-b from-[#EAC784] to-[#c9a361] hover:from-[#f0d29a] hover:to-[#b8923f] shadow-[0_8px_22px_-10px_rgba(184,138,46,0.55)] ring-1 ring-burgundy/30',
+        gold: 'text-burgundy-dark bg-gradient-to-b from-[#EAC784] to-[#c9a361] hover:from-[#f0d29a] hover:to-[#b8923f] shadow-[0_8px_22px_-10px_rgba(184,138,46,0.55)] ring-1 ring-burgundy/30',
         // Outline — for tertiary actions on cream backgrounds
         outline:
           'bg-transparent text-burgundy ring-1 ring-burgundy/40 hover:bg-burgundy hover:text-cream hover:ring-burgundy',
         // Ghost — for cards / inline links
-        ghost:
-          'bg-transparent text-burgundy hover:bg-burgundy/8 hover:text-burgundy-dark',
+        ghost: 'bg-transparent text-burgundy hover:bg-burgundy/8 hover:text-burgundy-dark',
         // Cream button — for dark backgrounds (hero, footer)
         cream:
           'text-burgundy-dark bg-gradient-to-b from-cream to-[#f0e4c8] hover:from-white hover:to-cream-card ring-1 ring-gold/50 hover:ring-gold shadow-warm',
@@ -36,16 +34,13 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 
-const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, ...props }, ref) => (
-    <button ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...props} />
-  ),
-);
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(({ className, variant, size, ...props }, ref) => (
+  <button ref={ref} className={cn(buttonVariants({ variant, size }), className)} {...props} />
+));
 Button.displayName = 'Button';
 
 export { Button, buttonVariants };

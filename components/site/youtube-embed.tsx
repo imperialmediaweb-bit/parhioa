@@ -7,13 +7,7 @@ import { Play } from 'lucide-react';
  * Lightweight YouTube player: shows the thumbnail + a play button and only
  * loads the heavy YouTube iframe when the viewer clicks (keeps the page fast).
  */
-export function YoutubeEmbed({
-  id,
-  title,
-}: {
-  id: string;
-  title: string;
-}) {
+export function YoutubeEmbed({ id, title }: { id: string; title: string }) {
   const [play, setPlay] = useState(false);
 
   return (

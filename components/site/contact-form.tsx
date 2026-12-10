@@ -38,7 +38,7 @@ export function ContactForm() {
           website,
         }),
       });
-      const data = await res.json().catch(() => ({} as any));
+      const data: { error?: string } = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data?.error || 'Nu am putut trimite mesajul. Vă rugăm încercați din nou.');
         return;
@@ -59,8 +59,7 @@ export function ContactForm() {
         </div>
         <h3 className="font-display text-xl text-burgundy mb-2">Mesaj trimis</h3>
         <p className="text-ink-muted leading-relaxed max-w-sm mx-auto text-sm">
-          Mulțumim. Părintele va primi mesajul și va răspunde cât de curând posibil
-          pe adresa <strong>{email}</strong>.
+          Mulțumim. Părintele va primi mesajul și va răspunde cât de curând posibil pe adresa <strong>{email}</strong>.
         </p>
       </div>
     );
@@ -82,7 +81,9 @@ export function ContactForm() {
 
       <div className="relative">
         <User className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-soft" />
-        <label className="sr-only" htmlFor="contact-name">Nume</label>
+        <label className="sr-only" htmlFor="contact-name">
+          Nume
+        </label>
         <input
           id="contact-name"
           type="text"
@@ -96,7 +97,9 @@ export function ContactForm() {
       </div>
       <div className="relative">
         <Mail className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-soft" />
-        <label className="sr-only" htmlFor="contact-email">Adresă de email</label>
+        <label className="sr-only" htmlFor="contact-email">
+          Adresă de email
+        </label>
         <input
           id="contact-email"
           type="email"
@@ -110,7 +113,9 @@ export function ContactForm() {
       </div>
       <div className="relative">
         <Phone className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-soft" />
-        <label className="sr-only" htmlFor="contact-phone">Telefon (opțional)</label>
+        <label className="sr-only" htmlFor="contact-phone">
+          Telefon (opțional)
+        </label>
         <input
           id="contact-phone"
           type="tel"
@@ -122,7 +127,9 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label className="sr-only" htmlFor="contact-subject">Subiect</label>
+        <label className="sr-only" htmlFor="contact-subject">
+          Subiect
+        </label>
         <input
           id="contact-subject"
           type="text"
@@ -134,7 +141,9 @@ export function ContactForm() {
         />
       </div>
       <div>
-        <label className="sr-only" htmlFor="contact-message">Mesaj</label>
+        <label className="sr-only" htmlFor="contact-message">
+          Mesaj
+        </label>
         <textarea
           id="contact-message"
           required
@@ -147,11 +156,7 @@ export function ContactForm() {
         />
       </div>
 
-      {error && (
-        <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
-          {error}
-        </div>
-      )}
+      {error && <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">{error}</div>}
 
       <Button type="submit" size="lg" className="w-full" disabled={submitting}>
         {submitting ? (

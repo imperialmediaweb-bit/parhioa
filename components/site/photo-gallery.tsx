@@ -15,10 +15,9 @@ export interface GalleryImage {
 }
 
 export function PhotoGallery({ images }: { images: GalleryImage[] }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: 'start', dragFree: true },
-    [Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true })],
-  );
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start', dragFree: true }, [
+    Autoplay({ delay: 4500, stopOnInteraction: false, stopOnMouseEnter: true }),
+  ]);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [snaps, setSnaps] = useState<number[]>([]);
@@ -34,7 +33,9 @@ export function PhotoGallery({ images }: { images: GalleryImage[] }) {
     setSnaps(emblaApi.scrollSnapList());
     emblaApi.on('select', onSelect);
     onSelect();
-    return () => { emblaApi.off('select', onSelect); };
+    return () => {
+      emblaApi.off('select', onSelect);
+    };
   }, [emblaApi, onSelect]);
 
   useEffect(() => {
@@ -76,13 +77,8 @@ export function PhotoGallery({ images }: { images: GalleryImage[] }) {
 
                     {/* corner VIDEO badge */}
                     <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-burgundy-dark/85 text-cream ring-1 ring-gold/60 backdrop-blur-sm">
-                      <span
-                        className="inline-flex h-1.5 w-1.5 rounded-full bg-gold animate-pulse"
-                        aria-hidden
-                      />
-                      <span className="font-ceremonial uppercase text-[10px] tracking-[0.22em]">
-                        Video
-                      </span>
+                      <span className="inline-flex h-1.5 w-1.5 rounded-full bg-gold animate-pulse" aria-hidden />
+                      <span className="font-ceremonial uppercase text-[10px] tracking-[0.22em]">Video</span>
                     </div>
 
                     {/* big central play button with ripple */}

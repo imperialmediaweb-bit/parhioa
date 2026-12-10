@@ -34,7 +34,7 @@ function useBrickSound() {
   const unlock = useCallback(() => {
     try {
       if (!ctxRef.current) {
-        const AC = window.AudioContext || (window as any).webkitAudioContext;
+        const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) ctxRef.current = new AC();
       }
       ctxRef.current?.resume();
@@ -116,13 +116,7 @@ export function ChurchRising3D({
         }}
       >
         {near ? (
-          <Church3D
-            percent={pct}
-            hasDonations={donors > 0}
-            dropCount={shown}
-            dropKey={dropKey}
-            onBrickLand={onLand}
-          />
+          <Church3D percent={pct} hasDonations={donors > 0} dropCount={shown} dropKey={dropKey} onBrickLand={onLand} />
         ) : (
           <div style={{ height: 'min(68vh, 440px)' }} aria-hidden />
         )}
@@ -137,7 +131,8 @@ export function ChurchRising3D({
             <span className="inline-block h-3 w-3 rounded-sm border border-[#1c1c1c] bg-[#dcd8cc]" /> Plin = construit
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-3 w-3 rounded-sm border border-[#1c1c1c] bg-[#a85a35]" /> Cărămidă = se zidește acum
+            <span className="inline-block h-3 w-3 rounded-sm border border-[#1c1c1c] bg-[#a85a35]" /> Cărămidă = se
+            zidește acum
           </span>
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-3 w-3 rounded-sm border border-dashed border-[#6e5a40]" /> Contur = urmează
@@ -193,9 +188,7 @@ export function ChurchRising3D({
             <span
               key={s.label}
               className={`text-[11px] px-2 py-0.5 rounded-full border transition-colors ${
-                pct >= s.at
-                  ? 'bg-gold/20 border-gold text-burgundy'
-                  : 'bg-transparent border-border text-ink-soft/60'
+                pct >= s.at ? 'bg-gold/20 border-gold text-burgundy' : 'bg-transparent border-border text-ink-soft/60'
               }`}
             >
               {pct >= s.at ? '✓ ' : ''}

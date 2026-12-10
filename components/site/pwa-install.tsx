@@ -35,7 +35,7 @@ export function PwaInstall() {
   const [show, setShow] = useState(false);
   const [iosHint, setIosHint] = useState(false);
   const [standalone, setStandalone] = useState(false);
-  const [subscribed, setSubscribed] = useState(false);
+  const [, setSubscribed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
   const [refuz, setRefuz] = useState(false);
@@ -47,12 +47,11 @@ export function PwaInstall() {
 
     // Opening the app clears the icon badge (the "new" dot).
     if ('clearAppBadge' in navigator) {
-      (navigator as any).clearAppBadge?.().catch(() => {});
+      navigator.clearAppBadge?.().catch(() => {});
     }
 
     const isStandalone =
-      window.matchMedia?.('(display-mode: standalone)').matches ||
-      (window.navigator as any).standalone === true;
+      window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
     setStandalone(isStandalone);
 
     let dismissed = false;
@@ -60,8 +59,7 @@ export function PwaInstall() {
       dismissed = localStorage.getItem(DISMISS_KEY) === '1';
     } catch {}
 
-    const canPush =
-      'serviceWorker' in navigator && 'PushManager' in window && !!VAPID;
+    const canPush = 'serviceWorker' in navigator && 'PushManager' in window && !!VAPID;
 
     // Already subscribed? Then nothing to offer.
     const check = async () => {
@@ -79,7 +77,7 @@ export function PwaInstall() {
 
       // iOS Safari (not installed): must install first; can't push until then.
       const ua = window.navigator.userAgent;
-      const isIOS = /iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream;
+      const isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
       const isSafari = /^((?!chrome|crios|fxios|android).)*safari/i.test(ua);
       if (isIOS && isSafari && !isStandalone) {
         setIosHint(true);
@@ -112,8 +110,7 @@ export function PwaInstall() {
   };
 
   const subscribePush = async (): Promise<boolean> => {
-    if (!VAPID || !('serviceWorker' in navigator) || !('PushManager' in window))
-      return false;
+    if (!VAPID || !('serviceWorker' in navigator) || !('PushManager' in window)) return false;
     try {
       if (!('Notification' in window)) return false;
       const perm = await Notification.requestPermission();
@@ -170,20 +167,13 @@ export function PwaInstall() {
   return (
     <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:right-5 sm:bottom-5 z-[60] sm:max-w-sm">
       <div className="rounded-2xl border border-gold/50 bg-white shadow-[0_20px_50px_-20px_rgba(101,26,20,0.45)] p-4 flex items-start gap-3">
-        <img
-          src="/icons/icon-192.png"
-          alt=""
-          className="h-11 w-11 rounded-xl border border-gold/40 shrink-0"
-        />
+        <img src="/icons/icon-192.png" alt="" className="h-11 w-11 rounded-xl border border-gold/40 shrink-0" />
         <div className="flex-1 min-w-0">
-          <p className="font-display text-burgundy text-sm leading-tight">
-            Aplicația parohiei + anunțuri
-          </p>
+          <p className="font-display text-burgundy text-sm leading-tight">Aplicația parohiei + anunțuri</p>
           {iosHint ? (
             <p className="text-xs text-ink-soft mt-1 leading-snug">
-              Apasă <Share className="inline h-3.5 w-3.5 -mt-0.5 text-burgundy" />{' '}
-              (Partajează) în Safari → „Adaugă la ecranul principal”. Apoi deschide
-              aplicația și pornești anunțurile.
+              Apasă <Share className="inline h-3.5 w-3.5 -mt-0.5 text-burgundy" /> (Partajează) în Safari → „Adaugă la
+              ecranul principal”. Apoi deschide aplicația și pornești anunțurile.
             </p>
           ) : refuz ? (
             <p className="text-xs text-ink mt-1 leading-snug">{TEXT_NOTIFICARI_BLOCATE}</p>
@@ -193,8 +183,7 @@ export function PwaInstall() {
             </p>
           ) : (
             <p className="text-xs text-ink-soft mt-1 leading-snug">
-              Instaleaz-o pe telefon și primești o notificare când părintele
-              anunță ceva nou.
+              Instaleaz-o pe telefon și primești o notificare când părintele anunță ceva nou.
             </p>
           )}
           {!iosHint && !done && !refuz && (

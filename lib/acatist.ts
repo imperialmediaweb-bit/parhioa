@@ -2,8 +2,7 @@
 // the admin page and by the printable /api/admin/acatist route so it opens as a
 // normal page (works inside in-app browsers like WhatsApp, which block popups).
 
-const LOGO =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const LOGO = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 export const FIRST_NAMES = new Set(
   (
@@ -28,19 +27,12 @@ export const FIRST_NAMES = new Set(
 );
 
 export function fold(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/ș|ş/g, 's')
-    .replace(/ț|ţ/g, 't')
-    .toLowerCase();
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ș|ş/g, 's').replace(/ț|ţ/g, 't').toLowerCase();
 }
 
 /** Extract the donor's first name(s) for the acatist. */
 export function firstNamesOf(full: string): string[] {
-  const cleaned = full
-    .trim()
-    .replace(/^(familia|fam\.?|pr\.?|preot|p[ăa]rinte|dl\.?|d-l|dna\.?|d-na)\s+/i, '');
+  const cleaned = full.trim().replace(/^(familia|fam\.?|pr\.?|preot|p[ăa]rinte|dl\.?|d-l|dna\.?|d-na)\s+/i, '');
   return cleaned
     .split(/\s+(?:și|si)\s+|\s*[&/,+]\s*|\s+-\s+/i)
     .map((person) => {
@@ -75,17 +67,11 @@ export type TipPomelnic = 'vii' | 'adormiti';
 
 /** Unique, sorted (RO) first names from a list of full names. */
 export function uniqueFirstNames(fullNames: string[]): string[] {
-  return Array.from(new Set(fullNames.flatMap((n) => firstNamesOf(n)))).sort((a, b) =>
-    a.localeCompare(b, 'ro'),
-  );
+  return Array.from(new Set(fullNames.flatMap((n) => firstNamesOf(n)))).sort((a, b) => a.localeCompare(b, 'ro'));
 }
 
 function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /**

@@ -13,10 +13,9 @@ export interface Testimonial {
 }
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, align: 'start' },
-    [Autoplay({ delay: 7000, stopOnInteraction: false, stopOnMouseEnter: true })],
-  );
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: 'start' }, [
+    Autoplay({ delay: 7000, stopOnInteraction: false, stopOnMouseEnter: true }),
+  ]);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [snaps, setSnaps] = useState<number[]>([]);
 
@@ -40,10 +39,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
       <div className="overflow-hidden px-2 sm:px-4 -mx-2 sm:-mx-4 py-3" ref={emblaRef}>
         <div className="flex gap-5">
           {items.map((t, i) => (
-            <div
-              key={i}
-              className="min-w-0 flex-[0_0_80%] sm:flex-[0_0_60%] lg:flex-[0_0_32%]"
-            >
+            <div key={i} className="min-w-0 flex-[0_0_80%] sm:flex-[0_0_60%] lg:flex-[0_0_32%]">
               <ManuscriptCard testimonial={t} />
             </div>
           ))}
@@ -123,7 +119,8 @@ function ManuscriptCard({ testimonial }: { testimonial: Testimonial }) {
             {testimonial.text}
           </p>
           <footer className="border-t border-gold/40 pt-4 flex items-center gap-3">
-            <span className="inline-flex h-9 w-9 rounded-full items-center justify-center font-ceremonial text-sm text-cream shadow-[0_4px_10px_-3px_rgba(101,26,20,0.5)]"
+            <span
+              className="inline-flex h-9 w-9 rounded-full items-center justify-center font-ceremonial text-sm text-cream shadow-[0_4px_10px_-3px_rgba(101,26,20,0.5)]"
               style={{
                 background: 'linear-gradient(180deg, #7a201a 0%, #4f120d 100%)',
               }}
@@ -131,9 +128,7 @@ function ManuscriptCard({ testimonial }: { testimonial: Testimonial }) {
               {testimonial.author.charAt(0)}
             </span>
             <div className="flex-1 min-w-0">
-              <p className="font-display text-[15px] text-burgundy-dark leading-tight">
-                {testimonial.author}
-              </p>
+              <p className="font-display text-[15px] text-burgundy-dark leading-tight">{testimonial.author}</p>
               {testimonial.role && (
                 <p className="font-ceremonial text-[10px] uppercase tracking-[0.22em] text-burgundy/55 mt-1">
                   {testimonial.role}

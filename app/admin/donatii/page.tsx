@@ -39,12 +39,7 @@ const FIRST_NAMES = new Set(
 );
 
 function fold(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/ș|ş/g, 's')
-    .replace(/ț|ţ/g, 't')
-    .toLowerCase();
+  return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ș|ş/g, 's').replace(/ț|ţ/g, 't').toLowerCase();
 }
 
 /**
@@ -55,9 +50,7 @@ function fold(s: string): string {
  * falls back to the last word. Hyphenated names like „Andreea-Elena" stay whole.
  */
 function firstNamesOf(full: string): string[] {
-  const cleaned = full
-    .trim()
-    .replace(/^(familia|fam\.?|pr\.?|preot|p[ăa]rinte|dl\.?|d-l|dna\.?|d-na)\s+/i, '');
+  const cleaned = full.trim().replace(/^(familia|fam\.?|pr\.?|preot|p[ăa]rinte|dl\.?|d-l|dna\.?|d-na)\s+/i, '');
   return cleaned
     .split(/\s+(?:și|si)\s+|\s*[&/,+]\s*|\s+-\s+/i)
     .map((person) => {
@@ -74,11 +67,7 @@ function firstNamesOf(full: string): string[] {
     .filter((n) => n.length > 1);
 }
 
-export default async function DonationsAdminPage(
-  props: {
-    searchParams: Promise<SearchParams>;
-  }
-) {
+export default async function DonationsAdminPage(props: { searchParams: Promise<SearchParams> }) {
   const searchParams = await props.searchParams;
   const provided = searchParams.key;
 
@@ -117,18 +106,14 @@ export default async function DonationsAdminPage(
   for (const g of aggByStatus) {
     totals[g.status] = { sum: g._sum.amount || 0, count: g._count._all || 0 };
   }
-  const totalRaised =
-    (totals.completed?.sum || 0) + (totals.self_reported_bank?.sum || 0);
-  const totalCompleted =
-    (totals.completed?.count || 0) + (totals.self_reported_bank?.count || 0);
+  const totalRaised = (totals.completed?.sum || 0) + (totals.self_reported_bank?.sum || 0);
+  const totalCompleted = (totals.completed?.count || 0) + (totals.self_reported_bank?.count || 0);
 
   // Donations in the current calendar month.
   const now = new Date();
   const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
   const paidThisMonth = donations.filter(
-    (d) =>
-      (d.status === 'completed' || d.status === 'self_reported_bank') &&
-      d.createdAt >= monthStart,
+    (d) => (d.status === 'completed' || d.status === 'self_reported_bank') && d.createdAt >= monthStart,
   );
   const monthSum = paidThisMonth.reduce((s, d) => s + d.amount, 0);
   const monthCount = paidThisMonth.length;
@@ -163,15 +148,10 @@ export default async function DonationsAdminPage(
   const adormitiAll = adormitiFrom(paidWithName);
   const adormitiMonth = adormitiFrom(paidWithName.filter((d) => d.createdAt >= monthStart));
   const adormitiWeek = adormitiFrom(paidWithName.filter((d) => d.createdAt >= weekStart));
-  const fmtDay = (d: Date) => d.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short' });
-  const weekLabel = `Săptămâna aceasta · ${fmtDay(weekStart)} – ${fmtDay(now)}`;
-  const monthPeriodLabel = `Luna aceasta · ${monthLabel}`;
 
   // Ad attribution: donations whose source looks like a paid/social channel.
   const AD_RE = /facebook|instagram|meta|google|tiktok|youtube|ads|cpc|paid|fbclid/i;
-  const paidDonations = donations.filter(
-    (d) => d.status === 'completed' || d.status === 'self_reported_bank',
-  );
+  const paidDonations = donations.filter((d) => d.status === 'completed' || d.status === 'self_reported_bank');
   const fromAds = paidDonations.filter((d) => d.source && AD_RE.test(d.source));
   const adsSum = fromAds.reduce((s, d) => s + d.amount, 0);
   const adsCount = fromAds.length;
@@ -179,13 +159,16 @@ export default async function DonationsAdminPage(
   const bySourceMap: Record<string, { sum: number; count: number }> = {};
   for (const d of paidDonations) {
     const key = d.source || 'direct / necunoscut';
-    (bySourceMap[key] ||= { sum: 0, count: 0 });
+    bySourceMap[key] ||= { sum: 0, count: 0 };
     bySourceMap[key].sum += d.amount;
     bySourceMap[key].count += 1;
   }
   const bySource = Object.entries(bySourceMap).sort((a, b) => b[1].sum - a[1].sum);
 
-  const allEmails = donors.map((d) => d.email!).filter(Boolean).join(', ');
+  const allEmails = donors
+    .map((d) => d.email!)
+    .filter(Boolean)
+    .join(', ');
 
   const csv = [
     'nume,email,telefon,public,creat_la',
@@ -226,8 +209,7 @@ export default async function DonationsAdminPage(
         </p>
         <h1 className="font-display text-3xl text-burgundy mt-1">Donații & ctitori</h1>
         <p className="text-xs text-ink-soft mt-1">
-          Toți cei care au inițiat o donație (reușită, în transfer sau abandonată)
-          sunt salvați aici.
+          Toți cei care au inițiat o donație (reușită, în transfer sau abandonată) sunt salvați aici.
         </p>
         <div className="mt-3 h-px w-full bg-gradient-to-r from-gold/50 via-gold/20 to-transparent" />
       </div>
@@ -238,7 +220,8 @@ export default async function DonationsAdminPage(
           <div>
             <h2 className="font-display text-xl text-burgundy">Contracte firme</h2>
             <p className="text-xs text-ink-soft">
-              {contracte.length} active · {sumaPromisa.toLocaleString('ro-RO')} lei de primit · {sumaPlatita.toLocaleString('ro-RO')} lei plătiți
+              {contracte.length} active · {sumaPromisa.toLocaleString('ro-RO')} lei de primit ·{' '}
+              {sumaPlatita.toLocaleString('ro-RO')} lei plătiți
             </p>
           </div>
           <Link href={`/admin/firme${kq}`} className="text-xs font-medium text-gold-dark hover:text-burgundy">
@@ -257,7 +240,12 @@ export default async function DonationsAdminPage(
                     <p className="font-medium text-navy break-words">{c.denumire}</p>
                     <p className="mt-0.5 text-[11.5px] text-ink-soft">
                       <span className="font-mono">{c.nr}</span> · CUI {c.cui} ·{' '}
-                      {c.createdAt.toLocaleDateString('ro-RO', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Bucharest' })}
+                      {c.createdAt.toLocaleDateString('ro-RO', {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                        timeZone: 'Europe/Bucharest',
+                      })}
                     </p>
                     <p className="text-[11.5px] text-ink-soft break-words">
                       {c.reprezentant ? `${c.reprezentant} · ` : ''}
@@ -266,8 +254,12 @@ export default async function DonationsAdminPage(
                     </p>
                   </div>
                   <div className="flex shrink-0 items-center gap-2 sm:flex-col sm:items-end">
-                    <span className="font-display text-xl leading-none text-burgundy whitespace-nowrap">{c.suma.toLocaleString('ro-RO')} RON</span>
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${CONTRACT_BADGE[c.status] || ''}`}>
+                    <span className="font-display text-xl leading-none text-burgundy whitespace-nowrap">
+                      {c.suma.toLocaleString('ro-RO')} RON
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${CONTRACT_BADGE[c.status] || ''}`}
+                    >
                       {STATUS_LABEL[c.status] || c.status}
                     </span>
                   </div>
@@ -275,18 +267,31 @@ export default async function DonationsAdminPage(
                 {/* jos: documente + butoane de status */}
                 <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-wrap gap-2">
-                    <a href={`/api/admin/firme/${c.id}/pdf${kq}`} target="_blank" className="rounded-full bg-cream-card px-3 py-1 text-[12px] text-navy ring-1 ring-gold/40">
+                    <a
+                      href={`/api/admin/firme/${c.id}/pdf${kq}`}
+                      target="_blank"
+                      className="rounded-full bg-cream-card px-3 py-1 text-[12px] text-navy ring-1 ring-gold/40"
+                    >
                       📄 Contract PDF
                     </a>
-                    <a href={`/api/admin/firme/${c.id}/docx${kq}`} className="rounded-full bg-cream-card px-3 py-1 text-[12px] text-navy ring-1 ring-gold/40">
+                    <a
+                      href={`/api/admin/firme/${c.id}/docx${kq}`}
+                      className="rounded-full bg-cream-card px-3 py-1 text-[12px] text-navy ring-1 ring-gold/40"
+                    >
                       📝 Word
                     </a>
                     {c.signedFile ? (
-                      <a href={`/api/admin/firme/${c.id}/semnat${kq}`} target="_blank" className="rounded-full bg-emerald-50 px-3 py-1 text-[12px] text-emerald-800 ring-1 ring-emerald-200">
+                      <a
+                        href={`/api/admin/firme/${c.id}/semnat${kq}`}
+                        target="_blank"
+                        className="rounded-full bg-emerald-50 px-3 py-1 text-[12px] text-emerald-800 ring-1 ring-emerald-200"
+                      >
                         ✍️ Contract semnat
                       </a>
                     ) : (
-                      <span className="rounded-full px-3 py-1 text-[12px] text-ink-soft ring-1 ring-border">Semnat: neîncărcat încă</span>
+                      <span className="rounded-full px-3 py-1 text-[12px] text-ink-soft ring-1 ring-border">
+                        Semnat: neîncărcat încă
+                      </span>
                     )}
                   </div>
                   <StatusActions id={c.id} status={c.status} adminKey={provided} />
@@ -305,12 +310,7 @@ export default async function DonationsAdminPage(
           sub={`${monthCount} donații`}
           accent
         />
-        <Stat
-          label="Din reclame"
-          value={`${adsSum.toLocaleString('ro-RO')} RON`}
-          sub={`${adsCount} donații`}
-          accent
-        />
+        <Stat label="Din reclame" value={`${adsSum.toLocaleString('ro-RO')} RON`} sub={`${adsCount} donații`} accent />
         <Stat
           label="Total strâns"
           value={`${totalRaised.toLocaleString('ro-RO')} RON`}
@@ -324,9 +324,8 @@ export default async function DonationsAdminPage(
       <section className="mb-8 rounded-2xl border border-gold/45 bg-gradient-to-br from-[#fffdf8] to-[#f6ead1] p-5 sm:p-6">
         <h2 className="font-display text-xl text-burgundy">☩ Acatist (pentru vii)</h2>
         <p className="text-xs text-ink-soft mt-1 max-w-2xl">
-          Doar numele mic (prenumele), fiecare o singură dată — pentru pomenire la Sfânta
-          Liturghie. Se deschide gata de printat (sau „Salvează ca PDF"), cu logo și cruce.
-          Alege perioada:
+          Doar numele mic (prenumele), fiecare o singură dată — pentru pomenire la Sfânta Liturghie. Se deschide gata de
+          printat (sau „Salvează ca PDF”), cu logo și cruce. Alege perioada:
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <a
@@ -350,9 +349,7 @@ export default async function DonationsAdminPage(
         </div>
 
         <h2 className="mt-6 font-display text-xl text-burgundy">☩ Pomelnic (pentru cei adormiți)</h2>
-        <p className="text-xs text-ink-soft mt-1 max-w-2xl">
-          Prenumele celor adormiți, scrise de donatori la donație.
-        </p>
+        <p className="text-xs text-ink-soft mt-1 max-w-2xl">Prenumele celor adormiți, scrise de donatori la donație.</p>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <a
             href={`/api/admin/acatist?period=week&tip=adormiti${acatistKey}`}
@@ -379,8 +376,8 @@ export default async function DonationsAdminPage(
       <section className="mb-10 rounded-2xl border border-border bg-white p-5 sm:p-6">
         <h2 className="font-display text-xl text-burgundy">De unde vin donatorii</h2>
         <p className="text-xs text-ink-soft mt-1 mb-4">
-          Sursa e salvată la donație (din linkul de reclamă cu <code>?utm_source=</code> sau din
-          clicul pe reclama Facebook). Donațiile mai vechi apar ca „direct / necunoscut".
+          Sursa e salvată la donație (din linkul de reclamă cu <code>?utm_source=</code> sau din clicul pe reclama
+          Facebook). Donațiile mai vechi apar ca „direct / necunoscut”.
         </p>
         {bySource.length === 0 ? (
           <p className="text-sm text-ink-muted">Încă nu sunt date de sursă.</p>
@@ -394,26 +391,20 @@ export default async function DonationsAdminPage(
                 <div key={src} className="flex items-center gap-3">
                   <span className="w-40 shrink-0 text-xs truncate flex items-center gap-1.5">
                     {isAd && <span className="text-gold-dark">☩</span>}
-                    <span className={isAd ? 'text-burgundy font-medium' : 'text-ink-muted'}>
-                      {src}
-                    </span>
+                    <span className={isAd ? 'text-burgundy font-medium' : 'text-ink-muted'}>{src}</span>
                   </span>
                   <span className="flex-1 h-2 rounded-full bg-cream-card overflow-hidden">
                     <span
                       className="block h-full rounded-full"
                       style={{
                         width: `${Math.min(100, pct)}%`,
-                        background: isAd
-                          ? 'linear-gradient(90deg,#c9a361,#EAC784)'
-                          : '#cbb89a',
+                        background: isAd ? 'linear-gradient(90deg,#c9a361,#EAC784)' : '#cbb89a',
                       }}
                     />
                   </span>
                   <span className="w-28 shrink-0 text-right text-xs text-ink">
-                    <span className="font-display font-bold text-burgundy">
-                      {v.sum.toLocaleString('ro-RO')}
-                    </span>{' '}
-                    RON · {v.count}
+                    <span className="font-display font-bold text-burgundy">{v.sum.toLocaleString('ro-RO')}</span> RON ·{' '}
+                    {v.count}
                   </span>
                 </div>
               );
@@ -425,9 +416,7 @@ export default async function DonationsAdminPage(
       {/* Email list for future campaigns */}
       <section className="mb-10 rounded-2xl border border-border bg-white p-5 sm:p-6">
         <div className="flex items-baseline justify-between mb-3 flex-wrap gap-2">
-          <h2 className="font-display text-xl text-burgundy">
-            Listă pentru campanii viitoare
-          </h2>
+          <h2 className="font-display text-xl text-burgundy">Listă pentru campanii viitoare</h2>
           <div className="flex gap-2">
             <CopyEmailsButton emails={allEmails} />
             <a
@@ -440,8 +429,8 @@ export default async function DonationsAdminPage(
           </div>
         </div>
         <p className="text-xs text-ink-soft mb-3">
-          {donors.length} emailuri unice. „Copy emails" îți copiază în clipboard
-          lista separată prin virgulă — pentru Mailchimp, Brevo, etc.
+          {donors.length} emailuri unice. „Copy emails” îți copiază în clipboard lista separată prin virgulă — pentru
+          Mailchimp, Brevo, etc.
         </p>
         <details className="text-xs">
           <summary className="cursor-pointer text-burgundy hover:underline">
@@ -456,9 +445,7 @@ export default async function DonationsAdminPage(
       {/* Donations table */}
       <h2 className="font-display text-xl text-burgundy mb-4">Ultimele donații</h2>
       {donations.length === 0 ? (
-        <div className="text-center py-12 text-ink-muted bg-cream-card/40 rounded-2xl">
-          Nicio donație încă.
-        </div>
+        <div className="text-center py-12 text-ink-muted bg-cream-card/40 rounded-2xl">Nicio donație încă.</div>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-border bg-white">
           <table className="w-full text-sm">
@@ -484,8 +471,7 @@ export default async function DonationsAdminPage(
                     : 'Card';
                 // Per-donation flag wins; fall back to the donor default
                 // for legacy rows that predate the column.
-                const isPublic =
-                  d.isPublic === false ? false : d.donor?.isPublic !== false;
+                const isPublic = d.isPublic === false ? false : d.donor?.isPublic !== false;
                 return (
                   <tr key={d.id} className="hover:bg-cream-card/30">
                     <td className="px-4 py-3 text-ink-soft text-xs whitespace-nowrap">
@@ -498,21 +484,15 @@ export default async function DonationsAdminPage(
                       })}
                     </td>
                     <td className="px-4 py-3 font-medium text-ink">
-                      {d.donor?.name || (
-                        <span className="italic text-ink-soft">Anonim</span>
-                      )}
+                      {d.donor?.name || <span className="italic text-ink-soft">Anonim</span>}
                     </td>
-                    <td className="px-4 py-3 text-xs text-ink-muted font-mono break-all">
-                      {d.donor?.email || '—'}
-                    </td>
+                    <td className="px-4 py-3 text-xs text-ink-muted font-mono break-all">{d.donor?.email || '—'}</td>
                     <td className="px-4 py-3 text-xs text-ink-muted font-mono whitespace-nowrap">
                       {d.donor?.phone || '—'}
                     </td>
                     <td className="px-4 py-3 text-right font-display font-bold text-burgundy whitespace-nowrap">
                       {d.amount.toLocaleString('ro-RO')}{' '}
-                      <span className="text-[10px] text-ink-soft font-sans">
-                        {d.currency.toUpperCase()}
-                      </span>
+                      <span className="text-[10px] text-ink-soft font-sans">{d.currency.toUpperCase()}</span>
                     </td>
                     <td className="px-4 py-3 text-xs whitespace-nowrap">{method}</td>
                     <td className="px-4 py-3">
@@ -520,13 +500,7 @@ export default async function DonationsAdminPage(
                     </td>
                     <td className="px-4 py-3 text-xs">
                       {d.source ? (
-                        <span
-                          className={
-                            AD_RE.test(d.source)
-                              ? 'text-burgundy font-medium'
-                              : 'text-ink-muted'
-                          }
-                        >
+                        <span className={AD_RE.test(d.source) ? 'text-burgundy font-medium' : 'text-ink-muted'}>
                           {d.source}
                         </span>
                       ) : (
@@ -547,35 +521,19 @@ export default async function DonationsAdminPage(
           </table>
         </div>
       )}
-      <p className="text-xs text-ink-soft mt-6 text-center">
-        Afișate ultimele {donations.length} donații.
-      </p>
+      <p className="text-xs text-ink-soft mt-6 text-center">Afișate ultimele {donations.length} donații.</p>
     </div>
   );
 }
 
-function Stat({
-  label,
-  value,
-  sub,
-  accent = false,
-}: {
-  label: string;
-  value: string;
-  sub?: string;
-  accent?: boolean;
-}) {
+function Stat({ label, value, sub, accent = false }: { label: string; value: string; sub?: string; accent?: boolean }) {
   return (
     <div
       className={`rounded-2xl px-4 py-4 shadow-[0_8px_22px_-16px_rgba(101,26,20,0.45)] ${
-        accent
-          ? 'border border-gold/50 bg-gradient-to-br from-[#fffaf0] to-[#f3e4c6]'
-          : 'border border-border bg-white'
+        accent ? 'border border-gold/50 bg-gradient-to-br from-[#fffaf0] to-[#f3e4c6]' : 'border border-border bg-white'
       }`}
     >
-      <p className="text-[10px] uppercase tracking-wider text-ink-soft font-ceremonial truncate">
-        {label}
-      </p>
+      <p className="text-[10px] uppercase tracking-wider text-ink-soft font-ceremonial truncate">{label}</p>
       <p className="font-display text-2xl font-bold mt-1 text-burgundy">{value}</p>
       {sub && <p className="text-[11px] text-ink-soft mt-0.5">{sub}</p>}
     </div>

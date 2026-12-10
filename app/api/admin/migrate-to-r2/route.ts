@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { isR2Configured, uploadToR2, extFromType } from '@/lib/r2';
 import { cldPathToKey } from '@/lib/img';
+import { errorMessage } from '@/lib/errors';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -18,7 +20,7 @@ const UA =
  * Media.url to the R2 URL, so the site serves it from R2 (free egress).
  */
 export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => ({}) as any);
+  const body = await readJsonBody(req);
   if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
@@ -37,9 +39,7 @@ export async function POST(req: NextRequest) {
   const log: string[] = [];
 
   for (const m of media) {
-    const match = m.url.match(
-      /res\.cloudinary\.com\/dghmoelly\/image\/upload\/(.+)$/,
-    );
+    const match = m.url.match(/res\.cloudinary\.com\/dghmoelly\/image\/upload\/(.+)$/);
     if (!match) {
       failed++;
       continue;
@@ -55,9 +55,7 @@ export async function POST(req: NextRequest) {
       const ct = res.headers.get('content-type') || 'image/jpeg';
       const buf = Buffer.from(await res.arrayBuffer());
       // Ensure the key has an extension (older public-ids may lack one).
-      const finalKey = /\.(jpe?g|png|webp|gif|svg)$/i.test(key)
-        ? key
-        : `${key}.${extFromType(ct)}`;
+      const finalKey = /\.(jpe?g|png|webp|gif|svg)$/i.test(key) ? key : `${key}.${extFromType(ct)}`;
       const r2url = await uploadToR2(finalKey, buf, ct);
       if (!r2url) {
         failed++;
@@ -67,9 +65,9 @@ export async function POST(req: NextRequest) {
       await prisma.media.update({ where: { id: m.id }, data: { url: r2url } });
       migrated++;
       log.push(`✓ ${finalKey.slice(-44)}`);
-    } catch (err: any) {
+    } catch (err) {
       failed++;
-      log.push(`✗ ${key.slice(-40)} (${(err?.message || '').slice(0, 30)})`);
+      log.push(`✗ ${key.slice(-40)} (${(errorMessage(err) || '').slice(0, 30)})`);
     }
   }
 

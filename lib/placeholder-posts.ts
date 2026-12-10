@@ -27,8 +27,7 @@ export const PLACEHOLDER_POSTS: PlaceholderPost[] = [
   },
   {
     slug: '26-11-2025-pregatiri-pentru-sfintirea-locului-punerea-pietrei-de-temelie-si-sfintirea-troitei',
-    title:
-      '26.11.2025 — Pregătiri pentru Sfințirea Locului, Punerea Pietrei de Temelie și Sfințirea Troiței',
+    title: '26.11.2025 — Pregătiri pentru Sfințirea Locului, Punerea Pietrei de Temelie și Sfințirea Troiței',
     excerpt:
       'Dragi credincioși și prieteni ai parohiei noastre, cu ajutorul lui Dumnezeu am început în aceste zile pregătirile pentru Slujba de Sfințire a locului.',
     publishedAt: new Date('2025-11-26T18:00:25Z'),
@@ -64,8 +63,7 @@ export const PLACEHOLDER_POSTS: PlaceholderPost[] = [
   },
   {
     slug: '13-septembrie-2025-o-troita-a-credintei-si-nadejdii-ridicata-pe-locul-viitoarei-biserici-parohiale',
-    title:
-      '13 septembrie 2025 — O Troiță a credinței și nădejdii, ridicată pe locul viitoarei biserici',
+    title: '13 septembrie 2025 — O Troiță a credinței și nădejdii, ridicată pe locul viitoarei biserici',
     excerpt:
       'Dragi credincioși, vă împărtășim cu bucurie ridicarea unei Troițe pe locul unde, cu ajutorul lui Dumnezeu, se va înălța biserica parohiei noastre.',
     publishedAt: new Date('2025-10-13T19:34:01Z'),

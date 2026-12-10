@@ -75,8 +75,7 @@ export default async function BlogPage() {
         }));
 
   const cards: Card[] = [...staticCards, ...dbCards].sort(
-    (a, b) =>
-      (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0),
+    (a, b) => (b.publishedAt?.getTime() ?? 0) - (a.publishedAt?.getTime() ?? 0),
   );
   return (
     <>

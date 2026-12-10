@@ -33,9 +33,7 @@ export async function ChurchRisingSection() {
   return (
     <section className="container py-12 sm:py-16">
       <div className="max-w-3xl mx-auto text-center mb-8">
-        <p className="font-ceremonial uppercase text-[11px] tracking-[0.28em] text-gold-dark">
-          Împreună zidim
-        </p>
+        <p className="font-ceremonial uppercase text-[11px] tracking-[0.28em] text-gold-dark">Împreună zidim</p>
         <h2 className="font-display text-2xl sm:text-3xl md:text-4xl text-burgundy mt-2">
           Biserica se ridică, bucată cu bucată
         </h2>

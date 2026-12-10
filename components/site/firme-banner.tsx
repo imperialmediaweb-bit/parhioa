@@ -11,7 +11,6 @@ export function FirmeBanner({ compact = false }: { compact?: boolean }) {
   return (
     <section className={compact ? 'container py-10' : 'container py-12 sm:py-16'}>
       <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-gold/40 bg-[#2a0b08] text-cream shadow-[0_40px_90px_-45px_rgba(101,26,20,0.9)]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/firme/render-biserica.jpg"
           alt=""
@@ -29,8 +28,8 @@ export function FirmeBanner({ compact = false }: { compact?: boolean }) {
               Deveniți ctitor <em className="italic text-gold">din impozitul pe profit</em>
             </h2>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-cream/80">
-              O parte din impozitul firmei poate deveni cărămidă în zidurile bisericii. Scrieți CUI-ul — datele vin de la ANAF,
-              iar contractul de sponsorizare se descarcă gata completat.
+              O parte din impozitul firmei poate deveni cărămidă în zidurile bisericii. Scrieți CUI-ul — datele vin de
+              la ANAF, iar contractul de sponsorizare se descarcă gata completat.
             </p>
             <Brau dark className="mt-5 justify-start" />
           </div>

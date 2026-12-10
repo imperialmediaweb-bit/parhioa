@@ -33,7 +33,9 @@ export function Faq({
             <details key={it.q} className="group py-4">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[17px] sm:text-lg text-navy">
                 <span>{it.q}</span>
-                <span className="text-gold-dark transition-transform group-open:rotate-45 text-2xl leading-none">+</span>
+                <span className="text-gold-dark transition-transform group-open:rotate-45 text-2xl leading-none">
+                  +
+                </span>
               </summary>
               <p className="mt-3 text-ink-muted leading-relaxed text-[15px] sm:text-base">{it.a}</p>
             </details>

@@ -79,15 +79,8 @@ export async function POST(req: NextRequest) {
   if (!(await isAdminAuthorized(provided))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
-  if (
-    !process.env.CLOUDINARY_CLOUD_NAME ||
-    !process.env.CLOUDINARY_API_KEY ||
-    !process.env.CLOUDINARY_API_SECRET
-  ) {
-    return NextResponse.json(
-      { error: 'Lipsesc credențialele Cloudinary' },
-      { status: 500 },
-    );
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+    return NextResponse.json({ error: 'Lipsesc credențialele Cloudinary' }, { status: 500 });
   }
 
   const posts = await prisma.post.findMany({
@@ -104,9 +97,7 @@ export async function POST(req: NextRequest) {
   const log: string[] = [];
 
   for (const post of posts) {
-    const fbUrl = post.sourceGuid && post.sourceGuid.startsWith('http')
-      ? post.sourceGuid
-      : null;
+    const fbUrl = post.sourceGuid && post.sourceGuid.startsWith('http') ? post.sourceGuid : null;
     if (!fbUrl) {
       log.push(`⏭️ ${post.title.slice(0, 50)} — fără URL Facebook`);
       continue;

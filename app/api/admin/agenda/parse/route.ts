@@ -1,13 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { parseAgendaText } from '@/lib/agenda';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 /** Extracts structured fields from dictated/typed text. Does NOT save. */
 export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => ({}) as any);
+  const body = await readJsonBody(req);
   if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }

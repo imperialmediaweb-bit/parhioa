@@ -7,7 +7,15 @@ import { Flacari, type Flacara } from './flacari';
 /** Cruce cu trei brațe, ca ornament. */
 export function Cruce({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 34" className={className} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden>
+    <svg
+      viewBox="0 0 24 34"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      aria-hidden
+    >
       <path d="M12 2v30M7 8h10M4 15h16M8 26l8-4" />
     </svg>
   );
@@ -47,7 +55,10 @@ export function ArchImage({
   return (
     <div ref={ref} className="relative mx-auto w-full max-w-[460px]">
       {/* aură */}
-      <div aria-hidden className={`absolute -inset-6 rounded-t-[999px] blur-3xl ${dark ? 'bg-gold/20' : 'bg-gold/30'}`} />
+      <div
+        aria-hidden
+        className={`absolute -inset-6 rounded-t-[999px] blur-3xl ${dark ? 'bg-gold/20' : 'bg-gold/30'}`}
+      />
       <motion.div
         initial={reduce ? false : { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 24px 24px)', opacity: 0.4 }}
         whileInView={{ clipPath: 'inset(0% 0% 0% 0% round 999px 999px 24px 24px)', opacity: 1 }}
@@ -62,15 +73,30 @@ export function ArchImage({
               className="absolute"
               style={
                 ratio >= 0.702
-                  ? { height: '114%', aspectRatio: String(ratio), left: '50%', top: '-7%', x: '-50%', y: reduce ? 0 : y }
-                  : { width: '100%', aspectRatio: String(ratio), left: 0, top: `${-((0.8 / ratio - 1) * 50)}%`, y: reduce ? 0 : y }
+                  ? {
+                      height: '114%',
+                      aspectRatio: String(ratio),
+                      left: '50%',
+                      top: '-7%',
+                      x: '-50%',
+                      y: reduce ? 0 : y,
+                    }
+                  : {
+                      width: '100%',
+                      aspectRatio: String(ratio),
+                      left: 0,
+                      top: `${-((0.8 / ratio - 1) * 50)}%`,
+                      y: reduce ? 0 : y,
+                    }
               }
             >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
               <Flacari puncte={flacari} />
             </motion.div>
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/35 via-transparent to-transparent" />
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/35 via-transparent to-transparent"
+            />
           </div>
         </div>
       </motion.div>
@@ -95,8 +121,12 @@ export function ArchImage({
             transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
             className="h-full w-full rounded-full bg-gradient-to-b from-[#f5dca6] to-[#b88a2e] p-[3px] shadow-[0_24px_50px_-20px_rgba(40,10,8,0.9)]"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={detail} alt={detailAlt} loading="lazy" className={`h-full w-full rounded-full border-4 object-cover ${dark ? 'border-[#2a0b08]' : 'border-cream'}`} />
+            <img
+              src={detail}
+              alt={detailAlt}
+              loading="lazy"
+              className={`h-full w-full rounded-full border-4 object-cover ${dark ? 'border-[#2a0b08]' : 'border-cream'}`}
+            />
           </motion.div>
         </motion.div>
       )}

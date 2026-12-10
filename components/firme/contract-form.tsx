@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, Loader2, CheckCircle2, AlertTriangle, FileSignature } from 'lucide-react';
 import { bancaDinIban } from '@/lib/banci';
+import { errorMessage } from '@/lib/errors';
 
 /** Prețul cărămizii și al paletului, ca în anunțul parohiei. */
 export const PRET_CARAMIDA = 2.9;
@@ -184,8 +185,8 @@ export function ContractForm() {
       const d = await res.json();
       if (!res.ok || !d.token) throw new Error(d.error || 'Nu am putut genera contractul.');
       router.push(`/firme/contract/${d.token}?nou=1`);
-    } catch (e: any) {
-      setErr(e.message);
+    } catch (e) {
+      setErr(errorMessage(e));
       setSending(false);
     }
   };
@@ -225,15 +226,40 @@ export function ContractForm() {
         </div>
         {anafMsg && (
           <p className={`mt-3 flex items-start gap-2 text-sm ${anafMsg.ok ? 'text-emerald-700' : 'text-amber-700'}`}>
-            {anafMsg.ok ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />}
+            {anafMsg.ok ? (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+            ) : (
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+            )}
             {anafMsg.text}
           </p>
         )}
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field label="Denumirea firmei" name="organization" autoComplete="organization" value={f.denumire} onChange={set('denumire')} required auto={fromAnaf} className="sm:col-span-2" />
-          <Field label="Cod fiscal (C.I.F.)" value={f.cif} onChange={set('cif')} auto={fromAnaf} placeholder="RO12345678" />
-          <Field label="Nr. Registrul Comerțului" value={f.regCom} onChange={set('regCom')} auto={fromAnaf} placeholder="J07/123/2015" />
+          <Field
+            label="Denumirea firmei"
+            name="organization"
+            autoComplete="organization"
+            value={f.denumire}
+            onChange={set('denumire')}
+            required
+            auto={fromAnaf}
+            className="sm:col-span-2"
+          />
+          <Field
+            label="Cod fiscal (C.I.F.)"
+            value={f.cif}
+            onChange={set('cif')}
+            auto={fromAnaf}
+            placeholder="RO12345678"
+          />
+          <Field
+            label="Nr. Registrul Comerțului"
+            value={f.regCom}
+            onChange={set('regCom')}
+            auto={fromAnaf}
+            placeholder="J07/123/2015"
+          />
           <Field label="Localitatea" value={f.localitate} onChange={set('localitate')} auto={fromAnaf} />
           <Field label="Județul" value={f.judet} onChange={set('judet')} auto={fromAnaf} />
           <Field label="Strada" value={f.strada} onChange={set('strada')} auto={fromAnaf} />
@@ -263,10 +289,19 @@ export function ContractForm() {
 
       {/* 2. Reprezentant + contact */}
       <div className="rounded-2xl border border-gold/35 bg-white p-5 sm:p-6">
-        <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy">Pasul 2 · Reprezentant și contact</p>
-        <p className="mt-1 text-[13px] text-ink-muted">ANAF nu publică administratorul — îl scrieți dumneavoastră, apare în contract.</p>
+        <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy">
+          Pasul 2 · Reprezentant și contact
+        </p>
+        <p className="mt-1 text-[13px] text-ink-muted">
+          ANAF nu publică administratorul — îl scrieți dumneavoastră, apare în contract.
+        </p>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <Field label="Reprezentant legal (nume și prenume)" value={f.reprezentant} onChange={set('reprezentant')} placeholder="ex. Popescu Ion" />
+          <Field
+            label="Reprezentant legal (nume și prenume)"
+            value={f.reprezentant}
+            onChange={set('reprezentant')}
+            placeholder="ex. Popescu Ion"
+          />
           <label className="block min-w-0">
             <span className="text-[13px] font-semibold text-navy">Calitatea</span>
             <select
@@ -279,14 +314,34 @@ export function ContractForm() {
               ))}
             </select>
           </label>
-          <Field label="E-mail" type="email" name="email" autoComplete="email" value={f.email} onChange={set('email')} required placeholder="contabilitate@firma.ro" hint="Aici primiți contractul PDF și linkul personal." />
-          <Field label="Telefon" type="tel" name="tel" autoComplete="tel" value={f.telefon} onChange={set('telefon')} placeholder="07xx xxx xxx" />
+          <Field
+            label="E-mail"
+            type="email"
+            name="email"
+            autoComplete="email"
+            value={f.email}
+            onChange={set('email')}
+            required
+            placeholder="contabilitate@firma.ro"
+            hint="Aici primiți contractul PDF și linkul personal."
+          />
+          <Field
+            label="Telefon"
+            type="tel"
+            name="tel"
+            autoComplete="tel"
+            value={f.telefon}
+            onChange={set('telefon')}
+            placeholder="07xx xxx xxx"
+          />
         </div>
       </div>
 
       {/* 3. Suma */}
       <div className="rounded-2xl border border-gold/35 bg-white p-5 sm:p-6">
-        <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy">Pasul 3 · Suma sponsorizării</p>
+        <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy">
+          Pasul 3 · Suma sponsorizării
+        </p>
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {PRESETS.map((p) => {
             const on = sumaNum === p.lei;
@@ -296,7 +351,9 @@ export function ContractForm() {
                 key={p.lei}
                 onClick={() => set('suma')(String(p.lei))}
                 className={`rounded-xl border px-3 py-3 text-left transition ${
-                  on ? 'border-burgundy bg-burgundy text-cream shadow-lg' : 'border-gold/40 bg-cream/60 hover:border-burgundy/60'
+                  on
+                    ? 'border-burgundy bg-burgundy text-cream shadow-lg'
+                    : 'border-gold/40 bg-cream/60 hover:border-burgundy/60'
                 }`}
               >
                 <span className="block font-display text-lg leading-tight">{p.lei.toLocaleString('ro-RO')} lei</span>
@@ -308,23 +365,43 @@ export function ContractForm() {
           })}
         </div>
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:gap-4">
-          <Field label="Altă sumă (lei)" value={f.suma} onChange={(v) => set('suma')(v.replace(/[^\d]/g, ''))} required className="sm:w-60" />
+          <Field
+            label="Altă sumă (lei)"
+            value={f.suma}
+            onChange={(v) => set('suma')(v.replace(/[^\d]/g, ''))}
+            required
+            className="sm:w-60"
+          />
           {caramizi > 0 && (
             <p className="pb-2.5 text-sm text-ink-muted">
-              ≈ <strong className="text-burgundy">{caramizi.toLocaleString('ro-RO')} cărămizi</strong> pentru zidurile bisericii
+              ≈ <strong className="text-burgundy">{caramizi.toLocaleString('ro-RO')} cărămizi</strong> pentru zidurile
+              bisericii
             </p>
           )}
         </div>
       </div>
 
       {/* capcană pentru roboți */}
-      <input type="text" value={hp} onChange={(e) => setHp(e.target.value)} tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+      <input
+        type="text"
+        value={hp}
+        onChange={(e) => setHp(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden
+      />
 
       <label className="flex items-start gap-3 text-[13px] text-ink-muted">
-        <input type="checkbox" checked={gdpr} onChange={(e) => setGdpr(e.target.checked)} className="mt-0.5 h-4 w-4 accent-burgundy" />
+        <input
+          type="checkbox"
+          checked={gdpr}
+          onChange={(e) => setGdpr(e.target.checked)}
+          className="mt-0.5 h-4 w-4 accent-burgundy"
+        />
         <span>
-          Sunt de acord ca datele firmei să fie folosite de Parohia „Sfânta Cuvioasă Teodora de la Sihla” pentru întocmirea contractului
-          de sponsorizare și pentru evidențele contabile.
+          Sunt de acord ca datele firmei să fie folosite de Parohia „Sfânta Cuvioasă Teodora de la Sihla” pentru
+          întocmirea contractului de sponsorizare și pentru evidențele contabile.
         </span>
       </label>
 

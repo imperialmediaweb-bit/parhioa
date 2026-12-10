@@ -8,12 +8,12 @@
  */
 
 export type SymbolicUnit =
-  | 'caramizi'      // 1 cărămidă plină
-  | 'saciCiment'    // 1 sac de ciment 25 kg
-  | 'tencuiala'     // 1 m² de tencuială (materiale + manoperă)
-  | 'zidarie'       // 1 m² de zidărie completă
-  | 'grinzi'        // 1 grindă de lemn pentru acoperiș
-  | 'ferestre';     // 1 fereastră simplă pentru biserică
+  | 'caramizi' // 1 cărămidă plină
+  | 'saciCiment' // 1 sac de ciment 25 kg
+  | 'tencuiala' // 1 m² de tencuială (materiale + manoperă)
+  | 'zidarie' // 1 m² de zidărie completă
+  | 'grinzi' // 1 grindă de lemn pentru acoperiș
+  | 'ferestre'; // 1 fereastră simplă pentru biserică
 
 export const TIER_VALUES: Record<SymbolicUnit, number> = {
   caramizi: 2.9,

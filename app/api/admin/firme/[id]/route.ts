@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isAdminAuthorized } from '@/lib/admin-auth';
+import type { Prisma } from '@prisma/client';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -15,7 +16,7 @@ export async function PATCH(req: NextRequest, props: { params: Promise<{ id: str
   }
   const id = Number(params.id);
   const b = await req.json().catch(() => ({}));
-  const data: any = {};
+  const data: Prisma.SponsorshipContractUpdateInput = {};
   if (b.status && STATUSES.includes(b.status)) {
     data.status = b.status;
     if (b.status === 'platit') data.paidAt = new Date();

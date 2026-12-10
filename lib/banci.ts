@@ -38,7 +38,9 @@ const BANCI: Record<string, string> = {
 };
 
 export function bancaDinIban(raw: string): string {
-  const iban = String(raw || '').replace(/\s+/g, '').toUpperCase();
+  const iban = String(raw || '')
+    .replace(/\s+/g, '')
+    .toUpperCase();
   if (!/^RO\d{2}[A-Z]{4}/.test(iban)) return '';
   return BANCI[iban.slice(4, 8)] || '';
 }

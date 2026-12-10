@@ -15,15 +15,7 @@ const STAGES = [
   { label: 'Cruce', at: 95 },
 ] as const;
 
-export function ChurchRising({
-  src,
-  percent,
-  donors = 0,
-}: {
-  src: string;
-  percent: number;
-  donors?: number;
-}) {
+export function ChurchRising({ src, percent, donors = 0 }: { src: string; percent: number; donors?: number }) {
   const pct = Math.max(0, Math.min(100, Math.round(percent)));
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
@@ -58,13 +50,16 @@ export function ChurchRising({
           animate={inView ? { height: `${Math.max(6, pct)}%` } : {}}
           transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
           style={{
-            background:
-              'linear-gradient(to top, rgba(255,205,110,0.5), rgba(255,205,110,0.12) 60%, transparent)',
+            background: 'linear-gradient(to top, rgba(255,205,110,0.5), rgba(255,205,110,0.12) 60%, transparent)',
             mixBlendMode: 'screen',
           }}
           aria-hidden
         />
-        <div className="absolute inset-0 pointer-events-none" style={{ boxShadow: 'inset 0 0 60px 6px rgba(61,15,10,0.28)' }} aria-hidden />
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ boxShadow: 'inset 0 0 60px 6px rgba(61,15,10,0.28)' }}
+          aria-hidden
+        />
       </div>
 
       {/* progress — NO money sum */}
@@ -93,9 +88,7 @@ export function ChurchRising({
             <span
               key={s.label}
               className={`text-[11px] px-2 py-0.5 rounded-full border transition-colors ${
-                pct >= s.at
-                  ? 'bg-gold/20 border-gold text-burgundy'
-                  : 'bg-transparent border-border text-ink-soft/60'
+                pct >= s.at ? 'bg-gold/20 border-gold text-burgundy' : 'bg-transparent border-border text-ink-soft/60'
               }`}
             >
               {pct >= s.at ? '✓ ' : ''}

@@ -5,11 +5,7 @@ import { AdminGate } from '../../admin-gate';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Articol nou' };
 
-export default async function NewPostPage(
-  props: {
-    searchParams: Promise<{ key?: string }>;
-  }
-) {
+export default async function NewPostPage(props: { searchParams: Promise<{ key?: string }> }) {
   const searchParams = await props.searchParams;
   const provided = searchParams.key;
   if (!(await isAdminAuthorized(provided))) {

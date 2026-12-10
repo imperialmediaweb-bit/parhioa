@@ -14,13 +14,13 @@
 
 import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
 import { isR2Configured, uploadToR2, extFromType } from './r2';
+import { errorMessage } from './errors';
 
 const BROWSER_HEADERS: Record<string, string> = {
   'User-Agent':
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
     '(KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
-  Accept:
-    'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
+  Accept: 'image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8',
   'Accept-Language': 'ro-RO,ro;q=0.9,en;q=0.8',
   Referer: 'https://www.facebook.com/',
 };
@@ -58,11 +58,7 @@ async function fetchImageBuffer(url: string): Promise<{
   }
 }
 
-function uploadBuffer(
-  buffer: Buffer,
-  publicId: string,
-  folder: string,
-): Promise<UploadApiResponse> {
+function uploadBuffer(buffer: Buffer, publicId: string, folder: string): Promise<UploadApiResponse> {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {
@@ -113,10 +109,10 @@ export async function uploadRemoteImage(
       resource_type: 'image',
     });
     return { url: direct.secure_url, publicId: direct.public_id };
-  } catch (err: any) {
+  } catch (err) {
     console.error(
       `[image-upload] both fetch and direct upload failed for ${url.slice(0, 80)}`,
-      err?.message || err,
+      errorMessage(err) || err,
     );
     return null;
   }

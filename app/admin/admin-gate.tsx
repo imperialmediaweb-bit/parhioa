@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { errorMessage } from '@/lib/errors';
 
 /**
  * Admin login screen. Shown instead of the sensitive page when there is no
@@ -27,8 +28,8 @@ export function AdminGate() {
       }
       // Reload to the same page WITHOUT any ?key in the URL.
       window.location.replace(window.location.pathname);
-    } catch (err: any) {
-      setError(err.message || 'Eroare.');
+    } catch (err) {
+      setError(errorMessage(err) || 'Eroare.');
       setLoading(false);
     }
   };
@@ -46,9 +47,7 @@ export function AdminGate() {
           ☩
         </div>
         <h1 className="font-display text-2xl text-burgundy">Administrare parohie</h1>
-        <p className="text-xs text-ink-soft mt-1 mb-5">
-          Introdu codul de acces pentru a continua.
-        </p>
+        <p className="text-xs text-ink-soft mt-1 mb-5">Introdu codul de acces pentru a continua.</p>
         <input
           type="password"
           value={code}
@@ -69,9 +68,7 @@ export function AdminGate() {
         >
           {loading ? 'Se verifică…' : 'Intră'}
         </button>
-        <p className="text-[11px] text-ink-soft mt-4">
-          Codul se cere la fiecare sesiune, pentru siguranță.
-        </p>
+        <p className="text-[11px] text-ink-soft mt-4">Codul se cere la fiecare sesiune, pentru siguranță.</p>
       </form>
     </div>
   );

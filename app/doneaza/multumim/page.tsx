@@ -28,11 +28,7 @@ async function constructionProgress() {
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Mulțumim' };
 
-export default async function MultumimPage(
-  props: {
-    searchParams: Promise<{ session_id?: string }>;
-  }
-) {
+export default async function MultumimPage(props: { searchParams: Promise<{ session_id?: string }> }) {
   const searchParams = await props.searchParams;
   let amount: number | null = null;
   let recurring = false;
@@ -62,9 +58,7 @@ export default async function MultumimPage(
       <div className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-burgundy text-white mb-6">
         <CheckCircle2 className="h-12 w-12" />
       </div>
-      <h1 className="font-display text-4xl sm:text-5xl font-semibold text-burgundy mb-4">
-        Mulțumim!
-      </h1>
+      <h1 className="font-display text-4xl sm:text-5xl font-semibold text-burgundy mb-4">Mulțumim!</h1>
       {amount && (
         <p className="font-display text-2xl text-ink mb-4">
           Donația ta de <strong>{amount} RON</strong>
@@ -77,8 +71,8 @@ export default async function MultumimPage(
         </p>
       )}
       <p className="text-ink-muted text-lg leading-relaxed mb-8">
-        Numele tău va fi pomenit la Sfânta Liturghie. Domnul Iisus Hristos să-ți răsplătească
-        însutit jertfa și dragostea cu care ai răspuns acestei chemări.
+        Numele tău va fi pomenit la Sfânta Liturghie. Domnul Iisus Hristos să-ți răsplătească însutit jertfa și
+        dragostea cu care ai răspuns acestei chemări.
       </p>
 
       {progress && myBricks > 0 && (
@@ -90,11 +84,9 @@ export default async function MultumimPage(
       <div className="bg-cream-card rounded-2xl p-6 mb-8">
         <Heart className="h-6 w-6 text-burgundy mx-auto mb-3" />
         <p className="font-serif italic text-ink-muted">
-          „Dăruind pentru Biserică, te faci moștenitor al comorilor veșnice."
+          „Dăruind pentru Biserică, te faci moștenitor al comorilor veșnice.”
         </p>
-        <p className="font-ceremonial text-xs uppercase tracking-[0.18em] text-burgundy mt-3">
-          Sfântul Ioan Damaschin
-        </p>
+        <p className="font-ceremonial text-xs uppercase tracking-[0.18em] text-burgundy mt-3">Sfântul Ioan Damaschin</p>
       </div>
 
       <div className="flex flex-wrap gap-3 justify-center">

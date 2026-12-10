@@ -17,12 +17,10 @@ export const metadata: Metadata = {
 
 const IBAN = 'RO13CECEB00030RON2913441';
 
-export default async function ContractFirmaPage(
-  props: {
-    params: Promise<{ token: string }>;
-    searchParams: Promise<{ nou?: string }>;
-  }
-) {
+export default async function ContractFirmaPage(props: {
+  params: Promise<{ token: string }>;
+  searchParams: Promise<{ nou?: string }>;
+}) {
   const searchParams = await props.searchParams;
   const params = await props.params;
   const c = await prisma.sponsorshipContract.findUnique({
@@ -43,21 +41,23 @@ export default async function ContractFirmaPage(
           <div className="mb-6 flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-800">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
             <p className="text-sm">
-              Contractul cu datele firmei s-a descărcat automat și a fost trimis și pe e-mail la <strong>{c.email}</strong>. Păstrați această pagină — linkul este
-              personal.
+              Contractul cu datele firmei s-a descărcat automat și a fost trimis și pe e-mail la{' '}
+              <strong>{c.email}</strong>. Păstrați această pagină — linkul este personal.
             </p>
           </div>
         )}
 
         <div className="overflow-hidden rounded-3xl border border-gold/40 bg-white shadow-[0_40px_90px_-50px_rgba(101,26,20,0.6)]">
           <div className="bg-gradient-to-br from-burgundy-dark via-burgundy to-[#4a1620] p-6 text-cream sm:p-8">
-            <p className="font-ceremonial text-[11px] uppercase tracking-[0.22em] text-gold">Contract de sponsorizare</p>
+            <p className="font-ceremonial text-[11px] uppercase tracking-[0.22em] text-gold">
+              Contract de sponsorizare
+            </p>
             <h1 className="mt-2 font-display text-3xl leading-tight sm:text-4xl !text-cream">
               Nr. {c.nr} <span className="text-cream/70">din {formatData(c.createdAt)}</span>
             </h1>
             <p className="mt-2 text-cream/85">
-              {c.denumire} · <strong>{c.suma.toLocaleString('ro-RO')} lei</strong> · {Math.floor(c.suma / 2.9).toLocaleString('ro-RO')}{' '}
-              cărămizi
+              {c.denumire} · <strong>{c.suma.toLocaleString('ro-RO')} lei</strong> ·{' '}
+              {Math.floor(c.suma / 2.9).toLocaleString('ro-RO')} cărămizi
             </p>
             <span className="mt-4 inline-flex rounded-full bg-white/15 px-3 py-1 text-[12px] ring-1 ring-white/25">
               Status: {STATUS_LABEL[c.status] || c.status}
@@ -94,12 +94,13 @@ export default async function ContractFirmaPage(
                   <CopyButton value={IBAN} label="Copiază" />
                 </div>
                 <p className="mt-1 text-[12.5px] text-ink-muted">
-                  Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani · Detalii plată: „Sponsorizare contract nr. {c.nr}”
+                  Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani · Detalii plată: „Sponsorizare contract nr.{' '}
+                  {c.nr}”
                 </p>
               </div>
               <p className="mt-3 flex items-start gap-2 text-[13px] text-ink-muted">
-                <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-burgundy" /> Contabilul firmei depune formularele la ANAF,
-                potrivit legislației în vigoare.
+                <ClipboardCheck className="mt-0.5 h-4 w-4 shrink-0 text-burgundy" /> Contabilul firmei depune
+                formularele la ANAF, potrivit legislației în vigoare.
               </p>
             </div>
 
@@ -138,7 +139,10 @@ export default async function ContractFirmaPage(
           <div className="border-t border-gold/25 bg-cream/60 px-6 py-5 sm:px-8">
             <ol className="flex flex-col gap-3 text-sm sm:flex-row sm:items-center sm:gap-6">
               {['Contract generat', 'Contract semnat primit', 'Sponsorizare primită'].map((t, i) => (
-                <li key={t} className={`flex items-center gap-2 ${stepsDone[i] ? 'text-emerald-700' : 'text-ink-soft'}`}>
+                <li
+                  key={t}
+                  className={`flex items-center gap-2 ${stepsDone[i] ? 'text-emerald-700' : 'text-ink-soft'}`}
+                >
                   <CheckCircle2 className={`h-5 w-5 ${stepsDone[i] ? '' : 'opacity-30'}`} /> {t}
                 </li>
               ))}
@@ -147,8 +151,8 @@ export default async function ContractFirmaPage(
         </div>
 
         <p className="mt-8 text-center text-[14px] italic text-ink-muted">
-          „Fiecare cărămidă dăruită va purta în ea credința, dragostea și jertfa celui care a oferit-o.” — numele ctitorilor sunt
-          pomenite la Sfântul Altar.
+          „Fiecare cărămidă dăruită va purta în ea credința, dragostea și jertfa celui care a oferit-o.” — numele
+          ctitorilor sunt pomenite la Sfântul Altar.
         </p>
         <p className="mt-4 text-center">
           <Link href="/firme" className="text-sm text-burgundy underline underline-offset-4">

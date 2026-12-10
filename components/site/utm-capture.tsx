@@ -15,8 +15,7 @@ export function UtmCapture() {
       let src = (params.get('utm_source') || '').trim().toLowerCase();
       if (!src) {
         const ref = document.referrer || '';
-        if (/facebook\.com|fb\.com|fbclid/i.test(ref + window.location.search))
-          src = 'facebook';
+        if (/facebook\.com|fb\.com|fbclid/i.test(ref + window.location.search)) src = 'facebook';
         else if (/instagram\.com/i.test(ref)) src = 'instagram';
         else if (/google\./i.test(ref)) src = 'google';
       }

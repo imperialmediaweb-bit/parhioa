@@ -24,7 +24,7 @@ export function NewsletterForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim(), website }),
       });
-      const data = await res.json().catch(() => ({} as any));
+      const data: { error?: string } = await res.json().catch(() => ({}));
       if (!res.ok) {
         setError(data?.error || 'Nu am putut salva abonarea. Reîncercați.');
         return;
@@ -64,7 +64,9 @@ export function NewsletterForm() {
       <div className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
         <div className="relative flex-1">
           <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-cream/60" />
-          <label htmlFor="newsletter-email" className="sr-only">Adresă de email</label>
+          <label htmlFor="newsletter-email" className="sr-only">
+            Adresă de email
+          </label>
           <input
             id="newsletter-email"
             type="email"

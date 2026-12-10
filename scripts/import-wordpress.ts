@@ -2,6 +2,48 @@ import 'dotenv/config';
 import axios, { AxiosInstance } from 'axios';
 import { PrismaClient } from '@prisma/client';
 import { v2 as cloudinary } from 'cloudinary';
+import { errorMessage } from '../lib/errors';
+
+type Rendered = { rendered?: string };
+
+interface WpMedia {
+  id: number;
+  slug: string;
+  source_url: string;
+  mime_type?: string;
+  alt_text?: string;
+  caption?: Rendered;
+  media_details?: { width?: number; height?: number };
+}
+
+interface WpTerm {
+  id: number;
+  name: string;
+  slug: string;
+  description?: string;
+  parent?: number;
+}
+
+interface WpContent {
+  id: number;
+  slug: string;
+  status: string;
+  date: string;
+  title?: Rendered;
+  excerpt?: Rendered;
+  content?: Rendered;
+  featured_media?: number;
+}
+
+interface WpPage extends WpContent {
+  parent?: number;
+  menu_order?: number;
+}
+
+interface WpPost extends WpContent {
+  categories?: number[];
+  tags?: number[];
+}
 
 const prisma = new PrismaClient();
 
@@ -37,8 +79,8 @@ async function fetchAll<T>(endpoint: string, perPage = 100): Promise<T[]> {
       const totalPages = Number(headers['x-wp-totalpages'] || 1);
       if (page >= totalPages) break;
       page++;
-    } catch (err: any) {
-      if (err.response?.status === 400 && page > 1) break;
+    } catch (err) {
+      if (axios.isAxiosError(err) && err.response?.status === 400 && page > 1) break;
       throw err;
     }
   }
@@ -57,7 +99,7 @@ async function uploadToCloudinary(url: string, wpId: number): Promise<{ url: str
 
 async function importMedia() {
   console.log('Importing media...');
-  const items = await fetchAll<any>('/media');
+  const items = await fetchAll<WpMedia>('/media');
   console.log(`  found ${items.length} media items`);
 
   for (const m of items) {
@@ -71,8 +113,8 @@ async function importMedia() {
         const uploaded = await uploadToCloudinary(m.source_url, m.id);
         cloudUrl = uploaded.url;
         publicId = uploaded.publicId;
-      } catch (err: any) {
-        console.warn(`  upload failed for ${m.source_url}: ${err.message}`);
+      } catch (err) {
+        console.warn(`  upload failed for ${m.source_url}: ${errorMessage(err)}`);
       }
     }
 
@@ -103,7 +145,7 @@ async function importMedia() {
 
 async function importCategories() {
   console.log('Importing categories...');
-  const items = await fetchAll<any>('/categories');
+  const items = await fetchAll<WpTerm>('/categories');
   for (const c of items) {
     await prisma.category.upsert({
       where: { wpId: c.id },
@@ -122,7 +164,7 @@ async function importCategories() {
 
 async function importTags() {
   console.log('Importing tags...');
-  const items = await fetchAll<any>('/tags');
+  const items = await fetchAll<WpTerm>('/tags');
   for (const t of items) {
     await prisma.tag.upsert({
       where: { wpId: t.id },
@@ -135,11 +177,9 @@ async function importTags() {
 
 async function importPages() {
   console.log('Importing pages...');
-  const items = await fetchAll<any>('/pages');
+  const items = await fetchAll<WpPage>('/pages');
   for (const p of items) {
-    const featured = p.featured_media
-      ? await prisma.media.findUnique({ where: { wpId: p.featured_media } })
-      : null;
+    const featured = p.featured_media ? await prisma.media.findUnique({ where: { wpId: p.featured_media } }) : null;
 
     const content = await rewriteImages(p.content?.rendered || '');
 
@@ -171,7 +211,7 @@ async function importPages() {
 
 async function importPosts() {
   console.log('Importing posts...');
-  const items = await fetchAll<any>('/posts');
+  const items = await fetchAll<WpPost>('/posts');
   for (const post of items) {
     const featured = post.featured_media
       ? await prisma.media.findUnique({ where: { wpId: post.featured_media } })
@@ -239,10 +279,7 @@ async function rewriteImages(html: string): Promise<string> {
     if (lastDot > 0) {
       const base = m.wpUrl.slice(0, lastDot);
       const ext = m.wpUrl.slice(lastDot);
-      const sizeRegex = new RegExp(
-        `${escapeRegex(base)}-\\d+x\\d+${escapeRegex(ext)}`,
-        'g',
-      );
+      const sizeRegex = new RegExp(`${escapeRegex(base)}-\\d+x\\d+${escapeRegex(ext)}`, 'g');
       out = out.replace(sizeRegex, m.url);
     }
   }
@@ -254,7 +291,10 @@ function escapeRegex(s: string) {
 }
 
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  return html
+    .replace(/<[^>]*>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 function decodeHtml(s: string): string {

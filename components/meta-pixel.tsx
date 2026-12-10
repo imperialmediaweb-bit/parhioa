@@ -45,7 +45,12 @@ export function PixelDonatie({ valoare, id }: { valoare: number | null; id?: str
     const t = setInterval(() => {
       incercari++;
       if (window.fbq) {
-        window.fbq('track', 'Donate', { value: valoare ?? 0, currency: 'RON' }, id ? { eventID: `don_${id}` } : undefined);
+        window.fbq(
+          'track',
+          'Donate',
+          { value: valoare ?? 0, currency: 'RON' },
+          id ? { eventID: `don_${id}` } : undefined,
+        );
         clearInterval(t);
       } else if (incercari > 20) clearInterval(t);
     }, 300);

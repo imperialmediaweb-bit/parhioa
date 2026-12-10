@@ -1,94 +1,70 @@
-# Parhioa — Parohia Sf. Cuvioasă Teodora de la Sihla
+# Parohia „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani
 
-Migrare WordPress → **Next.js 14 (App Router) + TypeScript** cu design premium:
-- **shadcn/ui** (Button, Card, Badge) — componente accesibile
-- **Magic UI** (BorderBeam, ShimmerButton, AnimatedGradientText, NumberTicker, FadeIn)
-- **Framer Motion** pentru animații
-- **Fonts**: Cinzel (titluri — feel bizantin/lapidar), Cormorant Garamond (serif clasic ortodox), Inter (UI)
-- **Tailwind CSS** cu paleta brandului (navy + coral + cream + gold)
-- **Prisma + PostgreSQL** pentru date
-- **Cloudinary** pentru poze
+Site-ul parohiei: program de slujbe, anunțuri, Sfintele Taine, donații pentru zidirea bisericii,
+contracte de sponsorizare pentru firme și aplicație instalabilă (PWA) cu notificări.
 
-**Un singur serviciu** pe Railway: Next.js servește totul (frontend + SSR + API), import script separat.
+Producție: <https://parohiasfteodoradelasihla.ro>
 
-## Setup local
+## Stack
+
+| Zonă        | Tehnologie                                                         |
+| ----------- | ------------------------------------------------------------------ |
+| Framework   | Next.js 15 (App Router, React Server Components), React 19, TS 5   |
+| Date        | PostgreSQL + Prisma                                                |
+| Stil        | Tailwind CSS, Framer Motion, React Three Fiber (macheta 3D)        |
+| Media       | Cloudflare R2, Cloudinary                                          |
+| Plăți       | Stripe (card, recurent) + transfer bancar                          |
+| E-mail      | Resend                                                             |
+| Notificări  | Web Push (VAPID) + service worker                                  |
+| Găzduire    | Railway (Node 22, Nixpacks), Cloudflare în față                    |
+
+## Pornire locală
 
 ```bash
+nvm use               # Node 22
 npm install
-cp .env.example .env
-# completează:
-#   DATABASE_URL=postgresql://...
-#   CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET
-#   WORDPRESS_API_URL=https://www.parohiasfteodoradelasihla.ro/wp-json/wp/v2
-npx prisma migrate dev --name init
+cp .env.example .env  # completează valorile
+npx prisma migrate dev
 npm run dev
 ```
 
-Deschizi `http://localhost:3000`.
+## Comenzi
 
-## Import din WordPress
+| Comandă                | Ce face                                     |
+| ---------------------- | ------------------------------------------- |
+| `npm run dev`          | server de dezvoltare                        |
+| `npm run build`        | Prisma generate + build de producție        |
+| `npm run lint`         | ESLint (config `next/core-web-vitals` + TS) |
+| `npm run typecheck`    | `tsc --noEmit`                              |
+| `npm run format:check` | Prettier                                    |
+| `npm run import:wp`    | import unic din vechiul WordPress           |
 
-```bash
-npm run import:wp
-```
-
-Scriptul:
-1. Descarcă toate pozele din WP, le urcă pe Cloudinary (sub `parhioa/wp-<id>`)
-2. Importă pagini, postări, categorii, tag-uri în Postgres
-3. Rescrie URL-urile imaginilor din conținut → Cloudinary
-4. E idempotent
-
-## Rute
-
-- `/` — pagina principală cu hero, secțiuni, articole, CTA donații
-- `/[slug]` — orice pagină din WordPress
-- `/blog` — listă noutăți
-- `/blog/[slug]` — articol
-
-## Deploy Railway
-
-1. New Project → Deploy from GitHub repo
-2. Adaugi **PostgreSQL** plugin
-3. **Variables**:
-   - `DATABASE_URL` (auto din plugin)
-   - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
-   - `WORDPRESS_API_URL`
-   - `NODE_ENV=production`
-4. Build & deploy → `railway.json` rulează `prisma migrate deploy && next start`
-5. Import inițial:
-   ```bash
-   railway run npm run import:wp
-   ```
+Build-ul de producție eșuează la orice eroare de tipuri sau de lint.
 
 ## Structură
 
 ```
-app/                       # Next.js App Router
-  layout.tsx               # root layout (fonts + header + footer)
-  page.tsx                 # home (hero + secțiuni + posts + CTA)
-  [slug]/page.tsx          # pagini WP dinamice
-  blog/page.tsx, blog/[slug]/page.tsx
-  globals.css              # tailwind + tipografie WP-content
-components/
-  ui/                      # shadcn-style: button, card, badge
-  magicui/                 # border-beam, shimmer-button, gradient-text, number-ticker, fade-in
-  site/                    # logo, header, footer, hero, post-card, eyebrow
-lib/
-  prisma.ts                # client Prisma singleton
-  utils.ts                 # cn() + formatDateRo()
-prisma/schema.prisma       # modele DB (Page, Post, Media, Category, Tag, Menu)
-scripts/import-wordpress.ts
+app/                 rute (pagini publice, /admin, /api)
+components/          UI: site/, taine/, firme/, ui/, magicui/
+lib/                 logică de domeniu, acces la date, integrări
+middleware.ts        Content-Security-Policy cu nonce per cerere
+prisma/              schema și migrări
+public/              fișiere statice, service worker, manifest
+scripts/             scripturi de migrare rulate manual
+types/               declarații pentru API-uri de browser
 ```
 
-## Palette & fonturi
+## Securitate
 
-```
-Navy   #1a2942  (titluri, header)
-Coral  #c4513f  (accent, butoane, link-uri)
-Cream  #faf6ef  (fundaluri secundare)
-Gold   #c8a87a  (accent secundar)
+- **Headere**: CSP strictă cu nonce și `strict-dynamic`, HSTS (2 ani), `X-Frame-Options: DENY`,
+  `nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP. `X-Powered-By` dezactivat.
+- **Admin**: cookie de sesiune `__Host-`, `HttpOnly`, `Secure`, `SameSite=Strict`, semnat HMAC-SHA256
+  și cu expirare la 12 ore; comparații în timp constant; limită de încercări la autentificare.
+- **API public**: limitare de rată per IP, validare și sanitizare a intrărilor, câmp-capcană pentru roboți.
+- **Încărcări**: tipul fișierului se stabilește după semnătura binară, nu după extensie sau MIME-ul declarat.
+- **Push**: sunt acceptate doar endpoint-urile serviciilor oficiale (FCM, Mozilla, Apple, Windows).
+- **Plăți**: webhook-urile Stripe sunt verificate prin semnătură.
+- **Dependențe**: `npm audit --omit=dev` fără vulnerabilități.
+- Raportarea problemelor de securitate: [`/.well-known/security.txt`](public/.well-known/security.txt).
 
-Cinzel             — display, „piatră săpată", titluri mari
-Cormorant Garamond — body serif clasic, italic accent
-Inter              — UI, butoane, navigație
-```
+Secretele se țin doar în variabilele de mediu ale Railway; `.env` nu se versionează.

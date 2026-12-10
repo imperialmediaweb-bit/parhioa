@@ -13,7 +13,7 @@ function isApp(): boolean {
   if (typeof window === 'undefined') return false;
   return (
     window.matchMedia?.('(display-mode: standalone)').matches ||
-    (window.navigator as any).standalone === true ||
+    window.navigator.standalone === true ||
     new URLSearchParams(window.location.search).get('source') === 'pwa'
   );
 }
@@ -30,7 +30,7 @@ function ping() {
   try {
     let id = localStorage.getItem('app-device-id');
     if (!id) {
-      id = (crypto as any).randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      id = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       localStorage.setItem('app-device-id', id!);
     }
     const today = new Date().toDateString();
@@ -80,13 +80,20 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
   return (
     <section className="relative isolate overflow-hidden px-4 pb-7 pt-6 text-cream">
       {/* fundal: biserica, întunecată ușor, peste care stau plăcile de sticlă */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/firme/render-biserica.jpg" alt="" aria-hidden className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover blur-[2px]" />
+      <img
+        src="/firme/render-biserica.jpg"
+        alt=""
+        aria-hidden
+        className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover blur-[2px]"
+      />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1f0906]/70 via-[#2a0b08]/55 to-[#2a0b08]/85" />
       <div className="mx-auto max-w-xl">
         {next && (
           <div className="relative overflow-hidden rounded-[28px] border border-white/25 bg-white/10 p-5 text-center shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl">
-            <span aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/80 to-transparent" />
+            <span
+              aria-hidden
+              className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-gold/80 to-transparent"
+            />
             <p className="font-ceremonial text-[11px] uppercase tracking-[0.24em] text-gold">Următoarea slujbă</p>
             <p className="mt-2 font-display text-3xl leading-tight !text-cream">{next.name}</p>
             <p className="mt-1 text-lg text-cream/90">
@@ -129,8 +136,12 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
               >
                 <BellRing className="h-6 w-6 shrink-0 text-gold" />
                 <span>
-                  <span className="block text-[15px] font-semibold text-cream">{busy ? 'Un moment…' : 'Pornește notificările'}</span>
-                  <span className="block text-[13px] text-cream/80">Apăsați aici, apoi „Permite”. Vă anunțăm înainte de slujbe.</span>
+                  <span className="block text-[15px] font-semibold text-cream">
+                    {busy ? 'Un moment…' : 'Pornește notificările'}
+                  </span>
+                  <span className="block text-[13px] text-cream/80">
+                    Apăsați aici, apoi „Permite”. Vă anunțăm înainte de slujbe.
+                  </span>
                 </span>
               </button>
             ) : (
@@ -147,10 +158,14 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
           className="mt-3 flex items-center justify-between gap-3 rounded-2xl border border-gold/40 bg-white/10 px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl transition active:scale-[0.98]"
         >
           <span className="text-left">
-            <span className="block font-ceremonial text-[11px] uppercase tracking-[0.2em] text-gold">Sfintele Taine</span>
+            <span className="block font-ceremonial text-[11px] uppercase tracking-[0.2em] text-gold">
+              Sfintele Taine
+            </span>
             <span className="block text-[15px] text-cream">Botez, cununie, spovedanie, Maslu, parastas</span>
           </span>
-          <span aria-hidden className="text-2xl text-gold">›</span>
+          <span aria-hidden className="text-2xl text-gold">
+            ›
+          </span>
         </Link>
 
         <div className="mt-3 grid grid-cols-3 gap-2.5">
@@ -165,7 +180,12 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
             const cls =
               'flex min-h-[84px] flex-col items-center justify-center rounded-2xl border border-white/20 bg-white/10 p-2 text-center shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_12px_30px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl transition active:scale-95 active:bg-white/20';
             return ext || b.href.startsWith('tel:') ? (
-              <a key={b.label} href={b.href} className={cls} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+              <a
+                key={b.label}
+                href={b.href}
+                className={cls}
+                {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
                 {inner}
               </a>
             ) : (

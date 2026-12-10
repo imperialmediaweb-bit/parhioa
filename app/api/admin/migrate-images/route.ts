@@ -18,7 +18,7 @@ const FOLDER = 'parhioa';
 async function checkCloudinaryExists(publicId: string): Promise<string | null> {
   try {
     const res = await cloudinary.api.resource(publicId, { resource_type: 'image' });
-    return (res as any).secure_url as string;
+    return res.secure_url as string;
   } catch {
     return null;
   }
@@ -72,11 +72,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
 
-  if (
-    !process.env.CLOUDINARY_CLOUD_NAME ||
-    !process.env.CLOUDINARY_API_KEY ||
-    !process.env.CLOUDINARY_API_SECRET
-  ) {
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
     return NextResponse.json(
       { error: 'Lipsesc credențialele Cloudinary (CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET)' },
       { status: 500 },

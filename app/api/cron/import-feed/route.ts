@@ -8,6 +8,7 @@ import { rewriteAsArticle } from '@/lib/ai-rewriter';
 import { uploadRemoteImage } from '@/lib/image-upload';
 import { isAdminKeyValid } from '@/lib/admin-auth';
 import { notifyNewPosts } from '@/lib/push';
+import { errorMessage } from '@/lib/errors';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -153,16 +154,16 @@ async function runImport(maxAgeHours: number = 24) {
       imported++;
       newPosts.push({ title: rewritten.title, slug });
       log.push(`✅ ${rewritten.title.slice(0, 60)}`);
-    } catch (err: any) {
+    } catch (err) {
       failed++;
-      log.push(`❌ ${item.title.slice(0, 40)}: ${(err?.message || '').slice(0, 60)}`);
+      log.push(`❌ ${item.title.slice(0, 40)}: ${(errorMessage(err) || '').slice(0, 60)}`);
     }
   }
 
   // Push a notification to subscribers for the newly published posts.
   await notifyNewPosts(newPosts);
 
-  console.log(
+  console.info(
     `[cron import-feed] total=${items.length} recent=${recent.length} imported=${imported} skipped=${skipped} failed=${failed}`,
   );
 
@@ -183,15 +184,8 @@ export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 401 });
   }
-  if (
-    !process.env.CLOUDINARY_CLOUD_NAME ||
-    !process.env.CLOUDINARY_API_KEY ||
-    !process.env.CLOUDINARY_API_SECRET
-  ) {
-    return NextResponse.json(
-      { error: 'Lipsesc credențialele Cloudinary' },
-      { status: 500 },
-    );
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+    return NextResponse.json({ error: 'Lipsesc credențialele Cloudinary' }, { status: 500 });
   }
   const hoursParam = Number(req.nextUrl.searchParams.get('hours'));
   const maxAgeHours = Number.isFinite(hoursParam) && hoursParam > 0 ? hoursParam : 24;

@@ -6,6 +6,7 @@ import { sendThankYouEmail } from '@/lib/email';
 import { findCampaign } from '@/lib/campaigns';
 import { clientIp, rateLimitMulti } from '@/lib/rate-limit';
 import { sanitizeShortText } from '@/lib/sanitize';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -42,9 +43,7 @@ function originAllowed(req: NextRequest): boolean {
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname;
-    return ALLOWED_HOST_HINTS.some((h) =>
-      h.startsWith('.') ? host.endsWith(h) : host === h,
-    );
+    return ALLOWED_HOST_HINTS.some((h) => (h.startsWith('.') ? host.endsWith(h) : host === h));
   } catch {
     return false;
   }
@@ -56,10 +55,7 @@ export async function POST(req: NextRequest) {
   try {
     // 1. Origin / Referer check
     if (!originAllowed(req)) {
-      return NextResponse.json(
-        { error: 'Cerere respinsă (origine invalidă).' },
-        { status: 403 },
-      );
+      return NextResponse.json({ error: 'Cerere respinsă (origine invalidă).' }, { status: 403 });
     }
 
     // 2. IP-based rate limit BEFORE parsing JSON so even malformed
@@ -72,33 +68,30 @@ export async function POST(req: NextRequest) {
     if (!ipLimit.ok) {
       return NextResponse.json(
         {
-          error:
-            'Prea multe încercări într-un timp scurt. Vă rugăm reveniți peste câteva minute.',
+          error: 'Prea multe încercări într-un timp scurt. Vă rugăm reveniți peste câteva minute.',
         },
         { status: 429, headers: { 'Retry-After': String(Math.ceil(ipLimit.retryAfterMs / 1000)) } },
       );
     }
 
-    const body = await req.json().catch(() => ({} as any));
+    const body = await readJsonBody(req);
 
     // 3. Input validation + sanitization
     const amountNum = Number(body.amount);
     if (!Number.isFinite(amountNum) || amountNum < 5 || amountNum > 100_000) {
-      return NextResponse.json(
-        { error: 'Suma trebuie să fie între 5 și 100.000 RON.' },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: 'Suma trebuie să fie între 5 și 100.000 RON.' }, { status: 400 });
     }
     const amount = Math.round(amountNum);
 
-    const campaignSlug = sanitizeShortText(String(body.campaign || ''), 80) ||
-      'zidirea-bisericii';
+    const campaignSlug = sanitizeShortText(String(body.campaign || ''), 80) || 'zidirea-bisericii';
     // Reject obviously made-up campaign slugs early.
     if (!findCampaign(campaignSlug)) {
       return NextResponse.json({ error: 'Campanie inexistentă.' }, { status: 400 });
     }
 
-    const donorEmail = String(body.donorEmail || '').trim().toLowerCase();
+    const donorEmail = String(body.donorEmail || '')
+      .trim()
+      .toLowerCase();
     if (!EMAIL_RE.test(donorEmail) || donorEmail.length > 120) {
       return NextResponse.json(
         { error: 'Email invalid. Avem nevoie de o adresă validă pentru confirmare.' },
@@ -109,15 +102,14 @@ export async function POST(req: NextRequest) {
     const donorName = sanitizeShortText(String(body.donorName || ''), 80) || null;
     const donorPhoneRaw = String(body.donorPhone || '').trim();
     // Allow only digits, spaces, + and dashes; cap at 20 chars.
-    const donorPhone = donorPhoneRaw
-      ? donorPhoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 20) || null
-      : null;
+    const donorPhone = donorPhoneRaw ? donorPhoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 20) || null : null;
     const isPublic = body.isPublic !== false;
     const pomenireVii = sanitizeShortText(String(body.pomenireVii || ''), 300) || null;
     const pomenireAdormiti = sanitizeShortText(String(body.pomenireAdormiti || ''), 300) || null;
     const source =
-      (sanitizeShortText(String(body.source || ''), 40) ||
-        (req.cookies.get('_fbc')?.value ? 'facebook-ads' : '')).toLowerCase() || null;
+      (
+        sanitizeShortText(String(body.source || ''), 40) || (req.cookies.get('_fbc')?.value ? 'facebook-ads' : '')
+      ).toLowerCase() || null;
 
     // 4. Per-email rate limit (stops attackers iterating different emails
     //    through the same IP, and spammers using one harvested email).
@@ -198,11 +190,8 @@ export async function POST(req: NextRequest) {
     }).catch((err) => console.error('[bank-pledge] thank-you send failed', err));
 
     return NextResponse.json({ ok: true });
-  } catch (err: any) {
+  } catch (err) {
     console.error('[bank-pledge] failed:', err);
-    return NextResponse.json(
-      { error: 'A apărut o eroare. Vă rugăm să încercați din nou.' },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: 'A apărut o eroare. Vă rugăm să încercați din nou.' }, { status: 500 });
   }
 }

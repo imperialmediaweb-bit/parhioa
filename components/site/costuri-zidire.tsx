@@ -46,7 +46,7 @@ export function CosturiZidire() {
         </div>
 
         <p className="text-center text-sm italic text-burgundy/80 mt-5">
-          „Casa Mea, casă de rugăciune se va chema." (Isaia 56, 7)
+          „Casa Mea, casă de rugăciune se va chema.” (Isaia 56, 7)
         </p>
         <p className="text-center text-xs text-ink-soft mt-1">
           O cărămidă pusă azi rămâne rugăciunea ta înaintea lui Dumnezeu.

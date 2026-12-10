@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import sitemap from '@/app/sitemap';
 import { SITE_URL } from '@/lib/site';
 import { submitToIndexNow } from '@/lib/indexnow';
+import { errorMessage } from '@/lib/errors';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,8 +40,8 @@ export async function GET(req: NextRequest) {
     const urlList = await collectUrls(req);
     const result = await submitToIndexNow(urlList);
     return NextResponse.json({ ...result, urls: urlList });
-  } catch (err: any) {
-    return NextResponse.json({ error: err?.message || 'IndexNow failed' }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: errorMessage(err) || 'IndexNow failed' }, { status: 500 });
   }
 }
 

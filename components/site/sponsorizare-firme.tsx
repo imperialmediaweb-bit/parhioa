@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Building2, FileText, Landmark, ClipboardCheck, Phone, Mail } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { FadeIn } from '@/components/magicui/fade-in';
@@ -40,10 +41,10 @@ export function SponsorizareFirme() {
             </h2>
             <p className="text-ink-muted mt-3 max-w-2xl mx-auto leading-relaxed">
               Societățile comerciale plătitoare de impozit pe profit pot direcționa până la{' '}
-              <strong className="text-ink">20% din impozitul pe profit</strong> pentru sprijinirea
-              lucrărilor bisericești, în limitele și condițiile prevăzute de lege. În limitele
-              facilităților fiscale, sprijinul nu este o cheltuială în plus pentru firmă, ci o parte
-              din impozitul datorat statului, transformată în dar pentru biserică.
+              <strong className="text-ink">20% din impozitul pe profit</strong> pentru sprijinirea lucrărilor
+              bisericești, în limitele și condițiile prevăzute de lege. În limitele facilităților fiscale, sprijinul nu
+              este o cheltuială în plus pentru firmă, ci o parte din impozitul datorat statului, transformată în dar
+              pentru biserică.
             </p>
           </div>
         </FadeIn>
@@ -74,12 +75,12 @@ export function SponsorizareFirme() {
               </div>
               <div className="flex flex-wrap gap-2">
                 <CopyButton value={IBAN} label="Copiază IBAN" />
-                <a
+                <Link
                   href="/firme#contract"
                   className="inline-flex items-center gap-2 rounded-full bg-burgundy px-5 py-2.5 text-sm font-semibold text-cream hover:bg-burgundy-dark transition-colors"
                 >
                   <Building2 className="h-4 w-4" /> Contractul completat automat (CUI)
-                </a>
+                </Link>
                 <a
                   href="/firme/contract.pdf"
                   className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-sm font-semibold text-navy hover:bg-white transition-colors"
@@ -99,7 +100,10 @@ export function SponsorizareFirme() {
               <a href="tel:+40754857903" className="inline-flex items-center gap-1.5 hover:text-burgundy">
                 <Phone className="h-4 w-4 text-burgundy" /> 0754 857 903
               </a>
-              <a href="mailto:parohiasfantateodora@gmail.com" className="inline-flex items-center gap-1.5 hover:text-burgundy break-all">
+              <a
+                href="mailto:parohiasfantateodora@gmail.com"
+                className="inline-flex items-center gap-1.5 hover:text-burgundy break-all"
+              >
                 <Mail className="h-4 w-4 text-burgundy" /> parohiasfantateodora@gmail.com
               </a>
             </div>

@@ -9,11 +9,7 @@ import { AnnounceComposer } from './composer';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Admin · Anunțuri' };
 
-export default async function AnunturiPage(
-  props: {
-    searchParams: Promise<{ key?: string }>;
-  }
-) {
+export default async function AnunturiPage(props: { searchParams: Promise<{ key?: string }> }) {
   const searchParams = await props.searchParams;
   const provided = searchParams.key;
   if (!(await isAdminAuthorized(provided))) {
@@ -35,9 +31,7 @@ export default async function AnunturiPage(
 
       <div className="flex items-center gap-2 mb-5">
         <BellRing className="h-6 w-6 text-burgundy" />
-        <h1 className="font-display text-2xl sm:text-3xl text-burgundy">
-          Anunțuri către telefoane
-        </h1>
+        <h1 className="font-display text-2xl sm:text-3xl text-burgundy">Anunțuri către telefoane</h1>
       </div>
 
       {!configured ? (
@@ -50,9 +44,8 @@ export default async function AnunturiPage(
 
       <div className="mt-6 rounded-2xl border border-border bg-cream-card p-4 text-xs text-ink-soft leading-relaxed">
         <p className="font-medium text-burgundy mb-1">Cum ajung anunțurile la oameni</p>
-        Oamenii deschid site-ul pe telefon, apasă „Instalează + anunțuri” și acceptă
-        notificările. De atunci, primesc pe telefon ce trimiți de aici. Pe iPhone
-        trebuie întâi instalată aplicația pe ecranul principal.
+        Oamenii deschid site-ul pe telefon, apasă „Instalează + anunțuri” și acceptă notificările. De atunci, primesc pe
+        telefon ce trimiți de aici. Pe iPhone trebuie întâi instalată aplicația pe ecranul principal.
       </div>
     </div>
   );

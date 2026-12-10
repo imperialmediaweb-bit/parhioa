@@ -17,6 +17,7 @@ import {
   HorizontalPositionRelativeFrom,
   VerticalPositionRelativeFrom,
   TextWrappingType,
+  HeightRule,
 } from 'docx';
 import { readFileSync } from 'fs';
 import path from 'path';
@@ -28,18 +29,26 @@ import { formatData, formatLei, adresaFirma, type ContractData } from './contrac
  * bisericești încorporate, chenar auriu dublu pe pagină, brâu cu romburi.
  */
 
-const LOGO_URL =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const LOGO_URL = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 const BURG = '661712';
 const GOLD = 'B8914F';
 const INK = '2A1C17';
 // Georgia există pe orice Windows/Mac — Word-ul arată la fel peste tot.
 const BODY = 'Georgia';
 const HEAD = 'Georgia';
-const DOTS = '..............................';
 
-const t = (text: string, o: Partial<{ bold: boolean; italics: boolean; color: string; size: number; font: string }> = {}) =>
-  new TextRun({ text, font: o.font || BODY, size: o.size ?? 22, bold: o.bold, italics: o.italics, color: o.color || INK });
+const t = (
+  text: string,
+  o: Partial<{ bold: boolean; italics: boolean; color: string; size: number; font: string }> = {},
+) =>
+  new TextRun({
+    text,
+    font: o.font || BODY,
+    size: o.size ?? 22,
+    bold: o.bold,
+    italics: o.italics,
+    color: o.color || INK,
+  });
 
 /** Valoare completată: îngroșată, burgundy, subliniată; lipsă → linie punctată. */
 /**
@@ -51,10 +60,25 @@ const v = (text: string, n = 30, label?: string) =>
   text.trim()
     ? new TextRun({ text: text.trim(), font: BODY, size: 22, bold: true, color: BURG, underline: { color: GOLD } })
     : label
-      ? new TextRun({ text: `[${label}]`, font: BODY, size: 22, color: '8A6A3A', shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'F6EBCF' } })
+      ? new TextRun({
+          text: `[${label}]`,
+          font: BODY,
+          size: 22,
+          color: '8A6A3A',
+          shading: { type: ShadingType.CLEAR, color: 'auto', fill: 'F6EBCF' },
+        })
       : new TextRun({ text: '.'.repeat(n), font: BODY, size: 22, color: INK });
 
-const para = (children: TextRun[], o: { indent?: number; first?: number; after?: number; line?: number; align?: (typeof AlignmentType)[keyof typeof AlignmentType] } = {}) =>
+const para = (
+  children: TextRun[],
+  o: {
+    indent?: number;
+    first?: number;
+    after?: number;
+    line?: number;
+    align?: (typeof AlignmentType)[keyof typeof AlignmentType];
+  } = {},
+) =>
   new Paragraph({
     children,
     alignment: o.align ?? ((o.line ?? 276) > 300 ? AlignmentType.LEFT : AlignmentType.JUSTIFIED),
@@ -82,7 +106,14 @@ const sectionTitle = (text: string) =>
 const brau = (n = 15) => {
   const runs: TextRun[] = [];
   for (let i = 0; i < n; i++) {
-    runs.push(new TextRun({ text: i % 2 === 0 ? '◆' : '◇', color: i % 2 === 0 ? BURG : GOLD, size: 18, font: 'Segoe UI Symbol' }));
+    runs.push(
+      new TextRun({
+        text: i % 2 === 0 ? '◆' : '◇',
+        color: i % 2 === 0 ? BURG : GOLD,
+        size: 18,
+        font: 'Segoe UI Symbol',
+      }),
+    );
     if (i < n - 1) runs.push(new TextRun({ text: ' ', size: 18 }));
   }
   return new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 60, after: 160 }, children: runs });
@@ -118,8 +149,21 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
   header.push(
     center([t('PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA” – BOTOȘANI', { font: HEAD, size: 18, color: BURG })], 40),
     center([new TextRun({ text: '———  ◆  ———', color: GOLD, size: 18, font: 'Segoe UI Symbol' })], 40),
-    center([new TextRun({ text: 'CONTRACT DE SPONSORIZARE', font: HEAD, size: 38, color: BURG, characterSpacing: 60 })], 20),
-    center(d.gol ? [t('Nr. ', { italics: true, size: 26 }), v('', 0, 'nr.'), t(' din ', { italics: true, size: 26 }), v('', 0, 'data')] : [t(`Nr. ${d.nr} din ${dataStr}`, { italics: true, size: 26 })], 0),
+    center(
+      [new TextRun({ text: 'CONTRACT DE SPONSORIZARE', font: HEAD, size: 38, color: BURG, characterSpacing: 60 })],
+      20,
+    ),
+    center(
+      d.gol
+        ? [
+            t('Nr. ', { italics: true, size: 26 }),
+            v('', 0, 'nr.'),
+            t(' din ', { italics: true, size: 26 }),
+            v('', 0, 'data'),
+          ]
+        : [t(`Nr. ${d.nr} din ${dataStr}`, { italics: true, size: 26 })],
+      0,
+    ),
     brau(19),
   );
 
@@ -141,7 +185,12 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
             children: [
               center([t('SPONSOR,', { font: HEAD, size: 24, color: BURG })]),
               center([v(F.denumire, 44, 'denumirea firmei')], 60),
-              center(F.reprezentant ? [t(`prin ${F.reprezentant}`, { size: 21 })] : [t('prin ', { size: 21 }), v('', 0, 'reprezentant')], 200),
+              center(
+                F.reprezentant
+                  ? [t(`prin ${F.reprezentant}`, { size: 21 })]
+                  : [t('prin ', { size: 21 }), v('', 0, 'reprezentant')],
+                200,
+              ),
             ],
           }),
           new TableCell({
@@ -156,7 +205,7 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
       }),
       new TableRow({
         cantSplit: true,
-        height: { value: 1450, rule: 'atLeast' as any },
+        height: { value: 1450, rule: HeightRule.ATLEAST },
         children: [0, 1].map(
           () =>
             new TableCell({
@@ -212,17 +261,32 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
       { indent: 200, line: L },
     ),
     sectionTitle('II. OBIECTUL CONTRACTULUI:'),
-    dropPara('P', [
-      t('rezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de '),
-      v(suma, 40, 'suma în lei'),
-      t(
-        ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
-      ),
-    ], L),
+    dropPara(
+      'P',
+      [
+        t(
+          'rezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de ',
+        ),
+        v(suma, 40, 'suma în lei'),
+        t(
+          ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
+        ),
+      ],
+      L,
+    ),
     sectionTitle('III. DURATA CONTRACTULUI:'),
-    dropPara('P', [t('rezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.')]),
+    dropPara('P', [
+      t('rezentul contract se încheie pe o durată de 30 de zile, începând cu data semnării celor în drept.'),
+    ]),
     sectionTitle('IV. OBLIGAȚIILE PĂRȚILOR:'),
-    para([t('a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de '), v(suma, 22, 'suma în lei'), t('.')], { indent: 200, line: L }),
+    para(
+      [
+        t('a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de '),
+        v(suma, 22, 'suma în lei'),
+        t('.'),
+      ],
+      { indent: 200, line: L },
+    ),
     para(
       [
         t(
@@ -264,11 +328,15 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
       ],
       { indent: 200 },
     ),
-    dropPara('P', [
-      t('rezentul contract de sponsorizare a fost încheiat astăzi, '),
-      v(dataStr, 34, 'data'),
-      t(', în două exemplare, câte unul pentru fiecare parte.'),
-    ], L),
+    dropPara(
+      'P',
+      [
+        t('rezentul contract de sponsorizare a fost încheiat astăzi, '),
+        v(dataStr, 34, 'data'),
+        t(', în două exemplare, câte unul pentru fiecare parte.'),
+      ],
+      L,
+    ),
     brau(25),
     signTable,
   ];
@@ -315,7 +383,12 @@ export async function buildSponsorshipContractDocx(d: ContractData): Promise<Buf
               new Paragraph({
                 alignment: AlignmentType.CENTER,
                 children: [
-                  new TextRun({ children: ['Pagina ', PageNumber.CURRENT, ' din ', PageNumber.TOTAL_PAGES], font: HEAD, size: 17, color: GOLD }),
+                  new TextRun({
+                    children: ['Pagina ', PageNumber.CURRENT, ' din ', PageNumber.TOTAL_PAGES],
+                    font: HEAD,
+                    size: 17,
+                    color: GOLD,
+                  }),
                 ],
               }),
             ],

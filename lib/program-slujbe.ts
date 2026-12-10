@@ -4,7 +4,11 @@
  */
 export type Service = { time: string; name: string; place?: string };
 
-const SPOVEDANIE: Service = { time: '16:00', name: 'Taina Sfintei Spovedanii', place: 'Casa de prăznuire din curtea Bisericii „Buna-Vestire”' };
+const SPOVEDANIE: Service = {
+  time: '16:00',
+  name: 'Taina Sfintei Spovedanii',
+  place: 'Casa de prăznuire din curtea Bisericii „Buna-Vestire”',
+};
 
 /** Programul săptămânal din decembrie, dat de părintele Cătălin (luni–miercuri: fără slujbe). */
 export const WEEK: { day: string; services: Service[] }[] = [
@@ -30,10 +34,19 @@ export const WEEK: { day: string; services: Service[] }[] = [
 export const LOC_SLUJBE = {
   nume: 'Biserica „Buna-Vestire”',
   adresa: 'Str. Primăverii nr. 20, Botoșani',
-  harta: 'https://www.google.com/maps/search/?api=1&query=Biserica+Buna-Vestire+Strada+Prim%C4%83verii+20+Boto%C8%99ani',
+  harta:
+    'https://www.google.com/maps/search/?api=1&query=Biserica+Buna-Vestire+Strada+Prim%C4%83verii+20+Boto%C8%99ani',
 };
 
-const DAY_INDEX: Record<string, number> = { Duminică: 0, Luni: 1, Marți: 2, Miercuri: 3, Joi: 4, Vineri: 5, Sâmbătă: 6 };
+const DAY_INDEX: Record<string, number> = {
+  Duminică: 0,
+  Luni: 1,
+  Marți: 2,
+  Miercuri: 3,
+  Joi: 4,
+  Vineri: 5,
+  Sâmbătă: 6,
+};
 
 /** Slujbă specială (privegheri, sărbători) adăugată de părinte în admin. */
 export type Special = { date: string; time: string; name: string; place?: string | null };
@@ -52,7 +65,11 @@ export function nowInRomania(now = new Date()) {
   }).formatToParts(now);
   const get = (t: string) => parts.find((p) => p.type === t)?.value || '';
   const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-  return { wd, minutes: Number(get('hour')) * 60 + Number(get('minute')), date: `${get('year')}-${get('month')}-${get('day')}` };
+  return {
+    wd,
+    minutes: Number(get('hour')) * 60 + Number(get('minute')),
+    date: `${get('year')}-${get('month')}-${get('day')}`,
+  };
 }
 
 /** Data (AAAA-LL-ZZ) de peste `add` zile, după calendarul României. */
@@ -81,8 +98,15 @@ export function slujbeleZilei(add: number, specials: Special[] = [], now = new D
   const { wd } = nowInRomania(now);
   const d = (wd + add) % 7;
   const date = dataPeste(add, now);
-  const fixe = (WEEK.find((w) => DAY_INDEX[w.day] === d)?.services || []).map((s) => ({ time: s.time, name: s.name, place: (s.place || null) as string | null, speciala: false }));
-  const spec = specials.filter((s) => s.date === date).map((s) => ({ time: s.time, name: s.name, place: s.place || null, speciala: true }));
+  const fixe = (WEEK.find((w) => DAY_INDEX[w.day] === d)?.services || []).map((s) => ({
+    time: s.time,
+    name: s.name,
+    place: (s.place || null) as string | null,
+    speciala: false,
+  }));
+  const spec = specials
+    .filter((s) => s.date === date)
+    .map((s) => ({ time: s.time, name: s.name, place: s.place || null, speciala: true }));
   return { day: ZILE[d], date, list: [...spec, ...fixe].sort((a, b) => a.time.localeCompare(b.time)) };
 }
 
@@ -95,7 +119,16 @@ export function nextService(now = new Date(), specials: Special[] = []): NextSer
       const [h, m] = s.time.split(':').map(Number);
       const inMinutes = add * 1440 + h * 60 + m - minutes;
       if (inMinutes >= 0)
-        return { day: zi.day, time: s.time, name: s.name, place: s.place, inMinutes, azi: add === 0, maine: add === 1, speciala: s.speciala };
+        return {
+          day: zi.day,
+          time: s.time,
+          name: s.name,
+          place: s.place,
+          inMinutes,
+          azi: add === 0,
+          maine: add === 1,
+          speciala: s.speciala,
+        };
     }
   }
   return null;

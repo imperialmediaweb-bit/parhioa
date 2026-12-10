@@ -24,11 +24,7 @@ function nowMs(): number {
  * may proceed. Sliding window: keeps only timestamps within `windowMs`,
  * allows up to `max` hits in that window.
  */
-export function rateLimit(
-  key: string,
-  max: number,
-  windowMs: number,
-): { ok: boolean; retryAfterMs: number } {
+export function rateLimit(key: string, max: number, windowMs: number): { ok: boolean; retryAfterMs: number } {
   const now = nowMs();
   const horizon = now - windowMs;
 
@@ -78,24 +74,14 @@ export function clientIp(req: { headers: Headers }): string {
   const h = req.headers;
   const xff = h.get('x-forwarded-for');
   if (xff) return xff.split(',')[0].trim();
-  return (
-    h.get('x-real-ip') ||
-    h.get('cf-connecting-ip') ||
-    h.get('fly-client-ip') ||
-    'unknown'
-  );
+  return h.get('x-real-ip') || h.get('cf-connecting-ip') || h.get('fly-client-ip') || 'unknown';
 }
 
 /**
  * Per-IP limit for a route. Returns a ready 429 response when the caller is
  * over the limit, otherwise null.
  */
-export function limitByIp(
-  req: { headers: Headers },
-  name: string,
-  max: number,
-  windowMs: number,
-): Response | null {
+export function limitByIp(req: { headers: Headers }, name: string, max: number, windowMs: number): Response | null {
   const { ok, retryAfterMs } = rateLimit(`${name}:${clientIp(req)}`, max, windowMs);
   if (ok) return null;
   return Response.json(

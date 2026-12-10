@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { sanitizePostHtml, sanitizeText } from '@/lib/sanitize';
+import { errorField } from '@/lib/errors';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -9,14 +11,17 @@ export const runtime = 'nodejs';
 const SAFE_FEATURED_URL = /^https:\/\/[a-z0-9.\-]+\/[^\s<>"']+$/i;
 
 export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => ({} as any));
+  const body = await readJsonBody(req);
 
   if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
 
   const title = sanitizeText(String(body.title || '')).slice(0, 200);
-  const slug = String(body.slug || '').trim().toLowerCase().slice(0, 120);
+  const slug = String(body.slug || '')
+    .trim()
+    .toLowerCase()
+    .slice(0, 120);
   const status = body.status === 'draft' ? 'draft' : 'publish';
   const id = body.id ? Number(body.id) : null;
 
@@ -41,16 +46,10 @@ export async function POST(req: NextRequest) {
   if (!title || !slug || !content.replace(/<[^>]+>/g, '').trim()) {
     // The content trim ignores empty <p></p>, <br>, etc. — so the editor
     // can't save an article with only whitespace markup.
-    return NextResponse.json(
-      { error: 'Titlul, slug-ul și conținutul sunt obligatorii.' },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Titlul, slug-ul și conținutul sunt obligatorii.' }, { status: 400 });
   }
   if (!/^[a-z0-9-]+$/.test(slug)) {
-    return NextResponse.json(
-      { error: 'Slug-ul poate conține doar litere mici, cifre și liniuțe.' },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Slug-ul poate conține doar litere mici, cifre și liniuțe.' }, { status: 400 });
   }
 
   // Resolve featured media (reuse existing Media row by URL when possible)
@@ -101,8 +100,8 @@ export async function POST(req: NextRequest) {
       });
     }
     return NextResponse.json({ ok: true });
-  } catch (err: any) {
-    if (err?.code === 'P2002') {
+  } catch (err) {
+    if (errorField(err, 'code') === 'P2002') {
       return NextResponse.json({ error: 'Slug-ul există deja.' }, { status: 400 });
     }
     console.error('[posts/save] failed:', err);

@@ -167,7 +167,7 @@ export async function ChurchProgress({ campaign, goalRon }: Props) {
 
         {/* Inscription */}
         <p className="relative text-center mt-4 font-display italic text-burgundy/85 text-base sm:text-lg leading-snug">
-          „Cei ce zidesc Biserica, zidesc cer pe pământ."
+          „Cei ce zidesc Biserica, zidesc cer pe pământ.”
         </p>
       </div>
     </div>

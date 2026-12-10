@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Mic, Square, Sparkles, Loader2, Check } from 'lucide-react';
+import { errorMessage } from '@/lib/errors';
 
 export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
   const router = useRouter();
@@ -20,11 +21,10 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
   const [ok, setOk] = useState(false);
   const [voiceOK, setVoiceOK] = useState(true);
 
-  const recRef = useRef<any>(null);
+  const recRef = useRef<SpeechRecognition | null>(null);
 
   useEffect(() => {
-    const SR =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) {
       setVoiceOK(false);
       return;
@@ -34,7 +34,7 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
     rec.continuous = true;
     rec.interimResults = true;
     let base = '';
-    rec.onresult = (e: any) => {
+    rec.onresult = (e) => {
       let interim = '';
       let final = '';
       for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -95,8 +95,8 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
       if (d.time) setTime(d.time);
       if (d.title) setTitle(d.title);
       if (d.location) setLocation(d.location);
-    } catch (e: any) {
-      setError(e.message || 'Eroare.');
+    } catch (e) {
+      setError(errorMessage(e) || 'Eroare.');
     } finally {
       setThinking(false);
     }
@@ -139,8 +139,8 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
       setNotes('');
       setTimeout(() => setOk(false), 2500);
       router.refresh();
-    } catch (e: any) {
-      setError(e.message || 'Eroare.');
+    } catch (e) {
+      setError(errorMessage(e) || 'Eroare.');
     } finally {
       setSaving(false);
     }
@@ -155,7 +155,7 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
 
       {/* Voice / text box */}
       <label className="text-xs text-ink-soft">
-        Scrie sau apasă microfonul și spune (ex: „marți la 5 cuvântare la Mănăstirea Vorona")
+        Scrie sau apasă microfonul și spune (ex: „marți la 5 cuvântare la Mănăstirea Vorona”)
       </label>
       <div className="mt-1.5 relative">
         <textarea
@@ -171,9 +171,7 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
             onClick={toggleMic}
             aria-label={listening ? 'Oprește' : 'Vorbește'}
             className={`absolute right-2 top-2 h-9 w-9 rounded-full flex items-center justify-center transition ${
-              listening
-                ? 'bg-red-600 text-white animate-pulse'
-                : 'bg-burgundy text-cream hover:bg-burgundy-dark'
+              listening ? 'bg-red-600 text-white animate-pulse' : 'bg-burgundy text-cream hover:bg-burgundy-dark'
             }`}
           >
             {listening ? <Square className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -255,11 +253,7 @@ export function AgendaComposer({ adminKey = '' }: { adminKey?: string }) {
         disabled={saving}
         className="mt-4 w-full inline-flex items-center justify-center gap-1.5 rounded-full bg-burgundy text-cream py-2.5 font-medium hover:bg-burgundy-dark transition disabled:opacity-60"
       >
-        {saving ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : ok ? (
-          <Check className="h-4 w-4" />
-        ) : null}
+        {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : ok ? <Check className="h-4 w-4" /> : null}
         {ok ? 'Salvat' : saving ? 'Se salvează…' : 'Salvează în agendă'}
       </button>
     </div>

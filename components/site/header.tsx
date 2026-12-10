@@ -36,15 +36,11 @@ export function SiteHeader() {
       <div
         className="relative shadow-[0_4px_22px_-12px_rgba(101,26,20,0.3)]"
         style={{
-          background:
-            'linear-gradient(180deg, #fffdf8 0%, #fbf4e6 100%)',
+          background: 'linear-gradient(180deg, #fffdf8 0%, #fbf4e6 100%)',
         }}
       >
         {/* Faint Byzantine gold motif — subtle Orthodox texture behind the bar */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.06] bg-byzantine-pattern"
-          aria-hidden
-        />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.06] bg-byzantine-pattern" aria-hidden />
 
         <div className="container relative flex h-24 sm:h-28 items-center justify-between gap-3 sm:gap-6">
           <Logo size="default" framed className="shrink min-w-0" />

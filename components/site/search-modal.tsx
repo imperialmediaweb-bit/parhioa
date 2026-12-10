@@ -146,10 +146,7 @@ export function SearchModal() {
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-[200] flex items-start justify-center p-4 sm:p-6"
-      onKeyDown={onKeyDown}
-    >
+    <div className="fixed inset-0 z-[200] flex items-start justify-center p-4 sm:p-6" onKeyDown={onKeyDown}>
       {/* Backdrop */}
       <button
         type="button"
@@ -200,7 +197,7 @@ export function SearchModal() {
             </p>
           ) : !loading && results.length === 0 ? (
             <p className="px-5 py-8 text-center text-sm text-ink-soft font-serif italic">
-              Niciun rezultat pentru „{q.trim()}".
+              Niciun rezultat pentru „{q.trim()}”.
             </p>
           ) : (
             <ul className="py-2" role="listbox" aria-label="Rezultate">
@@ -221,9 +218,7 @@ export function SearchModal() {
                       </span>
                       <span className="min-w-0">
                         <span className="flex items-center gap-2">
-                          <span className="font-display text-[15px] text-navy truncate">
-                            {r.title}
-                          </span>
+                          <span className="font-display text-[15px] text-navy truncate">{r.title}</span>
                           <span className="shrink-0 font-ceremonial uppercase text-[9px] tracking-[0.16em] text-burgundy/70 border border-burgundy/25 rounded-full px-1.5 py-0.5">
                             {r.type}
                           </span>

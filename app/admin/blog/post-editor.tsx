@@ -133,11 +133,7 @@ export function PostEditor({ initial, adminKey }: Props) {
         </select>
       </div>
 
-      {error && (
-        <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">
-          {error}
-        </div>
-      )}
+      {error && <div className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">{error}</div>}
 
       <div className="flex items-center gap-3">
         <button

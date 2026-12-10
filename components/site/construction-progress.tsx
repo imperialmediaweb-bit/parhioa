@@ -40,7 +40,8 @@ const STAGES: ConstructionStage[] = [
     key: 'fundatie',
     label: 'Fundația și temelia',
     // 20.11.2026: cei 20 de cuzineți turnați, decofrați; umplutura compactată în lucru.
-    description: 'În lucru: cei 20 de cuzineți de fundație sunt turnați și decofrați, iar acum se face umplutura compactată și stratul de piatră.',
+    description:
+      'În lucru: cei 20 de cuzineți de fundație sunt turnați și decofrați, iar acum se face umplutura compactată și stratul de piatră.',
     symbol: '🪨',
     status: 'active',
     percent: 40,
@@ -80,11 +81,7 @@ const STAGES: ConstructionStage[] = [
   },
 ];
 
-export function ConstructionProgress({
-  label = 'Stadiul zidirii bisericii',
-}: {
-  label?: string;
-}) {
+export function ConstructionProgress({ label = 'Stadiul zidirii bisericii' }: { label?: string }) {
   const total = STAGES.length;
   const doneCount = STAGES.filter((s) => s.status === 'done').length;
   const activeStage = STAGES.find((s) => s.status === 'active');
@@ -185,73 +182,67 @@ export function ConstructionProgress({
             const firstUpcomingIdx = STAGES.findIndex((s) => s.status === 'upcoming');
             const isNext = idx === firstUpcomingIdx && !activeStage;
             return (
-            <li key={stage.key} className="relative flex items-start gap-4 py-2">
-              <span
-                className={`relative z-10 mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-[13px] font-ceremonial transition-all ${
-                  stage.status === 'done'
-                    ? 'text-cream shadow-[0_4px_10px_-2px_rgba(101,26,20,0.5)]'
-                    : stage.status === 'active'
-                      ? 'text-burgundy-dark ring-2 ring-gold/80 shadow-[0_0_18px_-2px_rgba(234,199,132,0.7)]'
-                      : 'bg-burgundy/15 text-burgundy ring-1 ring-burgundy/25'
-                }`}
-                style={
-                  stage.status === 'done'
-                    ? { background: 'linear-gradient(180deg, #7a201a 0%, #4f120d 100%)' }
-                    : stage.status === 'active'
-                      ? {
-                          background:
-                            'radial-gradient(circle at 30% 30%, #FBF6EE, #EAC784 70%, #c9a361)',
-                        }
-                      : undefined
-                }
-              >
-                {stage.status === 'done' ? (
-                  <CheckIcon />
-                ) : (
-                  <span aria-hidden>{stage.symbol}</span>
-                )}
-              </span>
-              <div className="flex-1 min-w-0 pt-1">
-                <p
-                  className={`font-display text-[15px] leading-tight ${
-                    stage.status === 'upcoming' ? 'text-burgundy-dark/85' : 'text-burgundy-dark'
+              <li key={stage.key} className="relative flex items-start gap-4 py-2">
+                <span
+                  className={`relative z-10 mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-[13px] font-ceremonial transition-all ${
+                    stage.status === 'done'
+                      ? 'text-cream shadow-[0_4px_10px_-2px_rgba(101,26,20,0.5)]'
+                      : stage.status === 'active'
+                        ? 'text-burgundy-dark ring-2 ring-gold/80 shadow-[0_0_18px_-2px_rgba(234,199,132,0.7)]'
+                        : 'bg-burgundy/15 text-burgundy ring-1 ring-burgundy/25'
                   }`}
+                  style={
+                    stage.status === 'done'
+                      ? { background: 'linear-gradient(180deg, #7a201a 0%, #4f120d 100%)' }
+                      : stage.status === 'active'
+                        ? {
+                            background: 'radial-gradient(circle at 30% 30%, #FBF6EE, #EAC784 70%, #c9a361)',
+                          }
+                        : undefined
+                  }
                 >
-                  {stage.label}
-                  {stage.status === 'active' && (
-                    <span className="ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] font-ceremonial text-burgundy-dark bg-gold/70 px-2 py-0.5 rounded-full align-middle">
-                      În lucru
-                    </span>
-                  )}
-                  {isNext && (
-                    <span className="ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] font-ceremonial text-burgundy-dark bg-gold/70 px-2 py-0.5 rounded-full align-middle">
-                      Următoarea
-                    </span>
-                  )}
-                </p>
-                {stage.description && (
+                  {stage.status === 'done' ? <CheckIcon /> : <span aria-hidden>{stage.symbol}</span>}
+                </span>
+                <div className="flex-1 min-w-0 pt-1">
                   <p
-                    className={`text-[13px] mt-0.5 font-serif italic ${
-                      stage.status === 'upcoming' ? 'text-burgundy/65' : 'text-burgundy/75'
+                    className={`font-display text-[15px] leading-tight ${
+                      stage.status === 'upcoming' ? 'text-burgundy-dark/85' : 'text-burgundy-dark'
                     }`}
                   >
-                    {stage.description}
+                    {stage.label}
+                    {stage.status === 'active' && (
+                      <span className="ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] font-ceremonial text-burgundy-dark bg-gold/70 px-2 py-0.5 rounded-full align-middle">
+                        În lucru
+                      </span>
+                    )}
+                    {isNext && (
+                      <span className="ml-2 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.22em] font-ceremonial text-burgundy-dark bg-gold/70 px-2 py-0.5 rounded-full align-middle">
+                        Următoarea
+                      </span>
+                    )}
                   </p>
-                )}
-                {stage.status === 'active' && stage.percent !== undefined && (
-                  <div className="mt-2 relative h-1 rounded-full bg-burgundy/10 overflow-hidden max-w-[260px]">
-                    <div
-                      className="absolute inset-y-0 left-0 rounded-full"
-                      style={{
-                        width: `${stage.percent}%`,
-                        background:
-                          'linear-gradient(90deg, #c9a361 0%, #EAC784 50%, #f4dfb3 100%)',
-                      }}
-                    />
-                  </div>
-                )}
-              </div>
-            </li>
+                  {stage.description && (
+                    <p
+                      className={`text-[13px] mt-0.5 font-serif italic ${
+                        stage.status === 'upcoming' ? 'text-burgundy/65' : 'text-burgundy/75'
+                      }`}
+                    >
+                      {stage.description}
+                    </p>
+                  )}
+                  {stage.status === 'active' && stage.percent !== undefined && (
+                    <div className="mt-2 relative h-1 rounded-full bg-burgundy/10 overflow-hidden max-w-[260px]">
+                      <div
+                        className="absolute inset-y-0 left-0 rounded-full"
+                        style={{
+                          width: `${stage.percent}%`,
+                          background: 'linear-gradient(90deg, #c9a361 0%, #EAC784 50%, #f4dfb3 100%)',
+                        }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </li>
             );
           })}
         </ol>

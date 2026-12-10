@@ -1,5 +1,10 @@
 /** Push services used by Chrome/Android, Firefox, Safari/iOS and Edge. */
-const PUSH_HOSTS = [/^fcm\.googleapis\.com$/, /\.push\.services\.mozilla\.com$/, /^web\.push\.apple\.com$/, /\.notify\.windows\.com$/];
+const PUSH_HOSTS = [
+  /^fcm\.googleapis\.com$/,
+  /\.push\.services\.mozilla\.com$/,
+  /^web\.push\.apple\.com$/,
+  /\.notify\.windows\.com$/,
+];
 
 /** True for a well-formed HTTPS endpoint on a known browser push service. */
 export function isPushEndpoint(value: unknown): value is string {

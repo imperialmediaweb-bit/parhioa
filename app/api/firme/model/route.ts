@@ -11,7 +11,18 @@ const GOL: ContractData = {
   nr: '........',
   data: new Date(),
   suma: 0,
-  firma: { denumire: '', localitate: '', strada: '', numar: '', regCom: '', cif: '', iban: '', banca: '', email: '', reprezentant: '' },
+  firma: {
+    denumire: '',
+    localitate: '',
+    strada: '',
+    numar: '',
+    regCom: '',
+    cif: '',
+    iban: '',
+    banca: '',
+    email: '',
+    reprezentant: '',
+  },
 };
 
 /** GET /api/firme/model?format=pdf|docx — contractul gol, de completat de mână. */

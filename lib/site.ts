@@ -8,9 +8,10 @@
  * Always returned WITHOUT a trailing slash so callers can safely do
  * `${SITE_URL}/path`.
  */
-export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://parohiasfteodoradelasihla.ro'
-).replace(/\/+$/, '');
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://parohiasfteodoradelasihla.ro').replace(
+  /\/+$/,
+  '',
+);
 
 /** Build an absolute URL from a site-relative path. */
 export function absoluteUrl(path = '/'): string {
@@ -26,20 +27,14 @@ export const DEFAULT_OG_IMAGE =
  * og:description and twitter:description, plus a canonical URL. Keeps every
  * page's SEO description distinct instead of inheriting the site default.
  */
-export function pageMetadata(opts: {
-  title?: string;
-  description: string;
-  path: string;
-}): import('next').Metadata {
+export function pageMetadata(opts: { title?: string; description: string; path: string }): import('next').Metadata {
   const { title, description, path } = opts;
   return {
     ...(title ? { title } : {}),
     description,
     alternates: { canonical: path },
     openGraph: {
-      ...(title
-        ? { title: `${title} — Parohia Sf. Cuvioasă Teodora de la Sihla` }
-        : {}),
+      ...(title ? { title: `${title} — Parohia Sf. Cuvioasă Teodora de la Sihla` } : {}),
       description,
       url: absoluteUrl(path),
     },

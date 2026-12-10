@@ -24,7 +24,11 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     title: p.seoTitle,
     description: p.seoDescription,
     alternates: { canonical: `${SITE_URL}/sfintele-taine/${params.slug}` },
-    openGraph: { title: `${t.titlu} — ${p.titlu}`, description: p.seoDescription, images: [`${SITE_URL}${t.img.replace('.webp', '.jpg')}`] },
+    openGraph: {
+      title: `${t.titlu} — ${p.titlu}`,
+      description: p.seoDescription,
+      images: [`${SITE_URL}${t.img.replace('.webp', '.jpg')}`],
+    },
   };
 }
 
@@ -39,7 +43,11 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: p.intrebari.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: p.intrebari.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   };
   const altele = TAINE.filter((x) => x.id !== t.id);
 
@@ -48,7 +56,9 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
       <a
         href={`tel:${TEL}`}
         className={`inline-flex min-h-[52px] items-center gap-2 rounded-full px-7 font-ceremonial text-[13px] uppercase tracking-[0.14em] shadow-lg transition hover:-translate-y-0.5 ${
-          dark ? 'bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] text-burgundy-dark' : 'bg-gradient-to-r from-burgundy to-burgundy-light text-cream'
+          dark
+            ? 'bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] text-burgundy-dark'
+            : 'bg-gradient-to-r from-burgundy to-burgundy-light text-cream'
         }`}
       >
         <Phone className="h-5 w-5" /> Programare
@@ -84,7 +94,10 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
         />
         <div className="container relative grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
           <div className="order-2 -mt-4 md:order-1 md:mt-0">
-            <Link href="/sfintele-taine" className="inline-flex items-center gap-2 font-ceremonial text-[11.5px] uppercase tracking-[0.2em] text-gold/90 hover:text-gold">
+            <Link
+              href="/sfintele-taine"
+              className="inline-flex items-center gap-2 font-ceremonial text-[11.5px] uppercase tracking-[0.2em] text-gold/90 hover:text-gold"
+            >
               <ArrowLeft className="h-4 w-4" /> Sfintele Taine și slujbe
             </Link>
             <p className="mt-6 flex items-center gap-2.5 font-ceremonial text-[12px] uppercase tracking-[0.26em] text-gold">
@@ -98,7 +111,15 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
           <div className="order-1 pt-6 md:order-2 md:pt-0">
             {/* pe telefon poza e mai mică, ca titlul să se vadă din primul ecran */}
             <div className="mx-auto max-w-[250px] min-[400px]:max-w-[290px] md:max-w-none">
-              <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark ratio={t.ratio} flacari={t.flacari} />
+              <ArchImage
+                src={t.img}
+                alt={t.alt}
+                detail={t.detail}
+                detailAlt={t.detailAlt}
+                dark
+                ratio={t.ratio}
+                flacari={t.flacari}
+              />
             </div>
           </div>
         </div>
@@ -122,8 +143,12 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
               <span className="absolute left-1/2 top-0 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-b from-[#f5dca6] to-[#c9a361] text-burgundy-dark shadow-lg">
                 <Cruce className="h-6 w-5" />
               </span>
-              <blockquote className="font-serif text-[19px] italic leading-relaxed text-burgundy sm:text-2xl">„{p.citat.text}”</blockquote>
-              <figcaption className="mt-4 font-ceremonial text-[12px] uppercase tracking-[0.22em] text-gold-dark">{p.citat.sursa}</figcaption>
+              <blockquote className="font-serif text-[19px] italic leading-relaxed text-burgundy sm:text-2xl">
+                „{p.citat.text}”
+              </blockquote>
+              <figcaption className="mt-4 font-ceremonial text-[12px] uppercase tracking-[0.22em] text-gold-dark">
+                {p.citat.sursa}
+              </figcaption>
             </figure>
           </FadeIn>
         </div>
@@ -133,15 +158,24 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
       <section className="relative overflow-hidden bg-[#2a0b08] py-16 text-cream sm:py-24">
         <div className="container max-w-6xl">
           <div className="text-center">
-            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-gold">{p.pasiEyebrow || 'Pas cu pas'}</p>
-            <TitluViu text={p.pasiTitlu || 'Cum decurge slujba'} className="mt-3 font-display text-3xl !text-cream sm:text-5xl" />
+            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-gold">
+              {p.pasiEyebrow || 'Pas cu pas'}
+            </p>
+            <TitluViu
+              text={p.pasiTitlu || 'Cum decurge slujba'}
+              className="mt-3 font-display text-3xl !text-cream sm:text-5xl"
+            />
             <Brau dark className="mt-5" />
           </div>
           {p.pozaLata && (
             <FadeIn>
               <div className="mx-auto mt-10 max-w-4xl rounded-[28px] bg-gradient-to-b from-[#f5dca6] via-[#EAC784] to-[#b88a2e] p-[3px] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={p.pozaLata.img} alt={p.pozaLata.alt} loading="lazy" className="aspect-[16/9] w-full rounded-[25px] border-[5px] border-[#2a0b08] object-cover" />
+                <img
+                  src={p.pozaLata.img}
+                  alt={p.pozaLata.alt}
+                  loading="lazy"
+                  className="aspect-[16/9] w-full rounded-[25px] border-[5px] border-[#2a0b08] object-cover"
+                />
               </div>
             </FadeIn>
           )}
@@ -149,7 +183,10 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
             {p.pasi.map((s, i) => (
               <FadeIn key={s.titlu} delay={(i % 3) * 0.08}>
                 <li className="relative h-full overflow-hidden rounded-3xl border border-gold/30 bg-white/[0.05] p-6 backdrop-blur">
-                  <span aria-hidden className="pointer-events-none absolute -right-2 -top-5 font-display text-[110px] leading-none text-gold/10">
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-2 -top-5 font-display text-[110px] leading-none text-gold/10"
+                  >
                     {NUMERE[i]}
                   </span>
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-b from-[#f5dca6] to-[#c9a361] font-display text-lg text-burgundy-dark">
@@ -168,7 +205,12 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
       <section className="relative overflow-hidden bg-gradient-to-b from-cream-card/60 to-cream py-16 sm:py-24">
         <div className="container grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
           <div>
-            <ArchImage src={p.alDoilea.img} alt={p.alDoilea.alt} ratio={p.alDoilea.ratio} flacari={p.alDoilea.flacari} />
+            <ArchImage
+              src={p.alDoilea.img}
+              alt={p.alDoilea.alt}
+              ratio={p.alDoilea.ratio}
+              flacari={p.alDoilea.flacari}
+            />
           </div>
           <div>
             <p className="flex items-center gap-2.5 font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">
@@ -191,7 +233,9 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
       <section className="container max-w-4xl pb-16 sm:pb-24">
         <FadeIn>
           <div className="rounded-[32px] border border-gold/45 bg-white p-6 shadow-[0_40px_90px_-55px_rgba(101,26,20,0.7)] sm:p-10">
-            <p className="text-center font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">Pe scurt</p>
+            <p className="text-center font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">
+              Pe scurt
+            </p>
             <h2 className="mt-2 text-center font-display text-3xl text-burgundy sm:text-4xl">Ce pregătiți</h2>
             <Brau className="mt-4" />
             {t.cand && (
@@ -222,22 +266,31 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
                 ))}
             </div>
             <div className="flex justify-center">{butoane(false)}</div>
-            <p className="mt-5 text-center text-[13px] italic text-ink-soft">Părintele vă spune la programare dacă mai e nevoie de ceva.</p>
+            <p className="mt-5 text-center text-[13px] italic text-ink-soft">
+              Părintele vă spune la programare dacă mai e nevoie de ceva.
+            </p>
           </div>
         </FadeIn>
       </section>
 
       {/* UN GÂND */}
       <section className="relative isolate overflow-hidden bg-[#1c0705] py-20 text-center text-cream sm:py-28">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={t.detail || t.img} alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-40" />
+        <img
+          src={t.detail || t.img}
+          alt=""
+          aria-hidden
+          loading="lazy"
+          className="absolute inset-0 -z-20 h-full w-full object-cover opacity-40"
+        />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1c0705] via-[#1c0705]/65 to-[#1c0705]" />
         <div className="container max-w-3xl">
           <Cruce className="mx-auto h-10 w-8 text-gold" />
           <TitluViu text={p.gand.titlu} className="mt-4 font-display text-3xl !text-cream sm:text-5xl" />
           <Brau dark className="mt-5" />
           <FadeIn>
-            <p className="mt-6 font-serif text-[19px] italic leading-relaxed text-cream/95 sm:text-2xl">{p.gand.text}</p>
+            <p className="mt-6 font-serif text-[19px] italic leading-relaxed text-cream/95 sm:text-2xl">
+              {p.gand.text}
+            </p>
           </FadeIn>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
@@ -254,7 +307,9 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
 
       {/* celelalte Taine */}
       <nav aria-label="Alte slujbe" className="border-t border-gold/30 bg-gradient-to-b from-cream-card to-cream py-10">
-        <p className="text-center font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">Și celelalte Sfinte Taine și slujbe</p>
+        <p className="text-center font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">
+          Și celelalte Sfinte Taine și slujbe
+        </p>
         <div className="container mt-5 flex max-w-6xl gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden">
           {altele.map((x) => (
             <Link
@@ -263,11 +318,21 @@ export default async function PaginaTainaPage(props: { params: Promise<{ slug: s
               className="group flex w-[86px] shrink-0 flex-col items-center gap-2 text-center sm:w-[104px]"
             >
               <span className="block h-[70px] w-[70px] rounded-full bg-gradient-to-b from-[#f5dca6] to-[#b88a2e] p-[2.5px] shadow-md transition group-hover:scale-105 sm:h-[84px] sm:w-[84px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={x.img} alt="" loading="lazy" className="h-full w-full rounded-full border-2 border-cream object-cover" />
+                <img
+                  src={x.img}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full rounded-full border-2 border-cream object-cover"
+                />
               </span>
               <span className="font-ceremonial text-[10.5px] uppercase leading-tight tracking-[0.08em] text-burgundy sm:text-[11.5px]">
-                {x.titlu.replace('Sfântul ', '').replace('Taina ', '').replace('Slujba ', '').replace(' și Împărtășania', '').replace(' și pomeniri', '').replace(' și binecuvântări', '')}
+                {x.titlu
+                  .replace('Sfântul ', '')
+                  .replace('Taina ', '')
+                  .replace('Slujba ', '')
+                  .replace(' și Împărtășania', '')
+                  .replace(' și pomeniri', '')
+                  .replace(' și binecuvântări', '')}
               </span>
             </Link>
           ))}

@@ -9,9 +9,7 @@ import { Button } from '@/components/ui/button';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import { cn } from '@/lib/utils';
 
-export type SlideMedia =
-  | { type: 'image'; src: string; alt?: string }
-  | { type: 'video'; src: string; poster?: string };
+export type SlideMedia = { type: 'image'; src: string; alt?: string } | { type: 'video'; src: string; poster?: string };
 
 export interface HeroSlide {
   media: SlideMedia;
@@ -22,17 +20,10 @@ export interface HeroSlide {
   secondaryCta?: { label: string; href: string };
 }
 
-export function HeroSlider({
-  slides,
-  autoplayMs = 6500,
-}: {
-  slides: HeroSlide[];
-  autoplayMs?: number;
-}) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(
-    { loop: true, duration: 30 },
-    [Autoplay({ delay: autoplayMs, stopOnInteraction: false, stopOnMouseEnter: true })],
-  );
+export function HeroSlider({ slides, autoplayMs = 6500 }: { slides: HeroSlide[]; autoplayMs?: number }) {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 30 }, [
+    Autoplay({ delay: autoplayMs, stopOnInteraction: false, stopOnMouseEnter: true }),
+  ]);
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
@@ -116,15 +107,7 @@ export function HeroSlider({
   );
 }
 
-function SlideContent({
-  slide,
-  active,
-  index,
-}: {
-  slide: HeroSlide;
-  active: boolean;
-  index: number;
-}) {
+function SlideContent({ slide, active, index }: { slide: HeroSlide; active: boolean; index: number }) {
   // Only the first slide carries the page's single <h1>; the others use a
   // visually identical <p> so the carousel never ships multiple H1s.
   const TitleTag = index === 0 ? 'h1' : 'p';
@@ -179,8 +162,7 @@ function SlideContent({
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background:
-            'radial-gradient(ellipse 45% 35% at 50% 55%, rgba(0,0,0,0.5), transparent 75%)',
+          background: 'radial-gradient(ellipse 45% 35% at 50% 55%, rgba(0,0,0,0.5), transparent 75%)',
         }}
       />
 
@@ -212,9 +194,7 @@ function SlideContent({
               {slide.primaryCta && (
                 <Link href={slide.primaryCta.href} className="inline-block">
                   <ShimmerButton className="!px-7 !py-3.5 !min-w-[180px]">
-                    <span className="text-[15px] font-semibold tracking-wide">
-                      {slide.primaryCta.label}
-                    </span>
+                    <span className="text-[15px] font-semibold tracking-wide">{slide.primaryCta.label}</span>
                   </ShimmerButton>
                 </Link>
               )}

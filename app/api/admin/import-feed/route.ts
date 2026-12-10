@@ -9,6 +9,7 @@ import { isAdminAuthorized } from '@/lib/admin-auth';
 import { notifyNewPosts } from '@/lib/push';
 import { submitToIndexNow } from '@/lib/indexnow';
 import { syncPostEvents } from '@/lib/events';
+import { errorMessage } from '@/lib/errors';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -50,20 +51,20 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }
 
-  if (
-    !process.env.CLOUDINARY_CLOUD_NAME ||
-    !process.env.CLOUDINARY_API_KEY ||
-    !process.env.CLOUDINARY_API_SECRET
-  ) {
-    return NextResponse.json(
-      { error: 'Lipsesc credențialele Cloudinary în Railway' },
-      { status: 500 },
-    );
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+    return NextResponse.json({ error: 'Lipsesc credențialele Cloudinary în Railway' }, { status: 500 });
   }
 
   const items: FeedItem[] = await fetchFeed();
   if (items.length === 0) {
-    return NextResponse.json({ ok: true, total: 0, imported: 0, skipped: 0, failed: 0, log: ['Feed gol sau inaccesibil'] });
+    return NextResponse.json({
+      ok: true,
+      total: 0,
+      imported: 0,
+      skipped: 0,
+      failed: 0,
+      log: ['Feed gol sau inaccesibil'],
+    });
   }
 
   let imported = 0;
@@ -97,7 +98,12 @@ export async function POST(req: NextRequest) {
             where: { id: existing.id },
             data: { title: r.title, excerpt: r.excerpt, content: r.contentHtml },
           });
-          eventsSynced += await syncPostEvents({ sourceGuid: guid, slug: existing.slug, text: item.description, pubDate: item.pubDate });
+          eventsSynced += await syncPostEvents({
+            sourceGuid: guid,
+            slug: existing.slug,
+            text: item.description,
+            pubDate: item.pubDate,
+          });
           if (!existing.featuredId && item.image) {
             const uploaded = await uploadImage(item.image, existing.slug);
             if (uploaded) {
@@ -118,9 +124,9 @@ export async function POST(req: NextRequest) {
           }
           imported++;
           log.push(`♻️ actualizat: ${r.title.slice(0, 60)}`);
-        } catch (err: any) {
+        } catch (err) {
           failed++;
-          log.push(`❌ refresh ${existing.title.slice(0, 40)}: ${(err?.message || '').slice(0, 50)}`);
+          log.push(`❌ refresh ${existing.title.slice(0, 40)}: ${(errorMessage(err) || '').slice(0, 50)}`);
         }
         continue;
       }
@@ -146,9 +152,9 @@ export async function POST(req: NextRequest) {
             log.push(`🖼️ ${existing.title.slice(0, 60)} — poză adăugată`);
             continue;
           }
-        } catch (err: any) {
+        } catch (err) {
           log.push(
-            `⚠️ ${existing.title.slice(0, 40)} — nu am putut atașa poză: ${(err?.message || '').slice(0, 50)}`,
+            `⚠️ ${existing.title.slice(0, 40)} — nu am putut atașa poză: ${(errorMessage(err) || '').slice(0, 50)}`,
           );
         }
       }
@@ -205,9 +211,9 @@ export async function POST(req: NextRequest) {
       imported++;
       newPosts.push({ title: rewritten.title, slug });
       log.push(`✅ ${rewritten.title.slice(0, 60)} → ${rewritten.category}`);
-    } catch (err: any) {
+    } catch (err) {
       failed++;
-      const msg = err?.message || String(err);
+      const msg = errorMessage(err) || String(err);
       log.push(`❌ ${item.title.slice(0, 40)}: ${msg.slice(0, 80)}`);
     }
   }
@@ -217,11 +223,7 @@ export async function POST(req: NextRequest) {
   // Tell Bing/IndexNow about the new posts + the pages that list them, so they
   // get re-crawled in minutes. Non-blocking: a failed ping never fails import.
   if (newPosts.length > 0) {
-    await submitToIndexNow([
-      '/',
-      '/blog',
-      ...newPosts.map((p) => `/blog/${p.slug}`),
-    ]);
+    await submitToIndexNow(['/', '/blog', ...newPosts.map((p) => `/blog/${p.slug}`)]);
   }
 
   return NextResponse.json({

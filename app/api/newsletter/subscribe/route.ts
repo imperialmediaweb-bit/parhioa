@@ -3,24 +3,19 @@ import { prisma } from '@/lib/prisma';
 import { sendNewsletterWelcome } from '@/lib/email';
 import { clientIp, rateLimitMulti } from '@/lib/rate-limit';
 import { SITE_URL } from '@/lib/site';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const ALLOWED_HOST_HINTS = [
-  'parohiasfteodoradelasihla.ro',
-  '.up.railway.app',
-  'localhost',
-];
+const ALLOWED_HOST_HINTS = ['parohiasfteodoradelasihla.ro', '.up.railway.app', 'localhost'];
 
 function originAllowed(req: NextRequest): boolean {
   const origin = req.headers.get('origin') || req.headers.get('referer') || '';
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname;
-    return ALLOWED_HOST_HINTS.some((h) =>
-      h.startsWith('.') ? host.endsWith(h) : host === h,
-    );
+    return ALLOWED_HOST_HINTS.some((h) => (h.startsWith('.') ? host.endsWith(h) : host === h));
   } catch {
     return false;
   }
@@ -39,25 +34,21 @@ export async function POST(req: NextRequest) {
     { label: 'hour', max: 10, windowMs: 60 * 60_000 },
   ]);
   if (!rl.ok) {
-    return NextResponse.json(
-      { error: 'Prea multe încercări. Reveniți peste câteva minute.' },
-      { status: 429 },
-    );
+    return NextResponse.json({ error: 'Prea multe încercări. Reveniți peste câteva minute.' }, { status: 429 });
   }
 
-  const body = await req.json().catch(() => ({} as any));
+  const body = await readJsonBody(req);
   if (body.website && String(body.website).trim() !== '') {
     return NextResponse.json({ ok: true });
   }
 
-  const email = String(body.email || '').trim().toLowerCase();
+  const email = String(body.email || '')
+    .trim()
+    .toLowerCase();
   const name = body.name ? String(body.name).trim().slice(0, 80) : null;
 
   if (!EMAIL_RE.test(email) || email.length > 120) {
-    return NextResponse.json(
-      { error: 'Email invalid. Vă rugăm verificați adresa.' },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Email invalid. Vă rugăm verificați adresa.' }, { status: 400 });
   }
 
   // Upsert — already-subscribed emails are silently OK (no enumeration leak).
@@ -84,10 +75,7 @@ export async function POST(req: NextRequest) {
     }
   } catch (err) {
     console.error('[newsletter] DB write failed:', err);
-    return NextResponse.json(
-      { error: 'Nu am putut salva abonarea. Vă rugăm încercați din nou.' },
-      { status: 500 },
-    );
+    return NextResponse.json({ error: 'Nu am putut salva abonarea. Vă rugăm încercați din nou.' }, { status: 500 });
   }
 
   if (isNew && subscriberId) {

@@ -22,7 +22,9 @@ export function Brau({ dark = false, className = '' }: { dark?: boolean; classNa
         <line x1="0" y1="19" x2="600" y2="19" stroke={gold} strokeWidth="0.8" />
         <rect x="0" y="2" width="600" height="16" fill={`url(#${id})`} />
       </svg>
-      <span className={`absolute flex h-8 w-8 items-center justify-center rounded-full border ${dark ? 'border-gold/60 bg-[#1f0906] text-gold' : 'border-gold/60 bg-cream text-burgundy'}`}>
+      <span
+        className={`absolute flex h-8 w-8 items-center justify-center rounded-full border ${dark ? 'border-gold/60 bg-[#1f0906] text-gold' : 'border-gold/60 bg-cream text-burgundy'}`}
+      >
         <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
           <rect x="11" y="2" width="2" height="20" />
           <rect x="6" y="8" width="12" height="2" />

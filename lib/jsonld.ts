@@ -51,8 +51,7 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: PARISH_LOGO,
     image: PARISH_LOGO,
-    description:
-      'Comunitate creștin-ortodoxă din Botoșani sub ocrotirea Sfintei Cuvioase Teodora de la Sihla.',
+    description: 'Comunitate creștin-ortodoxă din Botoșani sub ocrotirea Sfintei Cuvioase Teodora de la Sihla.',
     address: {
       '@type': 'PostalAddress',
       streetAddress: PARISH_ADDRESS.street,
@@ -63,9 +62,7 @@ export function organizationJsonLd() {
     },
     telephone: PARISH_PHONE,
     email: PARISH_EMAIL,
-    sameAs: [
-      'https://www.facebook.com/profile.php?id=61573108296072',
-    ],
+    sameAs: ['https://www.facebook.com/profile.php?id=61573108296072'],
     openingHoursSpecification: WEEKLY_SERVICES.map((s) => ({
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: s.dow,
@@ -96,14 +93,8 @@ export function blogPostingJsonLd(post: {
   imageUrl?: string | null;
 }) {
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const published =
-    post.publishedAt instanceof Date
-      ? post.publishedAt.toISOString()
-      : post.publishedAt || undefined;
-  const modified =
-    post.updatedAt instanceof Date
-      ? post.updatedAt.toISOString()
-      : post.updatedAt || undefined;
+  const published = post.publishedAt instanceof Date ? post.publishedAt.toISOString() : post.publishedAt || undefined;
+  const modified = post.updatedAt instanceof Date ? post.updatedAt.toISOString() : post.updatedAt || undefined;
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',

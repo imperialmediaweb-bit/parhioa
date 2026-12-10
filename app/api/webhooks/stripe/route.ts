@@ -6,6 +6,7 @@ import { revalidatePath } from 'next/cache';
 import { sendThankYouEmail, sendAdminPaymentFailedEmail } from '@/lib/email';
 import { findCampaign } from '@/lib/campaigns';
 import { trimiteDonatieLaFacebook } from '@/lib/meta-capi';
+import { errorMessage } from '@/lib/errors';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -30,8 +31,8 @@ export async function POST(req: NextRequest) {
   let event: Stripe.Event;
   try {
     event = stripe.webhooks.constructEvent(payload, signature, secret);
-  } catch (err: any) {
-    console.error('[stripe webhook] signature verification failed:', err?.message);
+  } catch (err) {
+    console.error('[stripe webhook] signature verification failed:', errorMessage(err));
     return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
   }
 
@@ -121,9 +122,7 @@ async function recordDonation(session: Stripe.Checkout.Session) {
   }
 
   const subscriptionId =
-    typeof session.subscription === 'string'
-      ? session.subscription
-      : session.subscription?.id ?? null;
+    typeof session.subscription === 'string' ? session.subscription : (session.subscription?.id ?? null);
 
   let donorId: number | null = null;
   if (email) {
@@ -183,16 +182,11 @@ async function recordDonation(session: Stripe.Checkout.Session) {
   }
 }
 
-async function notifyIncomplete(
-  session: Stripe.Checkout.Session,
-  reason: 'expired' | 'failed',
-) {
+async function notifyIncomplete(session: Stripe.Checkout.Session, reason: 'expired' | 'failed') {
   const meta = session.metadata || {};
   const campaign = meta.campaign || 'zidirea-bisericii';
-  const donorName =
-    (meta.donorName || '').trim() || session.customer_details?.name || null;
-  const donorEmail =
-    session.customer_details?.email || session.customer_email || null;
+  const donorName = (meta.donorName || '').trim() || session.customer_details?.name || null;
+  const donorEmail = session.customer_details?.email || session.customer_email || null;
 
   const amountTotal = session.amount_total ?? 0;
   const amountRon = amountTotal ? Math.round(amountTotal / 100) : null;
@@ -246,9 +240,7 @@ async function recordRenewal(invoice: Stripe.Invoice) {
   if (existing) return;
 
   const subscriptionId =
-    typeof invoice.subscription === 'string'
-      ? invoice.subscription
-      : invoice.subscription?.id ?? null;
+    typeof invoice.subscription === 'string' ? invoice.subscription : (invoice.subscription?.id ?? null);
 
   if (!subscriptionId) return;
 
@@ -326,12 +318,10 @@ async function notifyRenewalFailed(invoice: Stripe.Invoice) {
   // covered by checkout.session.async_payment_failed.
   if (invoice.billing_reason !== 'subscription_cycle') return;
 
-  const meta =
-    (typeof invoice.subscription === 'object' && invoice.subscription?.metadata) ||
-    {};
-  const campaign = (meta as any).campaign || 'zidirea-bisericii';
+  const meta: Stripe.Metadata = (typeof invoice.subscription === 'object' && invoice.subscription?.metadata) || {};
+  const campaign = meta.campaign || 'zidirea-bisericii';
   const donorName =
-    ((meta as any).donorName || '').trim() ||
+    (meta.donorName || '').trim() ||
     (typeof invoice.customer === 'object' && invoice.customer && !invoice.customer.deleted
       ? invoice.customer.name
       : null) ||
@@ -362,23 +352,18 @@ async function notifyRenewalFailed(invoice: Stripe.Invoice) {
  */
 async function logSubscriptionCanceled(sub: Stripe.Subscription) {
   const meta = sub.metadata || {};
-  console.log('[stripe webhook] subscription canceled', {
+  console.info('[stripe webhook] subscription canceled', {
     subscriptionId: sub.id,
     campaign: meta.campaign,
     donorName: meta.donorName,
-    canceledAt: sub.canceled_at
-      ? new Date(sub.canceled_at * 1000).toISOString()
-      : null,
+    canceledAt: sub.canceled_at ? new Date(sub.canceled_at * 1000).toISOString() : null,
   });
 }
 
 async function markRefunded(charge: Stripe.Charge) {
   if (!stripe) return;
 
-  const paymentIntentId =
-    typeof charge.payment_intent === 'string'
-      ? charge.payment_intent
-      : charge.payment_intent?.id;
+  const paymentIntentId = typeof charge.payment_intent === 'string' ? charge.payment_intent : charge.payment_intent?.id;
 
   if (!paymentIntentId) return;
 

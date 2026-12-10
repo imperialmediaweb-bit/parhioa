@@ -16,11 +16,11 @@ import { PARISH_FAQ } from '@/lib/jsonld';
 
 // Heavier interactive blocks are loaded only after the hero/above-the-fold
 // content paints — keeps mobile LCP/INP fast.
-const Testimonials = dynamic(
-  () => import('@/components/site/testimonials').then((m) => m.Testimonials),
-  { ssr: true, loading: () => <div className="min-h-[280px]" /> },
-);
-import { CrossDivider, OrthodoxCross } from '@/components/site/cross-divider';
+const Testimonials = dynamic(() => import('@/components/site/testimonials').then((m) => m.Testimonials), {
+  ssr: true,
+  loading: () => <div className="min-h-[280px]" />,
+});
+import { OrthodoxCross } from '@/components/site/cross-divider';
 import { ParchmentFrame } from '@/components/site/parchment-frame';
 import { ProgramSlujbe } from '@/components/site/program-slujbe';
 import { SarbatoareaZilei } from '@/components/site/sarbatoarea-zilei';
@@ -31,7 +31,6 @@ import { ChurchRisingSection } from '@/components/site/church-rising-section';
 import { YoutubeEmbed } from '@/components/site/youtube-embed';
 import { NewsletterForm } from '@/components/site/newsletter-form';
 import { SectionRibbon } from '@/components/site/section-ribbon';
-import { DonationProgress } from '@/components/site/donation-progress';
 import { SantierShowcase } from '@/components/site/santier-showcase';
 import { PLACEHOLDER_POSTS } from '@/lib/placeholder-posts';
 import { type GalleryImage } from '@/components/site/photo-gallery';
@@ -57,20 +56,17 @@ export const revalidate = 60;
 
 const TESTIMONIALS: Testimonial[] = [
   {
-    text:
-      'Parohia «Sfânta Cuvioasă Teodora de la Sihla» e un început frumos și binecuvântat. Părintele Cătălin Ailenei este aproape de oameni, iar ceea ce se zidește aici se simte din suflet. Mă bucur să fac parte din această comunitate.',
+    text: 'Parohia «Sfânta Cuvioasă Teodora de la Sihla» e un început frumos și binecuvântat. Părintele Cătălin Ailenei este aproape de oameni, iar ceea ce se zidește aici se simte din suflet. Mă bucur să fac parte din această comunitate.',
     author: 'Aionițoaie Ionuț',
     role: 'Enoriaș',
   },
   {
-    text:
-      'Se zidește cu răbdare și credință, iar părintele Cătălin este mereu alături, cu inimă bună și grijă pentru fiecare. Lucrurile cresc frumos, pas cu pas.',
+    text: 'Se zidește cu răbdare și credință, iar părintele Cătălin este mereu alături, cu inimă bună și grijă pentru fiecare. Lucrurile cresc frumos, pas cu pas.',
     author: 'Aionițoaie Ana-Maria',
     role: 'Enoriașă',
   },
   {
-    text:
-      'Parohia noastră este un început binecuvântat. Părintele Cătălin Ailenei este un om cu har și răbdare, aproape de oameni. Se simte că aici se zidește nu doar o biserică, ci o familie.',
+    text: 'Parohia noastră este un început binecuvântat. Părintele Cătălin Ailenei este un om cu har și răbdare, aproape de oameni. Se simte că aici se zidește nu doar o biserică, ci o familie.',
     author: 'Dorina Budeanu',
     role: 'Enoriașă',
   },
@@ -103,10 +99,7 @@ async function getHomeData() {
               { filename: { not: { contains: 'logo' } } },
               { filename: { not: { contains: 'removebg' } } },
               {
-                OR: [
-                  { mimeType: { startsWith: 'image/' } },
-                  { mimeType: null },
-                ],
+                OR: [{ mimeType: { startsWith: 'image/' } }, { mimeType: null }],
               },
               // Need real dimensions, not 1x1 trackers
               { OR: [{ width: { gt: 400 } }, { width: null }] },
@@ -134,19 +127,18 @@ async function getHomeData() {
 export default async function HomePage() {
   // slujbe speciale (privegheri, sărbători) pentru „Următoarea slujbă” din aplicație
   const specials = await prisma.specialService
-    .findMany({ where: { date: { gte: dataPeste(0), lte: dataPeste(8) } }, select: { date: true, time: true, name: true, place: true } })
+    .findMany({
+      where: { date: { gte: dataPeste(0), lte: dataPeste(8) } },
+      select: { date: true, time: true, name: true, place: true },
+    })
     .catch(() => []);
-  const [{ posts, gallery, cloudinaryAssets, events }, IMG] = await Promise.all([
-    getHomeData(),
-    getImages(),
-  ]);
+  const [{ posts, gallery, cloudinaryAssets, events }, IMG] = await Promise.all([getHomeData(), getImages()]);
 
   // Add more videos here as you upload them to Cloudinary.
   const VIDEOS: VideoItem[] = [
     {
       src: 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/hero.mp4',
-      poster:
-        'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/parhioa/wp-28252.png',
+      poster: 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/parhioa/wp-28252.png',
       caption: 'Prezentarea proiectului bisericii',
     },
   ];
@@ -188,27 +180,27 @@ export default async function HomePage() {
     CURATED_GALLERY.length >= 3
       ? CURATED_GALLERY
       : cloudinaryAssets.length >= 6
-      ? cloudinaryAssets.slice(0, 18).map((a) => ({
-          src: a.url,
-          alt: a.alt || a.publicId.split('/').pop() || 'Foto parohie',
-          caption: a.caption,
-        }))
-      : gallery.length >= 6
-      ? gallery.slice(0, 18).map((m) => ({
-          src: m.url,
-          alt: m.alt || m.filename,
-          caption: m.caption || undefined,
-        }))
-      : [
-          { src: IMG.priestPortrait, alt: 'Pr. Cătălin Ailenei', caption: 'Părintele paroh' },
-          { src: IMG.ctitorPhoto, alt: 'Comunitatea parohiei', caption: 'Comunitatea parohiei' },
-          { src: IMG.liturghie, alt: 'Sfânta Liturghie', caption: 'Sfânta Liturghie' },
-          { src: IMG.iconTeodora, alt: 'Icoana Sf. Teodora', caption: 'Icoana Cuvioasei Teodora' },
-          { src: IMG.handsBranch, alt: 'Credință vie', caption: 'Credință vie' },
-          { src: IMG.handsChurch, alt: 'Lucrarea zidirii', caption: 'Mâini ce zidesc' },
-          { src: IMG.campaignPoster, alt: 'Devino ctitor', caption: 'Devino ctitor' },
-          { src: IMG.parishIcon, alt: 'Icoana parohiei', caption: 'Sub ocrotirea Sf. Teodora' },
-        ];
+        ? cloudinaryAssets.slice(0, 18).map((a) => ({
+            src: a.url,
+            alt: a.alt || a.publicId.split('/').pop() || 'Foto parohie',
+            caption: a.caption,
+          }))
+        : gallery.length >= 6
+          ? gallery.slice(0, 18).map((m) => ({
+              src: m.url,
+              alt: m.alt || m.filename,
+              caption: m.caption || undefined,
+            }))
+          : [
+              { src: IMG.priestPortrait, alt: 'Pr. Cătălin Ailenei', caption: 'Părintele paroh' },
+              { src: IMG.ctitorPhoto, alt: 'Comunitatea parohiei', caption: 'Comunitatea parohiei' },
+              { src: IMG.liturghie, alt: 'Sfânta Liturghie', caption: 'Sfânta Liturghie' },
+              { src: IMG.iconTeodora, alt: 'Icoana Sf. Teodora', caption: 'Icoana Cuvioasei Teodora' },
+              { src: IMG.handsBranch, alt: 'Credință vie', caption: 'Credință vie' },
+              { src: IMG.handsChurch, alt: 'Lucrarea zidirii', caption: 'Mâini ce zidesc' },
+              { src: IMG.campaignPoster, alt: 'Devino ctitor', caption: 'Devino ctitor' },
+              { src: IMG.parishIcon, alt: 'Icoana parohiei', caption: 'Sub ocrotirea Sf. Teodora' },
+            ];
 
   const HERO_SLIDES: HeroSlide[] = [
     {
@@ -288,15 +280,13 @@ export default async function HomePage() {
               Părintele Cătălin Ailenei – <em className="italic text-burgundy">păstor cu inimă de rugăciune</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-5">
-              Cu blândețe și râvnă, părintele Cătălin Ailenei veghează asupra obștii încredințate,
-              purtând în rugăciune sufletele celor ce se adună sub acoperământul Sfintei Cuvioase
-              Teodora. Piatra cea vie a Bisericii se așază mai întâi în inimile credincioșilor, prin
-              harul slujirii și al cuvântului duhovnicesc.
+              Cu blândețe și râvnă, părintele Cătălin Ailenei veghează asupra obștii încredințate, purtând în rugăciune
+              sufletele celor ce se adună sub acoperământul Sfintei Cuvioase Teodora. Piatra cea vie a Bisericii se
+              așază mai întâi în inimile credincioșilor, prin harul slujirii și al cuvântului duhovnicesc.
             </p>
 
             <blockquote className="border-l-4 border-burgundy/60 pl-5 my-6 italic text-burgundy/90 font-serif">
-              „Nu zidim doar biserică de piatră, ci o biserică în inimile noastre — întru care
-              Hristos să poată locui."
+              „Nu zidim doar biserică de piatră, ci o biserică în inimile noastre — întru care Hristos să poată locui.„
               <span className="block not-italic text-xs uppercase tracking-[0.22em] text-burgundy/60 mt-2 font-ceremonial">
                 — Pr. Cătălin Ailenei
               </span>
@@ -304,7 +294,10 @@ export default async function HomePage() {
 
             <ul className="space-y-2.5 mb-7">
               {[
-                { eyebrow: 'Slujire', text: 'Săvârșirea cu evlavie a Sfintei Liturghii și a rânduielilor bisericești.' },
+                {
+                  eyebrow: 'Slujire',
+                  text: 'Săvârșirea cu evlavie a Sfintei Liturghii și a rânduielilor bisericești.',
+                },
                 { eyebrow: 'Duhovnicie', text: 'Spovedanie, cuvânt de folos și călăuzire pe drumul mântuirii.' },
                 { eyebrow: 'Apropiere', text: 'Vizite pastorale, sfeștanii și prezență vie în viața enoriașilor.' },
               ].map((item) => (
@@ -321,7 +314,9 @@ export default async function HomePage() {
             </ul>
 
             <Link href="/despre">
-              <Button size="lg" variant="outline">Despre părintele paroh</Button>
+              <Button size="lg" variant="outline">
+                Despre părintele paroh
+              </Button>
             </Link>
           </FadeIn>
         </div>
@@ -356,13 +351,14 @@ export default async function HomePage() {
               Sub ocrotirea <em className="italic text-burgundy">Sfintei Cuvioase Teodora</em> de la Sihla
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Parohia noastră din Botoșani se află sub binecuvântata ocrotire a Sfintei Cuvioase
-              Teodora de la Sihla — floare aleasă a pustiei și rugătoare neîncetată înaintea lui
-              Hristos. Viața ei, petrecută în post și lacrimi în adâncul pădurilor Neamțului, ne este
-              pildă de răbdare, smerenie și statornicie în credință.
+              Parohia noastră din Botoșani se află sub binecuvântata ocrotire a Sfintei Cuvioase Teodora de la Sihla —
+              floare aleasă a pustiei și rugătoare neîncetată înaintea lui Hristos. Viața ei, petrecută în post și
+              lacrimi în adâncul pădurilor Neamțului, ne este pildă de răbdare, smerenie și statornicie în credință.
             </p>
             <Link href="/misiune">
-              <Button size="lg" variant="outline">Misiunea parohiei</Button>
+              <Button size="lg" variant="outline">
+                Misiunea parohiei
+              </Button>
             </Link>
           </FadeIn>
         </div>
@@ -388,21 +384,22 @@ export default async function HomePage() {
                 Fii ctitor al unei <em className="italic text-burgundy">lucrări sfinte</em>
               </h2>
               <blockquote className="border-l-4 border-burgundy pl-4 my-5 italic text-ink-muted">
-                „Unde sunt doi sau trei adunați în Numele Meu, acolo sunt și Eu în mijlocul lor."{' '}
+                „Unde sunt doi sau trei adunați în Numele Meu, acolo sunt și Eu în mijlocul lor.”{' '}
                 <span className="block text-sm not-italic mt-1 text-burgundy">(Matei 18, 20)</span>
               </blockquote>
               <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
-                Sub ocrotirea <strong className="text-ink">Sfintei Cuvioase Teodora de la Sihla</strong>,
-                zidim cu credință o biserică pentru sufletele care caută mângâiere, luminare și
-                întâlnire cu Dumnezeu. Fiecare dar adus cu inimă curată devine o cărămidă vie în acest
-                lăcaș al harului.
+                Sub ocrotirea <strong className="text-ink">Sfintei Cuvioase Teodora de la Sihla</strong>, zidim cu
+                credință o biserică pentru sufletele care caută mângâiere, luminare și întâlnire cu Dumnezeu. Fiecare
+                dar adus cu inimă curată devine o cărămidă vie în acest lăcaș al harului.
               </p>
               <div className="flex flex-wrap gap-3">
                 <Link href="/donations/strangere-de-fonduri-pentru-construirea-bisericii">
                   <Button size="lg">Sprijină lucrarea parohiei</Button>
                 </Link>
                 <Link href="/campanii">
-                  <Button size="lg" variant="outline">Vezi toate campaniile</Button>
+                  <Button size="lg" variant="outline">
+                    Vezi toate campaniile
+                  </Button>
                 </Link>
               </div>
 
@@ -441,12 +438,8 @@ export default async function HomePage() {
       {/* ============= 6a·. VIDEO SFINȚIREA LOCULUI ============= */}
       <section className="container py-10 sm:py-14">
         <div className="max-w-2xl mx-auto text-center mb-6">
-          <p className="font-ceremonial uppercase text-[11px] tracking-[0.28em] text-gold-dark">
-            Începutul lucrării
-          </p>
-          <h2 className="font-display text-2xl sm:text-3xl text-burgundy mt-2">
-            Sfințirea locului viitoarei biserici
-          </h2>
+          <p className="font-ceremonial uppercase text-[11px] tracking-[0.28em] text-gold-dark">Începutul lucrării</p>
+          <h2 className="font-display text-2xl sm:text-3xl text-burgundy mt-2">Sfințirea locului viitoarei biserici</h2>
         </div>
         <div className="max-w-3xl mx-auto">
           <YoutubeEmbed id="jeetreDXXG4" title="Sfințirea locului viitoarei biserici" />
@@ -462,9 +455,7 @@ export default async function HomePage() {
       <section className="container py-10 sm:py-16 lg:py-20">
         <FadeIn>
           <div className="text-center mb-8 sm:mb-12 max-w-3xl mx-auto">
-            <SectionEyebrow align="center">
-              Misiunea parohiei „Sfânta Cuvioasă Teodora de la Sihla"
-            </SectionEyebrow>
+            <SectionEyebrow align="center">Misiunea parohiei „Sfânta Cuvioasă Teodora de la Sihla”</SectionEyebrow>
             <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
               Zidim credința, slujim cu <em className="italic text-burgundy">dragoste</em>, trăim în rugăciune
             </h2>
@@ -477,20 +468,17 @@ export default async function HomePage() {
             {
               Icon: ChurchIcon,
               title: 'Slujire liturgică',
-              text:
-                'Ne adunăm cu evlavie la Sfânta Liturghie și la toate rânduielile Bisericii, căutând întărirea sufletelor și luminarea vieții noastre în Hristos.',
+              text: 'Ne adunăm cu evlavie la Sfânta Liturghie și la toate rânduielile Bisericii, căutând întărirea sufletelor și luminarea vieții noastre în Hristos.',
             },
             {
               Icon: HandsHeartIcon,
               title: 'Milostenie și grijă',
-              text:
-                'Ne străduim să fim aproape de cei în suferință – bolnavi, bătrâni, copii lipsiți – cu ce putem, din dragoste pentru Dumnezeu și pentru aproapele.',
+              text: 'Ne străduim să fim aproape de cei în suferință – bolnavi, bătrâni, copii lipsiți – cu ce putem, din dragoste pentru Dumnezeu și pentru aproapele.',
             },
             {
               Icon: PrayingHandsIcon,
               title: 'Rugăciune împreună',
-              text:
-                'Rugăciunea este temelia parohiei noastre. Ne unim inimile înaintea Domnului, în unitate și pace, cu nădejde că El primește și osteneala, și tăcerea.',
+              text: 'Rugăciunea este temelia parohiei noastre. Ne unim inimile înaintea Domnului, în unitate și pace, cu nădejde că El primește și osteneala, și tăcerea.',
             },
           ].map((p, i) => (
             <FadeIn key={p.title} delay={i * 0.1}>
@@ -525,9 +513,8 @@ export default async function HomePage() {
               Mărturisirea credinței prin <em className="italic text-gold">rugăciune și cuvânt</em>
             </h2>
             <p className="text-white/90 mb-8 leading-relaxed text-[17px]">
-              Cu ajutorul lui Dumnezeu, slujbele săvârșite în parohia noastră, împreună cu cuvinte de
-              folos, momente duhovnicești și clipe de bucurie creștină, pot fi urmărite și pe canalul
-              nostru de YouTube.
+              Cu ajutorul lui Dumnezeu, slujbele săvârșite în parohia noastră, împreună cu cuvinte de folos, momente
+              duhovnicești și clipe de bucurie creștină, pot fi urmărite și pe canalul nostru de YouTube.
             </p>
             <a
               href="https://www.youtube.com/@Sf%C3%A2ntaCuvioas%C4%83TeodoradelaSihla"
@@ -544,9 +531,7 @@ export default async function HomePage() {
                   </svg>
                 </span>
               </span>
-              <span className="font-ceremonial uppercase text-xs tracking-[0.28em] text-gold">
-                Vezi pe YouTube
-              </span>
+              <span className="font-ceremonial uppercase text-xs tracking-[0.28em] text-gold">Vezi pe YouTube</span>
             </a>
           </FadeIn>
         </div>
@@ -564,8 +549,8 @@ export default async function HomePage() {
             </h2>
             <Brau className="mt-5" />
             <p className="text-ink-muted mt-4 text-[17px]">
-              Sfintele Liturghii, icoanele, lumânările aprinse și clipele de pelerinaj sunt firele
-              vii ale comunității noastre.
+              Sfintele Liturghii, icoanele, lumânările aprinse și clipele de pelerinaj sunt firele vii ale comunității
+              noastre.
             </p>
           </div>
         </FadeIn>
@@ -613,7 +598,8 @@ export default async function HomePage() {
                 <div className="absolute inset-3 rounded-[13px] border border-burgundy/20 pointer-events-none z-10" />
 
                 {/* Image with Byzantine arched bottom */}
-                <div className="relative m-3 mb-0 aspect-square overflow-hidden"
+                <div
+                  className="relative m-3 mb-0 aspect-square overflow-hidden"
                   style={{
                     borderTopLeftRadius: '12px',
                     borderTopRightRadius: '12px',
@@ -648,9 +634,7 @@ export default async function HomePage() {
                     {s.eyebrow}
                     <span className="h-px w-4 bg-gold/70" />
                   </p>
-                  <h3 className="font-display text-lg text-burgundy-dark mb-2 leading-tight">
-                    {s.title}
-                  </h3>
+                  <h3 className="font-display text-lg text-burgundy-dark mb-2 leading-tight">{s.title}</h3>
                   <p className="text-sm text-burgundy/70 leading-relaxed font-serif italic">{s.text}</p>
                 </div>
               </article>
@@ -706,9 +690,7 @@ export default async function HomePage() {
         <div className="container">
           <FadeIn>
             <div className="text-center mb-12 max-w-2xl mx-auto">
-              <SectionEyebrow align="center">
-                Milostenia zidește și suflete, nu doar ziduri
-              </SectionEyebrow>
+              <SectionEyebrow align="center">Milostenia zidește și suflete, nu doar ziduri</SectionEyebrow>
               <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                 Mărturii ale <em className="italic text-burgundy">comunității</em>
               </h2>
@@ -736,9 +718,9 @@ export default async function HomePage() {
             </h2>
             <Brau className="mt-5" />
             <p className="text-ink-muted mt-5 text-[17px] max-w-2xl mx-auto">
-              Parohia „Sfânta Cuvioasă Teodora de la Sihla" se zidește cu nădejde – în piatră și în
-              suflete. Orice jertfă adusă, fie prin donații, redirecționarea impozitului sau
-              voluntariat, devine parte din această lucrare binecuvântată.
+              Parohia „Sfânta Cuvioasă Teodora de la Sihla” se zidește cu nădejde – în piatră și în suflete. Orice
+              jertfă adusă, fie prin donații, redirecționarea impozitului sau voluntariat, devine parte din această
+              lucrare binecuvântată.
             </p>
           </div>
         </FadeIn>
@@ -748,16 +730,14 @@ export default async function HomePage() {
             {
               Icon: GospelIcon,
               title: 'Redirecționează din impozit',
-              text:
-                'Persoanele fizice (3,5%) și firmele (20%) pot susține parohia fără cost. Un gest simplu, dar care zidește.',
+              text: 'Persoanele fizice (3,5%) și firmele (20%) pot susține parohia fără cost. Un gest simplu, dar care zidește.',
               href: '/redirectioneaza-3-5',
               cta: 'Vezi cum',
             },
             {
               Icon: HandsHeartIcon,
               title: 'Dăruiește pentru comunitate',
-              text:
-                'Prin darul tău, biserica prinde viață, iar cei aflați în nevoi simt mâna lui Dumnezeu.',
+              text: 'Prin darul tău, biserica prinde viață, iar cei aflați în nevoi simt mâna lui Dumnezeu.',
               href: '/donations/strangere-de-fonduri-pentru-construirea-bisericii',
               cta: 'Dăruiește acum',
               highlight: true,
@@ -765,8 +745,7 @@ export default async function HomePage() {
             {
               Icon: KandilaIcon,
               title: 'Fii alături ca voluntar',
-              text:
-                'Biserica are nevoie de oameni, nu doar de bani. Prezența ta contează în orice formă.',
+              text: 'Biserica are nevoie de oameni, nu doar de bani. Prezența ta contează în orice formă.',
               href: '/contact',
               cta: 'Mă alătur',
             },
@@ -799,11 +778,7 @@ export default async function HomePage() {
                       ? 'bg-cream text-burgundy-dark ring-gold/70 shadow-[0_8px_18px_-6px_rgba(0,0,0,0.4)]'
                       : 'text-cream ring-gold/70 shadow-[0_8px_18px_-6px_rgba(101,26,20,0.55)]'
                   }`}
-                  style={
-                    p.highlight
-                      ? undefined
-                      : { background: 'linear-gradient(180deg, #7a201a 0%, #4f120d 100%)' }
-                  }
+                  style={p.highlight ? undefined : { background: 'linear-gradient(180deg, #7a201a 0%, #4f120d 100%)' }}
                 >
                   <p.Icon size={30} />
                 </div>
@@ -843,9 +818,7 @@ export default async function HomePage() {
           <FadeIn>
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
               <div>
-                <SectionEyebrow>
-                  Articole duhovnicești, vești din parohie și cuvinte de folos
-                </SectionEyebrow>
+                <SectionEyebrow>Articole duhovnicești, vești din parohie și cuvinte de folos</SectionEyebrow>
                 <h2 className="font-display text-[26px] sm:text-3xl md:text-4xl lg:text-5xl font-semibold leading-tight">
                   Noutăți din viața parohiei <br />
                   și <em className="italic text-burgundy">gânduri pentru suflet</em>
@@ -940,8 +913,7 @@ export default async function HomePage() {
                     Rămâi aproape de viața parohiei
                   </h2>
                   <p className="font-serif italic text-burgundy/75 mb-7 max-w-md mx-auto">
-                    Primește în căsuța ta vești despre slujbe, pomelnice și cuvinte de folos de la
-                    părintele paroh.
+                    Primește în căsuța ta vești despre slujbe, pomelnice și cuvinte de folos de la părintele paroh.
                   </p>
 
                   <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mb-7 text-sm text-burgundy-dark/80">

@@ -61,11 +61,7 @@ async function fetchCampaignProgress(slug: string, goalRon: number) {
   }
 }
 
-export async function generateMetadata(
-  props: {
-    params: Promise<{ slug: string }>;
-  }
-): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
   const c = findCampaign(params.slug);
   if (!c) return { title: 'Campanie inexistentă', robots: { index: false } };
@@ -87,11 +83,7 @@ export async function generateMetadata(
   };
 }
 
-export default async function DonationCampaignPage(
-  props: {
-    params: Promise<{ slug: string }>;
-  }
-) {
+export default async function DonationCampaignPage(props: { params: Promise<{ slug: string }> }) {
   const params = await props.params;
   const campaign = findCampaign(params.slug);
   if (!campaign) notFound();
@@ -99,9 +91,7 @@ export default async function DonationCampaignPage(
   const isConstruction = campaign.slug === CONSTRUCTION_SLUG;
   // Same goal basis as the homepage "Biserica se ridică" section, so the 3D
   // church shows the SAME real progress on both pages (not 0%).
-  const progress = isConstruction
-    ? await fetchCampaignProgress(campaign.slug, 1_500_000)
-    : null;
+  const progress = isConstruction ? await fetchCampaignProgress(campaign.slug, 1_500_000) : null;
   const IMG = await getImages();
 
   const tiers: PresetTier[] = campaign.presetAmounts.map((amount) => ({
@@ -137,7 +127,11 @@ export default async function DonationCampaignPage(
         <section className="container pt-10 sm:pt-14">
           <div className="max-w-5xl mx-auto">
             <FadeIn>
-              <ChurchRising src={IMG.churchRendering} percent={Math.max(18, progress.percent)} donors={progress.donors} />
+              <ChurchRising
+                src={IMG.churchRendering}
+                percent={Math.max(18, progress.percent)}
+                donors={progress.donors}
+              />
             </FadeIn>
           </div>
         </section>
@@ -152,9 +146,7 @@ export default async function DonationCampaignPage(
         <FadeIn>
           <div className="text-center mb-8">
             <SectionEyebrow align="center">Dăruiește</SectionEyebrow>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">
-              Pune și tu o cărămidă
-            </h2>
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl text-burgundy">Pune și tu o cărămidă</h2>
             <Brau className="mt-5" />
           </div>
         </FadeIn>
@@ -166,8 +158,8 @@ export default async function DonationCampaignPage(
                 <Card className="p-6 sm:p-8 bg-white border border-border shadow-2xl">
                   {!isStripeConfigured && (
                     <div className="mb-5 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800">
-                      ⚠️ Stripe nu e configurat încă. Plățile vor funcționa după ce admin-ul
-                      adaugă <code>STRIPE_SECRET_KEY</code> în setări Railway.
+                      ⚠️ Stripe nu e configurat încă. Plățile vor funcționa după ce admin-ul adaugă{' '}
+                      <code>STRIPE_SECRET_KEY</code> în setări Railway.
                     </div>
                   )}
                   <DonateForm
@@ -216,41 +208,31 @@ export default async function DonationCampaignPage(
                 <div className="flex items-center gap-3 bg-white rounded-xl p-4 border border-border">
                   <User className="h-5 w-5 text-burgundy flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">
-                      Titular
-                    </dt>
-                    <dd className="font-medium text-ink mt-0.5 break-words">
-                      {campaign.bankDetails.holder}
-                    </dd>
+                    <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">Titular</dt>
+                    <dd className="font-medium text-ink mt-0.5 break-words">{campaign.bankDetails.holder}</dd>
                   </div>
                   <CopyButton value={campaign.bankDetails.holder} />
                 </div>
                 <div className="flex items-center gap-3 bg-white rounded-xl p-4 border border-border">
                   <Landmark className="h-5 w-5 text-burgundy flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">
-                      IBAN
-                    </dt>
-                    <dd className="font-mono font-bold text-ink mt-0.5 break-all">
-                      {campaign.bankDetails.iban}
-                    </dd>
+                    <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">IBAN</dt>
+                    <dd className="font-mono font-bold text-ink mt-0.5 break-all">{campaign.bankDetails.iban}</dd>
                   </div>
                   <CopyButton value={campaign.bankDetails.iban} />
                 </div>
                 <div className="flex items-center gap-3 bg-white rounded-xl p-4 border border-border">
                   <Building2 className="h-5 w-5 text-burgundy flex-shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">
-                      Banca
-                    </dt>
+                    <dt className="text-xs uppercase font-bold tracking-wider text-ink-soft">Banca</dt>
                     <dd className="font-medium text-ink mt-0.5">{campaign.bankDetails.bank}</dd>
                   </div>
                   <CopyButton value={campaign.bankDetails.bank} />
                 </div>
               </dl>
               <p className="text-xs text-ink-soft italic text-center mt-4">
-                Sau alegeți <em>„Transfer bancar"</em> în formularul de mai sus pentru a
-                ne anunța că ați făcut transferul.
+                Sau alegeți <em>„Transfer bancar”</em> în formularul de mai sus pentru a ne anunța că ați făcut
+                transferul.
               </p>
             </Card>
           </FadeIn>
@@ -267,7 +249,7 @@ export default async function DonationCampaignPage(
             <div className="border-l-4 border-burgundy bg-white/70 rounded-r-2xl p-6 sm:p-7 mb-8">
               <p className="text-2xl mb-2">📜</p>
               <p className="font-serif italic text-ink leading-relaxed text-lg sm:text-xl">
-                „{campaign.bodyQuote.text}"
+                „{campaign.bodyQuote.text}”
               </p>
               <p className="font-ceremonial text-sm uppercase tracking-[0.18em] text-burgundy mt-3">
                 — {campaign.bodyQuote.author}
@@ -339,12 +321,10 @@ export default async function DonationCampaignPage(
         <div className="container relative max-w-2xl text-center">
           <FadeIn>
             <div className="text-gold text-3xl mb-3">☩</div>
-            <h2 className="font-display text-3xl sm:text-5xl italic mb-4">
-              Pune și tu o cărămidă
-            </h2>
+            <h2 className="font-display text-3xl sm:text-5xl italic mb-4">Pune și tu o cărămidă</h2>
             <p className="text-cream/85 mb-8 leading-relaxed max-w-xl mx-auto">
-              De la 10 cărămizi (29 lei), numele tău va fi pomenit la Sfânta Liturghie și va rămâne
-              în zidul acestei biserici. Împreună o ridicăm.
+              De la 10 cărămizi (29 lei), numele tău va fi pomenit la Sfânta Liturghie și va rămâne în zidul acestei
+              biserici. Împreună o ridicăm.
             </p>
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center items-center">
               <a href="#doneaza">

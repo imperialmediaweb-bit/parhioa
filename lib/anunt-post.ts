@@ -26,11 +26,9 @@ export const ANUNT_POST: AnuntPost = {
   eyebrow: 'Postul Nașterii Domnului',
   title: 'Program de spovedit',
   lines: ['În fiecare Joi, Vineri și Sâmbătă, de la ora 16:00'],
-  location:
-    'Biserica „Buna-Vestire" — Str. Primăverii Nr. 20, Botoșani (casa de prăznuire)',
+  location: 'Biserica „Buna-Vestire" — Str. Primăverii Nr. 20, Botoșani (casa de prăznuire)',
   phone: '0754 857 903',
-  phoneNote:
-    'Bătrânii și bolnavii pot fi spovediți și împărtășiți la domiciliu, la cerere.',
+  phoneNote: 'Bătrânii și bolnavii pot fi spovediți și împărtășiți la domiciliu, la cerere.',
 };
 
 /** Returnează anunțul doar dacă e activ și nu a trecut data `until`. */

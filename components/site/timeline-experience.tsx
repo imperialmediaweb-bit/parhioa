@@ -1,13 +1,7 @@
 'use client';
 
 import { Fragment, useRef, useState } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useReducedMotion,
-  type Variants,
-} from 'framer-motion';
+import { motion, useScroll, useTransform, useReducedMotion, type Variants } from 'framer-motion';
 import { OrthodoxCross } from './cross-divider';
 import { opt } from '@/lib/img';
 
@@ -114,8 +108,7 @@ export function TimelineExperience({ milestones }: { milestones: Milestone[] }) 
         className="absolute left-6 sm:left-1/2 sm:-translate-x-1/2 top-3 bottom-3 w-[2px] rounded-full origin-top"
         style={{
           scaleY: reduce ? 1 : fillScale,
-          background:
-            'linear-gradient(180deg, #EAC784 0%, #c9a361 50%, #EAC784 100%)',
+          background: 'linear-gradient(180deg, #EAC784 0%, #c9a361 50%, #EAC784 100%)',
           boxShadow: '0 0 12px rgba(234,199,132,0.65)',
         }}
         aria-hidden
@@ -153,26 +146,16 @@ export function TimelineExperience({ milestones }: { milestones: Milestone[] }) 
             aspect="aspect-video"
           />
         </motion.figure>
-        <p className="mt-6 font-ceremonial uppercase text-[10px] tracking-[0.32em] text-gold-dark">
-          Drumul continuă
-        </p>
+        <p className="mt-6 font-ceremonial uppercase text-[10px] tracking-[0.32em] text-gold-dark">Drumul continuă</p>
         <p className="mt-2 font-serif italic text-burgundy/65 text-center max-w-sm">
-          „Cu rugăciune și răbdare zidim biserica nu doar din piatră, ci și din inimi."
+          „Cu rugăciune și răbdare zidim biserica nu doar din piatră, ci și din inimi.”
         </p>
       </motion.div>
     </div>
   );
 }
 
-function TimelineItem({
-  m,
-  index,
-  reduce,
-}: {
-  m: Milestone;
-  index: number;
-  reduce: boolean;
-}) {
+function TimelineItem({ m, index, reduce }: { m: Milestone; index: number; reduce: boolean }) {
   const onRight = index % 2 === 1;
   const itemRef = useRef<HTMLLIElement>(null);
 
@@ -271,10 +254,7 @@ function TimelineItem({
               ))}
             </h3>
 
-            <motion.p
-              variants={rise}
-              className="text-[15px] text-burgundy/80 leading-relaxed font-serif"
-            >
+            <motion.p variants={rise} className="text-[15px] text-burgundy/80 leading-relaxed font-serif">
               {m.body}
             </motion.p>
 
@@ -283,11 +263,7 @@ function TimelineItem({
                 variants={rise}
                 className="mt-4 overflow-hidden rounded-[12px] ring-1 ring-gold/40 shadow-[0_14px_30px_-18px_rgba(101,26,20,0.6)]"
               >
-                <TimelineVideo
-                  src={m.video}
-                  poster={opt(m.videoPoster ?? m.image ?? '')}
-                  label={m.title}
-                />
+                <TimelineVideo src={m.video} poster={opt(m.videoPoster ?? m.image ?? '')} label={m.title} />
               </motion.div>
             ) : m.image ? (
               <motion.div
@@ -320,14 +296,10 @@ function TimelineItem({
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, delay: 0.1, ease: EASE }}
           className={`hidden sm:block ${
-            onRight
-              ? 'sm:order-1 sm:col-start-1 sm:text-right'
-              : 'sm:order-2 sm:col-start-2 sm:text-left'
+            onRight ? 'sm:order-1 sm:col-start-1 sm:text-right' : 'sm:order-2 sm:col-start-2 sm:text-left'
           }`}
         >
-          <p className="font-display text-2xl lg:text-4xl text-burgundy-dark leading-tight">
-            {m.date}
-          </p>
+          <p className="font-display text-2xl lg:text-4xl text-burgundy-dark leading-tight">{m.date}</p>
           <p className="font-serif italic text-burgundy/70 mt-1">{m.dateLabel}</p>
         </motion.div>
       </div>

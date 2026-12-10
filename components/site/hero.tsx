@@ -52,11 +52,9 @@ export function Hero({ title, subtitle, breadcrumb, className, legibleTitle }: H
         <div
           className="absolute inset-0 pointer-events-none"
           style={{
-            background:
-              'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(234, 199, 132, 0.22), transparent 60%)',
+            background: 'radial-gradient(ellipse 60% 50% at 50% 0%, rgba(234, 199, 132, 0.22), transparent 60%)',
           }}
         />
-
 
         <div className="relative mx-auto max-w-3xl space-y-5 animate-fade-up">
           <div className="flex justify-center mb-3 drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]">

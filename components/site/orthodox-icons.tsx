@@ -8,13 +8,7 @@ type IconProps = {
 /** Lit candle with flame — for prayer / pomelnice */
 export function CandleIcon({ className, size = 32 }: IconProps) {
   return (
-    <svg
-      viewBox="0 0 24 32"
-      width={size}
-      height={(size * 32) / 24}
-      className={cn(className)}
-      aria-hidden
-    >
+    <svg viewBox="0 0 24 32" width={size} height={(size * 32) / 24} className={cn(className)} aria-hidden>
       <defs>
         <radialGradient id="candle-flame" cx="50%" cy="60%" r="50%">
           <stop offset="0%" stopColor="#FBF6EE" />
@@ -36,13 +30,7 @@ export function CandleIcon({ className, size = 32 }: IconProps) {
       {/* Candle top edge */}
       <ellipse cx="12" cy="17" rx="4" ry="1" fill="currentColor" opacity="0.7" />
       {/* Wax drip */}
-      <path
-        d="M 8 19 Q 7.5 22, 8.2 25"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.2"
-        opacity="0.5"
-      />
+      <path d="M 8 19 Q 7.5 22, 8.2 25" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
     </svg>
   );
 }
@@ -60,29 +48,13 @@ export function CenserIcon({ className, size = 32 }: IconProps) {
       {/* Lid */}
       <path d="M 8 16 Q 16 11, 24 16 L 22 18 L 10 18 Z" fill="currentColor" />
       {/* Bowl */}
-      <path
-        d="M 8 16 Q 16 30, 24 16 Z"
-        fill="currentColor"
-        opacity="0.85"
-      />
+      <path d="M 8 16 Q 16 30, 24 16 Z" fill="currentColor" opacity="0.85" />
       {/* Cross on top */}
       <rect x="15.4" y="6" width="1.2" height="4" fill="currentColor" />
       <rect x="14" y="7.2" width="4" height="1.2" fill="currentColor" />
       {/* Smoke wisps */}
-      <path
-        d="M 14 10 Q 12 8, 14 6 Q 16 4, 14 2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.7"
-        opacity="0.45"
-      />
-      <path
-        d="M 18 10 Q 20 8, 18 6 Q 16 4, 18 2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="0.7"
-        opacity="0.45"
-      />
+      <path d="M 14 10 Q 12 8, 14 6 Q 16 4, 14 2" fill="none" stroke="currentColor" strokeWidth="0.7" opacity="0.45" />
+      <path d="M 18 10 Q 20 8, 18 6 Q 16 4, 18 2" fill="none" stroke="currentColor" strokeWidth="0.7" opacity="0.45" />
     </svg>
   );
 }
@@ -95,10 +67,7 @@ export function ChurchIcon({ className, size = 32 }: IconProps) {
       <rect x="15.5" y="1" width="1" height="5" fill="currentColor" />
       <rect x="14" y="2.5" width="4" height="1" fill="currentColor" />
       {/* Onion dome */}
-      <path
-        d="M 16 6 C 12 6, 11 11, 13 13 L 19 13 C 21 11, 20 6, 16 6 Z"
-        fill="currentColor"
-      />
+      <path d="M 16 6 C 12 6, 11 11, 13 13 L 19 13 C 21 11, 20 6, 16 6 Z" fill="currentColor" />
       {/* Drum below dome */}
       <rect x="12.5" y="13" width="7" height="3" fill="currentColor" />
       {/* Side small domes/towers */}
@@ -122,10 +91,7 @@ export function GospelIcon({ className, size = 32 }: IconProps) {
   return (
     <svg viewBox="0 0 32 32" width={size} height={size} className={className} aria-hidden>
       {/* Book base */}
-      <path
-        d="M 3 8 L 16 6 L 29 8 L 29 26 L 16 27 L 3 26 Z"
-        fill="currentColor"
-      />
+      <path d="M 3 8 L 16 6 L 29 8 L 29 26 L 16 27 L 3 26 Z" fill="currentColor" />
       {/* Spine */}
       <line x1="16" y1="6" x2="16" y2="27" stroke="#3d0f0a" strokeWidth="0.6" opacity="0.5" />
       {/* Page detail */}
@@ -159,16 +125,10 @@ export function KandilaIcon({ className, size = 32 }: IconProps) {
       <line x1="16" y1="2" x2="16" y2="13" stroke="currentColor" strokeWidth="0.8" />
       <circle cx="16" cy="2" r="1.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
       {/* Bowl */}
-      <path
-        d="M 11 13 L 21 13 Q 22 24, 16 26 Q 10 24, 11 13 Z"
-        fill="currentColor"
-      />
+      <path d="M 11 13 L 21 13 Q 22 24, 16 26 Q 10 24, 11 13 Z" fill="currentColor" />
       <ellipse cx="16" cy="13" rx="5" ry="1.2" fill="currentColor" opacity="0.7" />
       {/* Flame inside */}
-      <path
-        d="M 16 15 C 14.5 17, 14 19, 15 20.5 Q 16 21, 17 20.5 C 18 19, 17.5 17, 16 15 Z"
-        fill="#EAC784"
-      />
+      <path d="M 16 15 C 14.5 17, 14 19, 15 20.5 Q 16 21, 17 20.5 C 18 19, 17.5 17, 16 15 Z" fill="#EAC784" />
       <ellipse cx="16" cy="18" rx="0.8" ry="2" fill="#FBF6EE" opacity="0.8" />
     </svg>
   );
@@ -184,11 +144,7 @@ export function HandsHeartIcon({ className, size = 32 }: IconProps) {
         fill="currentColor"
       />
       {/* Left hand */}
-      <path
-        d="M 4 19 Q 4 17, 6 17 L 14 17 L 16 22 L 14 27 L 6 27 Q 4 27, 4 25 Z"
-        fill="currentColor"
-        opacity="0.85"
-      />
+      <path d="M 4 19 Q 4 17, 6 17 L 14 17 L 16 22 L 14 27 L 6 27 Q 4 27, 4 25 Z" fill="currentColor" opacity="0.85" />
       {/* Right hand */}
       <path
         d="M 28 19 Q 28 17, 26 17 L 18 17 L 16 22 L 18 27 L 26 27 Q 28 27, 28 25 Z"
@@ -209,21 +165,11 @@ export function PrayingHandsIcon({ className, size = 32 }: IconProps) {
       {/* Halo */}
       <circle cx="16" cy="6" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
       {/* Left hand */}
-      <path
-        d="M 14 4 Q 12 8, 11 14 L 11 22 Q 12 26, 14 27 L 15.5 27 L 15.5 4 Z"
-        fill="currentColor"
-      />
+      <path d="M 14 4 Q 12 8, 11 14 L 11 22 Q 12 26, 14 27 L 15.5 27 L 15.5 4 Z" fill="currentColor" />
       {/* Right hand */}
-      <path
-        d="M 18 4 Q 20 8, 21 14 L 21 22 Q 20 26, 18 27 L 16.5 27 L 16.5 4 Z"
-        fill="currentColor"
-      />
+      <path d="M 18 4 Q 20 8, 21 14 L 21 22 Q 20 26, 18 27 L 16.5 27 L 16.5 4 Z" fill="currentColor" />
       {/* Wrist shading */}
-      <path
-        d="M 11 22 L 16 22 L 21 22 L 21 24 L 11 24 Z"
-        fill="currentColor"
-        opacity="0.85"
-      />
+      <path d="M 11 22 L 16 22 L 21 22 L 21 24 L 11 24 Z" fill="currentColor" opacity="0.85" />
     </svg>
   );
 }

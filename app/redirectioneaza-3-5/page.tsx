@@ -1,22 +1,10 @@
-import Link from 'next/link';
 import { Brau } from '@/components/site/brau';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { ShimmerButton } from '@/components/magicui/shimmer-button';
-import {
-  CheckCircle2,
-  Mail,
-  Pin,
-  Calendar,
-  Building2,
-  Download,
-  FileText,
-  MessageCircle,
-  Phone,
-} from 'lucide-react';
+import { CheckCircle2, Mail, Pin, Calendar, Building2, Download, FileText, MessageCircle, Phone } from 'lucide-react';
 import { getImages } from '@/lib/images';
 import { pageMetadata } from '@/lib/site';
 
@@ -30,8 +18,7 @@ export const metadata = pageMetadata({
 // Official ANAF form 230, hosted on the Romanian National Tax Authority's
 // portal. Stable URL. The parish CIF the donor needs (48801453) is
 // pre-printed in the "Susține parohia" sub-section just below.
-const ANAF_230_PDF_URL =
-  'https://static.anaf.ro/static/10/Anaf/formulare/Anexa_1_OPANAF_15_2021_an2023.pdf';
+const ANAF_230_PDF_URL = 'https://static.anaf.ro/static/10/Anaf/formulare/Anexa_1_OPANAF_15_2021_an2023.pdf';
 const WHATSAPP_PHONE = '40754857903';
 const WHATSAPP_DISPLAY = '+40 754 857 903';
 const CONTACT_EMAIL = 'contact@parohiasfteodoradelasihla.ro';
@@ -57,20 +44,15 @@ export default async function Redirect35Page() {
                   Fără nici un cost pentru tine, <em className="italic text-burgundy">dar cu impact</em>
                 </h2>
                 <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-                  Fără niciun cost pentru tine, poți contribui la construirea unui loc de rugăciune
-                  pentru comunitatea noastră. Completează formularul și ajută-ne să punem cărămidă
-                  peste cărămidă în Casa Domnului.
+                  Fără niciun cost pentru tine, poți contribui la construirea unui loc de rugăciune pentru comunitatea
+                  noastră. Completează formularul și ajută-ne să punem cărămidă peste cărămidă în Casa Domnului.
                 </p>
-                <a href="#completeaza" >
+                <a href="#completeaza">
                   <Button size="lg">Completează formularul</Button>
                 </a>
               </div>
               <div className="aspect-[4/3] lg:aspect-auto lg:min-h-[400px] overflow-hidden rounded-2xl">
-                <img
-                  src={IMG.redirectChurch}
-                  alt="Biserica viitoare"
-                  className="w-full h-full object-cover"
-                />
+                <img src={IMG.redirectChurch} alt="Biserica viitoare" className="w-full h-full object-cover" />
               </div>
             </div>
           </Card>
@@ -126,32 +108,28 @@ export default async function Redirect35Page() {
             <Brau className="mt-5" />
             <div className="space-y-4 text-ink-muted text-[17px] leading-relaxed text-left">
               <p>
-                Redirecționează 3,5% din impozitul pe venit către Parohia Sfânta Cuvioasă Teodora de
-                la Sihla și devino parte din zidirea primei noastre biserici!
+                Redirecționează 3,5% din impozitul pe venit către Parohia Sfânta Cuvioasă Teodora de la Sihla și devino
+                parte din zidirea primei noastre biserici!
               </p>
               <p>
-                Gestul tău nu te costă nimic! Este vorba de o sumă care oricum ar ajunge la bugetul
-                de stat. Acum, cu o simplă completare a Formularului 230, poți decide ca acești bani
-                să ajute direct comunitatea ta.
+                Gestul tău nu te costă nimic! Este vorba de o sumă care oricum ar ajunge la bugetul de stat. Acum, cu o
+                simplă completare a Formularului 230, poți decide ca acești bani să ajute direct comunitatea ta.
               </p>
-              <p className="font-display text-xl italic text-burgundy text-center mt-6">
-                De ce să faci asta?
+              <p className="font-display text-xl italic text-burgundy text-center mt-6">De ce să faci asta?</p>
+              <p>
+                Pentru că fiecare formular înseamnă o cărămidă în plus la temelia unei biserici unde generații întregi
+                se vor ruga, se vor boteza, se vor cununa și vor primi binecuvântarea lui Dumnezeu.
               </p>
               <p>
-                Pentru că fiecare formular înseamnă o cărămidă în plus la temelia unei biserici unde
-                generații întregi se vor ruga, se vor boteza, se vor cununa și vor primi binecuvântarea
-                lui Dumnezeu.
-              </p>
-              <p>
-                În plus, o parte din fonduri va merge către sprijinirea familiilor aflate în
-                dificultăți: copii, bătrâni, bolnavi, oameni care au nevoie de ajutorul nostru.
+                În plus, o parte din fonduri va merge către sprijinirea familiilor aflate în dificultăți: copii,
+                bătrâni, bolnavi, oameni care au nevoie de ajutorul nostru.
               </p>
               <p className="text-center font-display text-xl italic text-burgundy mt-6">
                 Este un act simplu, dar cu impact uriaș!
               </p>
               <p className="text-center">
-                Cu doar câteva minute din timpul tău, poți transforma 3,5% din impozitul pe venit
-                într-o lucrare de credință și iubire.
+                Cu doar câteva minute din timpul tău, poți transforma 3,5% din impozitul pe venit într-o lucrare de
+                credință și iubire.
               </p>
             </div>
           </FadeIn>
@@ -172,8 +150,8 @@ export default async function Redirect35Page() {
                   1
                 </span>
                 <p className="text-ink-muted leading-relaxed pt-1">
-                  <strong className="text-ink">Completează formularul</strong> de mai jos direct
-                  online. Poți completa și semna digital, fără programe speciale.
+                  <strong className="text-ink">Completează formularul</strong> de mai jos direct online. Poți completa
+                  și semna digital, fără programe speciale.
                 </p>
               </li>
               <li className="flex gap-4">
@@ -181,8 +159,7 @@ export default async function Redirect35Page() {
                   2
                 </span>
                 <p className="text-ink-muted leading-relaxed pt-1">
-                  <strong className="text-ink">După completare</strong>, descarcă PDF-ul generat
-                  cu semnătura ta.
+                  <strong className="text-ink">După completare</strong>, descarcă PDF-ul generat cu semnătura ta.
                 </p>
               </li>
               <li className="flex gap-4">
@@ -195,10 +172,7 @@ export default async function Redirect35Page() {
                     {CONTACT_EMAIL}
                   </a>{' '}
                   sau pe{' '}
-                  <a
-                    href={`https://wa.me/${WHATSAPP_PHONE}`}
-                    className="text-burgundy hover:underline"
-                  >
+                  <a href={`https://wa.me/${WHATSAPP_PHONE}`} className="text-burgundy hover:underline">
                     WhatsApp la {WHATSAPP_DISPLAY}
                   </a>
                   .
@@ -209,9 +183,8 @@ export default async function Redirect35Page() {
                   4
                 </span>
                 <p className="text-ink-muted leading-relaxed pt-1">
-                  <strong className="text-ink">(opțional)</strong> Dacă preferi, poți descărca
-                  formularul, îl completezi de mână, îl semnezi și ne poți trimite o poză clară cu
-                  el tot pe WhatsApp.
+                  <strong className="text-ink">(opțional)</strong> Dacă preferi, poți descărca formularul, îl completezi
+                  de mână, îl semnezi și ne poți trimite o poză clară cu el tot pe WhatsApp.
                 </p>
               </li>
             </ol>
@@ -224,9 +197,7 @@ export default async function Redirect35Page() {
                 <p className="font-ceremonial uppercase text-xs tracking-[0.18em] text-burgundy mb-4">
                   Formularul ANAF 230
                 </p>
-                <h3 className="font-display text-2xl font-semibold mb-5">
-                  Descarcă formularul
-                </h3>
+                <h3 className="font-display text-2xl font-semibold mb-5">Descarcă formularul</h3>
                 <div className="relative mx-auto max-w-[300px] mb-6">
                   <img
                     src={IMG.redirectForm}
@@ -236,8 +207,8 @@ export default async function Redirect35Page() {
                   <div className="absolute inset-0 bg-gradient-to-t from-burgundy/10 to-transparent rounded-lg pointer-events-none" />
                 </div>
                 <p className="text-sm text-ink-muted mb-6">
-                  Descarcă PDF-ul oficial al Formularului 230 — completează manual sau
-                  electronic și trimite-l către parohie.
+                  Descarcă PDF-ul oficial al Formularului 230 — completează manual sau electronic și trimite-l către
+                  parohie.
                 </p>
                 <a
                   href={ANAF_230_PDF_URL}
@@ -249,8 +220,8 @@ export default async function Redirect35Page() {
                   Descarcă formular 230 (PDF)
                 </a>
                 <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-                  Se deschide PDF-ul oficial al ANAF. Îl completați acasă cu pixul
-                  sau electronic, apoi îl trimiteți la ANAF sau direct nouă la{' '}
+                  Se deschide PDF-ul oficial al ANAF. Îl completați acasă cu pixul sau electronic, apoi îl trimiteți la
+                  ANAF sau direct nouă la{' '}
                   <a href={`mailto:${CONTACT_EMAIL}`} className="text-burgundy underline">
                     {CONTACT_EMAIL}
                   </a>{' '}
@@ -270,9 +241,8 @@ export default async function Redirect35Page() {
               Sau completați direct online
             </h2>
             <p className="text-ink-muted text-[17px] leading-relaxed mb-6 max-w-2xl mx-auto">
-              Dacă aveți cont pe <strong>Spațiul Privat Virtual</strong> al ANAF,
-              puteți depune formularul 230 electronic, semnat cu semnătură
-              electronică. Nu trebuie să imprimați nimic.
+              Dacă aveți cont pe <strong>Spațiul Privat Virtual</strong> al ANAF, puteți depune formularul 230
+              electronic, semnat cu semnătură electronică. Nu trebuie să imprimați nimic.
             </p>
             <a
               href="https://www.anaf.ro/anaf/internet/ANAF/servicii_online/inreg_inrol_pf_pj_spv"
@@ -329,8 +299,8 @@ export default async function Redirect35Page() {
             </h2>
             <Brau className="mt-5" />
             <p className="text-center text-ink-muted max-w-2xl mx-auto mb-10">
-              Parohia noastră este înregistrată oficial și are toate documentele necesare pentru a
-              putea primi redirecționarea celor 3,5% din impozitul pe venit. Iată informațiile complete:
+              Parohia noastră este înregistrată oficial și are toate documentele necesare pentru a putea primi
+              redirecționarea celor 3,5% din impozitul pe venit. Iată informațiile complete:
             </p>
 
             <div className="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
@@ -340,12 +310,12 @@ export default async function Redirect35Page() {
                 </h3>
                 <ul className="space-y-2 text-ink-muted text-sm">
                   <li>
-                    <strong className="text-ink">Denumire:</strong> Parohia „Sfânta Cuvioasă Teodora
-                    de la Sihla&quot; – Botoșani
+                    <strong className="text-ink">Denumire:</strong> Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; –
+                    Botoșani
                   </li>
                   <li>
-                    <strong className="text-ink">Adresă:</strong> Județul Botoșani, Municipiul
-                    Botoșani, Strada Pacea, Nr. 45B
+                    <strong className="text-ink">Adresă:</strong> Județul Botoșani, Municipiul Botoșani, Strada Pacea,
+                    Nr. 45B
                   </li>
                   <li>
                     <strong className="text-ink">CIF/CUI:</strong> 48801453
@@ -362,15 +332,14 @@ export default async function Redirect35Page() {
                 </h3>
                 <ul className="space-y-2 text-ink-muted text-sm">
                   <li>
-                    <strong className="text-ink">Decizie de înființare:</strong> Decizia nr. 60/2022
-                    emisă de Mitropolia Moldovei și Bucovinei
+                    <strong className="text-ink">Decizie de înființare:</strong> Decizia nr. 60/2022 emisă de Mitropolia
+                    Moldovei și Bucovinei
                   </li>
                   <li>
                     <strong className="text-ink">Data înființării:</strong> 23 noiembrie 2022
                   </li>
                   <li>
-                    <strong className="text-ink">Aparține de:</strong> Protopopiatul Botoșani,
-                    Arhiepiscopia Iașilor
+                    <strong className="text-ink">Aparține de:</strong> Protopopiatul Botoșani, Arhiepiscopia Iașilor
                   </li>
                 </ul>
               </div>
@@ -388,10 +357,7 @@ export default async function Redirect35Page() {
               </p>
               <p className="text-ink">
                 <strong>WhatsApp:</strong>{' '}
-                <a
-                  href={`https://wa.me/${WHATSAPP_PHONE}`}
-                  className="hover:text-burgundy"
-                >
+                <a href={`https://wa.me/${WHATSAPP_PHONE}`} className="hover:text-burgundy">
                   {WHATSAPP_DISPLAY}
                 </a>
               </p>

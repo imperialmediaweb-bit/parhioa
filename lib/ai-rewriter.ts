@@ -9,7 +9,9 @@ import { stripEmoji } from './utils';
  * of days into a bullet list.
  */
 function formatBodyFromRaw(raw: string, link: string): string {
-  let t = stripEmoji(raw || '').replace(/[ \t ]+/g, ' ').trim();
+  let t = stripEmoji(raw || '')
+    .replace(/[ \t ]+/g, ' ')
+    .trim();
   if (!t) return '';
 
   // Put structural markers on their own lines.
@@ -17,10 +19,7 @@ function formatBodyFromRaw(raw: string, link: string): string {
   t = t.replace(/\s*(Loca[țt]ia[:：])/gi, '\n\n$1 ');
   t = t.replace(/\s*(V[ăa] a[șs]tept[ăa]m)/g, '\n\n$1');
   // Each day of the week starts a new line (program entries).
-  t = t.replace(
-    /\s+(Luni|Mar[țt]i|Miercuri|Joi|Vineri|S[âa]mb[ăa]t[ăa]|Duminic[ăa])([,:]| –| -| ora)/g,
-    '\n$1$2',
-  );
+  t = t.replace(/\s+(Luni|Mar[țt]i|Miercuri|Joi|Vineri|S[âa]mb[ăa]t[ăa]|Duminic[ăa])([,:]| –| -| ora)/g, '\n$1$2');
 
   const blocks = t
     .split(/\n\n+/)
@@ -47,9 +46,7 @@ function formatBodyFromRaw(raw: string, link: string): string {
   return sanitizePostHtml(html);
 }
 
-const client = process.env.OPENAI_API_KEY
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+const client = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
 
 export interface RewrittenArticle {
   title: string;
@@ -137,14 +134,9 @@ Rescrie acest text ca articol de blog parohial. Răspunde DOAR cu JSON-ul cerut,
 
     const raw = completion.choices[0]?.message?.content || '{}';
     const parsed = JSON.parse(raw) as Partial<RewrittenArticle>;
-    const validCategories: RewrittenArticle['category'][] = [
-      'Vești din parohie',
-      'Lucrări',
-      'Evenimente',
-      'Slujbe',
-    ];
+    const validCategories: RewrittenArticle['category'][] = ['Vești din parohie', 'Lucrări', 'Evenimente', 'Slujbe'];
     const category =
-      parsed.category && validCategories.includes(parsed.category as any)
+      parsed.category && validCategories.includes(parsed.category as RewrittenArticle['category'])
         ? (parsed.category as RewrittenArticle['category'])
         : fallbackCategory;
 
@@ -171,21 +163,19 @@ Rescrie acest text ca articol de blog parohial. Răspunde DOAR cu JSON-ul cerut,
 
 function inferCategory(text: string): RewrittenArticle['category'] {
   const t = text.toLowerCase();
-  if (/(zidire|cărămid|temelie|biseric.+ constru|sfinț.+ loc|piatră de temelie|șantier|racordare|construcț|lucrăr)/.test(t))
+  if (
+    /(zidire|cărămid|temelie|biseric.+ constru|sfinț.+ loc|piatră de temelie|șantier|racordare|construcț|lucrăr)/.test(
+      t,
+    )
+  )
     return 'Lucrări';
-  if (/(conferinț|întâlnire|hram|pelerinaj|seminar|simpozion|eveniment|participă)/.test(t))
-    return 'Evenimente';
-  if (/(liturghie|vecernie|maslu|acatist|parastas|botez|cununie|spovedanie)/.test(t))
-    return 'Slujbe';
+  if (/(conferinț|întâlnire|hram|pelerinaj|seminar|simpozion|eveniment|participă)/.test(t)) return 'Evenimente';
+  if (/(liturghie|vecernie|maslu|acatist|parastas|botez|cununie|spovedanie)/.test(t)) return 'Slujbe';
   return 'Vești din parohie';
 }
 
 function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function escapeAttr(s: string): string {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { CalendarDays, Clock, MapPin, ArrowRight } from 'lucide-react';
+import { CalendarDays, Clock, MapPin } from 'lucide-react';
 
 interface EventItem {
   id: number;
@@ -16,9 +16,7 @@ function dayNum(d: Date): string {
   return new Intl.DateTimeFormat('ro-RO', { timeZone: TZ, day: '2-digit' }).format(d);
 }
 function monthShort(d: Date): string {
-  return new Intl.DateTimeFormat('ro-RO', { timeZone: TZ, month: 'short' })
-    .format(d)
-    .replace('.', '');
+  return new Intl.DateTimeFormat('ro-RO', { timeZone: TZ, month: 'short' }).format(d).replace('.', '');
 }
 function weekday(d: Date): string {
   return new Intl.DateTimeFormat('ro-RO', { timeZone: TZ, weekday: 'long' }).format(d);
@@ -43,9 +41,7 @@ export function Evenimente({ events }: { events: EventItem[] }) {
             <CalendarDays className="h-5 w-5" />
           </span>
           <div>
-            <p className="font-display text-xl sm:text-2xl text-burgundy leading-none">
-              Slujbe & evenimente
-            </p>
+            <p className="font-display text-xl sm:text-2xl text-burgundy leading-none">Slujbe & evenimente</p>
             <p className="text-xs text-ink-soft mt-1">Ce urmează la parohie — privegheri, Sfântul Maslu, acatiste</p>
           </div>
         </div>

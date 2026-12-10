@@ -4,15 +4,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Trash2 } from 'lucide-react';
 
-export function DeletePostButton({
-  id,
-  title,
-  adminKey,
-}: {
-  id: number;
-  title: string;
-  adminKey?: string;
-}) {
+export function DeletePostButton({ id, title, adminKey }: { id: number; title: string; adminKey?: string }) {
   const [pending, startTransition] = useTransition();
   const [confirm, setConfirm] = useState(false);
   const router = useRouter();
@@ -45,10 +37,7 @@ export function DeletePostButton({
         >
           {pending ? '…' : 'Da, șterge'}
         </button>
-        <button
-          onClick={() => setConfirm(false)}
-          className="px-2 py-0.5 text-xs bg-gray-200 rounded hover:bg-gray-300"
-        >
+        <button onClick={() => setConfirm(false)} className="px-2 py-0.5 text-xs bg-gray-200 rounded hover:bg-gray-300">
           Nu
         </button>
       </span>

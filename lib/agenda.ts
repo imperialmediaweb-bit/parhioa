@@ -1,8 +1,6 @@
 import OpenAI from 'openai';
 
-const client = process.env.OPENAI_API_KEY
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+const client = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
 
 export interface ParsedAgenda {
   /** Local date in Romania, "YYYY-MM-DD" (empty if the AI couldn't find one). */
@@ -36,13 +34,7 @@ function isRomaniaDST(y: number, m1: number, d: number): boolean {
  * into the correct UTC instant, accounting for EET/EEST. The server runs in
  * UTC, so storing the right instant keeps display correct everywhere.
  */
-export function romaniaWallToUtc(
-  y: number,
-  m1: number,
-  d: number,
-  h = 0,
-  min = 0,
-): Date {
+export function romaniaWallToUtc(y: number, m1: number, d: number, h = 0, min = 0): Date {
   const offset = isRomaniaDST(y, m1, d) ? 3 : 2;
   return new Date(Date.UTC(y, m1 - 1, d, h - offset, min));
 }
@@ -101,9 +93,7 @@ Reguli: „la 5" fără alt context pentru un preot înseamnă de obicei 17:00 (
       ],
       response_format: { type: 'json_object' },
     });
-    const parsed = JSON.parse(
-      completion.choices[0]?.message?.content || '{}',
-    ) as Partial<ParsedAgenda>;
+    const parsed = JSON.parse(completion.choices[0]?.message?.content || '{}') as Partial<ParsedAgenda>;
 
     const date = /^\d{4}-\d{2}-\d{2}$/.test(parsed.date || '') ? parsed.date! : '';
     const time = /^\d{2}:\d{2}$/.test(parsed.time || '') ? parsed.time! : '';

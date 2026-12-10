@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, type ThreeElements } from '@react-three/fiber';
 import { OrbitControls, ContactShadows, Environment, Edges } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -46,7 +46,9 @@ function makeBrickTexture() {
   const g = c.getContext('2d')!;
   g.fillStyle = '#cdbfa8'; // mortar
   g.fillRect(0, 0, 256, 128);
-  const rows = 8, bw = 32, bh = 128 / rows;
+  const rows = 8,
+    bw = 32,
+    bh = 128 / rows;
   const tones = ['#9c4f2e', '#a85a35', '#8f4527', '#b0623b', '#964a2c'];
   for (let r = 0; r < rows; r++) {
     const off = r % 2 ? bw / 2 : 0;
@@ -119,19 +121,37 @@ function Ghost({ color = WHITE_SHADE }: { color?: string }) {
 function Outline({ built }: { built: boolean }) {
   return (
     <Edges threshold={28}>
-      <lineBasicMaterial color={built ? '#1c1c1c' : '#6e5a40'} transparent opacity={built ? 0.8 : 0.42} depthWrite={false} />
+      <lineBasicMaterial
+        color={built ? '#1c1c1c' : '#6e5a40'}
+        transparent
+        opacity={built ? 0.8 : 0.42}
+        depthWrite={false}
+      />
     </Edges>
   );
 }
 
 /** O piesă care e fie construită (solidă), fie „fantomă”. */
-function Part({ built, color, roughness = 0.9, metalness = 0, ghostColor, children, ...props }: any) {
+type PartProps = ThreeElements['mesh'] & {
+  built: boolean;
+  color: string;
+  roughness?: number;
+  metalness?: number;
+  ghostColor?: string;
+};
+
+function Part({ built, color, roughness = 0.9, metalness = 0, ghostColor, children, ...props }: PartProps) {
   return (
     <mesh castShadow={built} receiveShadow {...props}>
       {children}
       <Outline built={built} />
       {built ? (
-        <meshStandardMaterial color={color} roughness={roughness} metalness={metalness} envMapIntensity={color === ROOF || color === ROOF_EDGE ? 0.35 : 1} />
+        <meshStandardMaterial
+          color={color}
+          roughness={roughness}
+          metalness={metalness}
+          envMapIntensity={color === ROOF || color === ROOF_EDGE ? 0.35 : 1}
+        />
       ) : (
         <Ghost color={ghostColor} />
       )}
@@ -155,15 +175,38 @@ function bellRoof(r: number, h: number, segs = 8) {
 /** Acoperiș în patru ape, cu streașină. */
 function hipRoof(a: number, b: number, h: number, ridge: number) {
   const v = [
-    [-a, 0, -b], [a, 0, -b], [a, 0, b], [-a, 0, b], // bază
-    [-ridge, h, 0], [ridge, h, 0], // coamă
+    [-a, 0, -b],
+    [a, 0, -b],
+    [a, 0, b],
+    [-a, 0, b], // bază
+    [-ridge, h, 0],
+    [ridge, h, 0], // coamă
   ];
   const idx = [
-    0, 4, 1, 1, 4, 5, // nord
-    3, 2, 4, 2, 5, 4, // sud
-    0, 3, 4, // vest
-    1, 5, 2, // est
-    0, 1, 2, 0, 2, 3, // dedesubt
+    0,
+    4,
+    1,
+    1,
+    4,
+    5, // nord
+    3,
+    2,
+    4,
+    2,
+    5,
+    4, // sud
+    0,
+    3,
+    4, // vest
+    1,
+    5,
+    2, // est
+    0,
+    1,
+    2,
+    0,
+    2,
+    3, // dedesubt
   ];
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(v.flat(), 3));
@@ -191,6 +234,8 @@ function Cross({ built, position, s = 1 }: { built: boolean; position: [number, 
 type WallSpec =
   | { kind: 'box'; size: [number, number]; pos: [number, number] } // [lungime x, lățime z], centru [x,z]
   | { kind: 'cyl'; r: number; pos: [number, number]; theta: number; apse?: boolean }; // semicerc spre exterior
+
+type CylWall = Extract<WallSpec, { kind: 'cyl' }>;
 
 const WALLS: WallSpec[] = [
   { kind: 'box', size: [3.2, 1.9], pos: [-0.6, 0] }, // pronaos + naos
@@ -288,9 +333,7 @@ function Walls({ frac, finished, clip }: { frac: number; finished: boolean; clip
             </mesh>
           ) : (
             <>
-              {frac > 0 && (
-                <BrickShell w={w} map={w.kind === 'cyl' ? brickCyl : brickBox} clip={clip} />
-              )}
+              {frac > 0 && <BrickShell w={w} map={w.kind === 'cyl' ? brickCyl : brickBox} clip={clip} />}
               <mesh>
                 <WallGeo w={w} height={H} />
                 <Outline built={false} />
@@ -351,7 +394,7 @@ function Walls({ frac, finished, clip }: { frac: number; finished: boolean; clip
 }
 
 /** Turla: bază octogonală, două rânduri de streșini, tambur cu ferestre, coif. */
-function Tower({ walls, roofs, tower, cross }: { walls: boolean; roofs: boolean; tower: boolean; cross: boolean }) {
+function Tower({ tower, cross }: { tower: boolean; cross: boolean }) {
   const skirt1 = useMemo(() => bellRoof(1.0, 0.4, 8), []);
   const skirt2 = useMemo(() => bellRoof(0.8, 0.34, 8), []);
   const cap = useMemo(() => bellRoof(0.62, 1.3, 8), []);
@@ -366,7 +409,14 @@ function Tower({ walls, roofs, tower, cross }: { walls: boolean; roofs: boolean;
       <Part built={tower} color={WHITE} position={[0, y1 + 0.36, 0]}>
         <cylinderGeometry args={[0.5, 0.5, 0.5, 8]} />
       </Part>
-      <Part built={tower} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[0, y1 + 0.6, 0]} geometry={skirt2} />
+      <Part
+        built={tower}
+        color={ROOF}
+        roughness={0.7}
+        ghostColor={ROOF}
+        position={[0, y1 + 0.6, 0]}
+        geometry={skirt2}
+      />
       {/* tamburul înalt cu ferestre */}
       <Part built={tower} color={WHITE} position={[0, y1 + 1.24, 0]}>
         <cylinderGeometry args={[0.42, 0.42, 1.16, 8]} />
@@ -484,11 +534,26 @@ function Church({
     const per = 2 * (3.2 + 1.9);
     for (let i = 0; i < n; i++) {
       const s = ((i * 0.37 + 0.11) % 1) * per;
-      let x = -2.2, z = -0.95, ry = 0;
-      if (s < 3.2) { x = -2.2 + s; z = 0.95; ry = 0; }
-      else if (s < 5.1) { x = 1.0 - 0.05; z = 0.95 - (s - 3.2); ry = Math.PI / 2; }
-      else if (s < 8.3) { x = 1.0 - (s - 5.1); z = -0.95; ry = 0; }
-      else { x = -2.2 + 0.05; z = -0.95 + (s - 8.3); ry = Math.PI / 2; }
+      let x = -2.2,
+        z = -0.95,
+        ry = 0;
+      if (s < 3.2) {
+        x = -2.2 + s;
+        z = 0.95;
+        ry = 0;
+      } else if (s < 5.1) {
+        x = 1.0 - 0.05;
+        z = 0.95 - (s - 3.2);
+        ry = Math.PI / 2;
+      } else if (s < 8.3) {
+        x = 1.0 - (s - 5.1);
+        z = -0.95;
+        ry = 0;
+      } else {
+        x = -2.2 + 0.05;
+        z = -0.95 + (s - 8.3);
+        ry = Math.PI / 2;
+      }
       const zz = z > 0 ? z - 0.05 : z + 0.05;
       out.push({ id: dropKey * 1000 + i, x, z: zz, ry, y: wallTop + 0.05 + Math.floor(i / 12) * 0.1, delay: i * 0.14 });
     }
@@ -524,14 +589,9 @@ function Church({
         <Part built={built(STAGE_AT.temelie)} color={CONCRETE} position={[-0.6, Y0 / 2, 0]}>
           <boxGeometry args={[3.35, Y0, 2.05]} />
         </Part>
-        {WALLS.filter((w) => w.kind === 'cyl').map((w, i) => (
-          <Part
-            key={i}
-            built={built(STAGE_AT.temelie)}
-            color={CONCRETE}
-            position={[w.pos[0], Y0 / 2, w.pos[1]]}
-          >
-            <cylinderGeometry args={[(w as any).r + 0.07, (w as any).r + 0.07, Y0, 20, 1, false, (w as any).theta, Math.PI]} />
+        {WALLS.filter((w): w is CylWall => w.kind === 'cyl').map((w, i) => (
+          <Part key={i} built={built(STAGE_AT.temelie)} color={CONCRETE} position={[w.pos[0], Y0 / 2, w.pos[1]]}>
+            <cylinderGeometry args={[w.r + 0.07, w.r + 0.07, Y0, 20, 1, false, w.theta, Math.PI]} />
           </Part>
         ))}
       </group>
@@ -540,10 +600,38 @@ function Church({
 
       {/* acoperișurile */}
       <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[-1.2, TOP, 0]} geometry={hip} />
-      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[TX, TOP, 0.95]} geometry={apseRoof} />
-      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[TX, TOP, -0.95]} geometry={apseRoof} />
-      <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[1.05, TOP, 0]} geometry={altarRoof} />
-      <Part built={roofs} color={ROOF_EDGE} roughness={0.7} ghostColor={ROOF} position={[TX - 0.05, TOP, 0]} geometry={naosRoof} />
+      <Part
+        built={roofs}
+        color={ROOF}
+        roughness={0.7}
+        ghostColor={ROOF}
+        position={[TX, TOP, 0.95]}
+        geometry={apseRoof}
+      />
+      <Part
+        built={roofs}
+        color={ROOF}
+        roughness={0.7}
+        ghostColor={ROOF}
+        position={[TX, TOP, -0.95]}
+        geometry={apseRoof}
+      />
+      <Part
+        built={roofs}
+        color={ROOF}
+        roughness={0.7}
+        ghostColor={ROOF}
+        position={[1.05, TOP, 0]}
+        geometry={altarRoof}
+      />
+      <Part
+        built={roofs}
+        color={ROOF_EDGE}
+        roughness={0.7}
+        ghostColor={ROOF}
+        position={[TX - 0.05, TOP, 0]}
+        geometry={naosRoof}
+      />
 
       {/* pridvorul cu coloane (latura de sud) */}
       <group position={[-1.6, 0, 1.38]}>
@@ -560,10 +648,18 @@ function Church({
         <Part built={built(STAGE_AT.temelie)} color={CONCRETE} position={[0, Y0 / 2, 0]}>
           <boxGeometry args={[0.8, Y0, 0.7]} />
         </Part>
-        <Part built={roofs} color={ROOF} roughness={0.7} ghostColor={ROOF} position={[0, Y0 + 0.8, 0]} rotation={[0, Math.PI / 4, 0]} geometry={porchRoof} />
+        <Part
+          built={roofs}
+          color={ROOF}
+          roughness={0.7}
+          ghostColor={ROOF}
+          position={[0, Y0 + 0.8, 0]}
+          rotation={[0, Math.PI / 4, 0]}
+          geometry={porchRoof}
+        />
       </group>
 
-      <Tower walls={finished} roofs={roofs} tower={tower} cross={cross} />
+      <Tower tower={tower} cross={cross} />
 
       {/* crucile: pe coama pronaosului și pe turlele absidelor */}
       <Cross built={cross} position={[-1.62, TOP + 1.5 + 0.3, 0]} />
@@ -611,7 +707,7 @@ export default function Church3D({
         frameloop={visible ? 'always' : 'never'}
         camera={{ position: [6.4, 3.8, 6.8], fov: 40 }}
         dpr={light ? [1, 1.5] : [1, 2]}
-        gl={{ antialias: !light, powerPreference: 'low-power', localClippingEnabled: true } as any}
+        gl={{ antialias: !light, powerPreference: 'low-power' }}
         onCreated={({ gl }) => {
           gl.localClippingEnabled = true;
         }}

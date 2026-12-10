@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Loader2, ImageDown } from 'lucide-react';
+import { errorMessage } from '@/lib/errors';
 
 interface Result {
   candidates: number;
@@ -35,8 +36,8 @@ export function RefetchImagesButton({ adminKey }: { adminKey?: string }) {
       const data = await res.json();
       if (!res.ok) setError(data?.error || 'Eroare');
       else setResult(data);
-    } catch (e: any) {
-      setError(e?.message || 'Eroare rețea');
+    } catch (e) {
+      setError(errorMessage(e) || 'Eroare rețea');
     } finally {
       setPending(false);
     }
@@ -44,14 +45,11 @@ export function RefetchImagesButton({ adminKey }: { adminKey?: string }) {
 
   return (
     <div className="rounded-2xl border border-border bg-white p-5">
-      <h2 className="font-display text-xl text-burgundy mb-2">
-        Recuperare poze originale Facebook
-      </h2>
+      <h2 className="font-display text-xl text-burgundy mb-2">Recuperare poze originale Facebook</h2>
       <p className="text-xs text-ink-soft mb-4 leading-relaxed">
-        Pentru fiecare articol importat de pe Facebook care nu are imagine
-        (logo-ul rss.app a fost ignorat ca poză duplicat), încearcă să extragă
-        poza adevărată din pagina Facebook (via mbasic + og:image), o urcă
-        pe Cloudinary și o atașează articolului.
+        Pentru fiecare articol importat de pe Facebook care nu are imagine (logo-ul rss.app a fost ignorat ca poză
+        duplicat), încearcă să extragă poza adevărată din pagina Facebook (via mbasic + og:image), o urcă pe Cloudinary
+        și o atașează articolului.
       </p>
       <button
         onClick={onClick}
@@ -69,11 +67,7 @@ export function RefetchImagesButton({ adminKey }: { adminKey?: string }) {
         )}
       </button>
 
-      {error && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">{error}</div>}
 
       {result && (
         <div className="mt-5 space-y-3">
@@ -83,9 +77,7 @@ export function RefetchImagesButton({ adminKey }: { adminKey?: string }) {
             <Stat value={result.failed} label="eșuate" color="red" />
           </div>
           <details className="text-xs">
-            <summary className="cursor-pointer text-burgundy hover:underline">
-              Vezi log ({result.log.length})
-            </summary>
+            <summary className="cursor-pointer text-burgundy hover:underline">Vezi log ({result.log.length})</summary>
             <div className="mt-2 p-3 bg-cream-card/60 rounded-lg font-mono text-[11px] leading-relaxed max-h-80 overflow-y-auto">
               {result.log.map((l, i) => (
                 <div key={i}>{l}</div>
@@ -94,9 +86,8 @@ export function RefetchImagesButton({ adminKey }: { adminKey?: string }) {
           </details>
           {result.failed > 0 && (
             <p className="text-xs text-ink-soft italic">
-              Facebook blochează scraper-ele agresiv. Pentru cele eșuate, ai 2
-              opțiuni: deschizi articolul din /admin/blog și pui manual URL-ul
-              imaginii (salvezi poza din Facebook pe Cloudinary cu drag&drop pe
+              Facebook blochează scraper-ele agresiv. Pentru cele eșuate, ai 2 opțiuni: deschizi articolul din
+              /admin/blog și pui manual URL-ul imaginii (salvezi poza din Facebook pe Cloudinary cu drag&drop pe
               cloudinary.com), sau aștepți și mai încerci.
             </p>
           )}
@@ -106,15 +97,7 @@ export function RefetchImagesButton({ adminKey }: { adminKey?: string }) {
   );
 }
 
-function Stat({
-  value,
-  label,
-  color,
-}: {
-  value: number;
-  label: string;
-  color: 'green' | 'red' | 'gray';
-}) {
+function Stat({ value, label, color }: { value: number; label: string; color: 'green' | 'red' | 'gray' }) {
   const map: Record<string, string> = {
     green: 'bg-green-50 border-green-200 text-green-700',
     red: 'bg-red-50 border-red-200 text-red-700',

@@ -10,8 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Parohia Sf. Cuvioasă Teodora de la Sihla',
     short_name: 'Sf. Teodora',
-    description:
-      'Comunitate creștin-ortodoxă din Botoșani sub ocrotirea Sfintei Cuvioase Teodora de la Sihla.',
+    description: 'Comunitate creștin-ortodoxă din Botoșani sub ocrotirea Sfintei Cuvioase Teodora de la Sihla.',
     start_url: '/',
     display: 'standalone',
     background_color: '#f3ead8',

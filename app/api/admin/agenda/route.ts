@@ -3,13 +3,14 @@ import { prisma } from '@/lib/prisma';
 import { isAdminAuthorized } from '@/lib/admin-auth';
 import { sanitizeText } from '@/lib/sanitize';
 import { romaniaWallToUtc } from '@/lib/agenda';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 /** Create an agenda item from structured fields. */
 export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => ({}) as any);
+  const body = await readJsonBody(req);
   if (!(await isAdminAuthorized(body.key))) {
     return NextResponse.json({ error: 'Acces refuzat' }, { status: 403 });
   }

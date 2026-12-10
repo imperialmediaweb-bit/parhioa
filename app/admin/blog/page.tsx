@@ -12,11 +12,7 @@ interface SearchParams {
   key?: string;
 }
 
-export default async function AdminBlogList(
-  props: {
-    searchParams: Promise<SearchParams>;
-  }
-) {
+export default async function AdminBlogList(props: { searchParams: Promise<SearchParams> }) {
   const searchParams = await props.searchParams;
   const provided = searchParams.key;
   if (!(await isAdminAuthorized(provided))) {
@@ -41,10 +37,7 @@ export default async function AdminBlogList(
     <div className="container py-10 max-w-5xl">
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div>
-          <Link
-            href={`/admin${keyParam}`}
-            className="text-xs text-ink-soft hover:text-burgundy"
-          >
+          <Link href={`/admin${keyParam}`} className="text-xs text-ink-soft hover:text-burgundy">
             ← Înapoi la panou
           </Link>
           <h1 className="font-display text-3xl text-burgundy mt-1">Blog · articole</h1>
@@ -83,9 +76,7 @@ export default async function AdminBlogList(
               {posts.map((p) => (
                 <tr key={p.id} className="hover:bg-cream-card/30">
                   <td className="px-4 py-3 font-medium text-ink">{p.title}</td>
-                  <td className="px-4 py-3 text-xs font-mono text-ink-muted">
-                    {p.slug}
-                  </td>
+                  <td className="px-4 py-3 text-xs font-mono text-ink-muted">{p.slug}</td>
                   <td className="px-4 py-3 text-xs text-ink-muted">
                     {p.publishedAt
                       ? p.publishedAt.toLocaleDateString('ro-RO', {
@@ -98,9 +89,7 @@ export default async function AdminBlogList(
                   <td className="px-4 py-3">
                     <span
                       className={`inline-block px-2 py-0.5 rounded-full text-[10px] uppercase tracking-wider font-medium ${
-                        p.status === 'publish'
-                          ? 'bg-green-100 text-green-800'
-                          : 'bg-amber-100 text-amber-800'
+                        p.status === 'publish' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'
                       }`}
                     >
                       {p.status === 'publish' ? 'publicat' : p.status}

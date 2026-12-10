@@ -30,8 +30,8 @@ export function LandingImpact() {
             </h2>
             <Brau className="mt-5" />
             <p className="text-ink-muted mt-3 max-w-2xl mx-auto leading-relaxed">
-              Fiecare sumă are un chip: o cărămidă, o grindă, o fereastră. Alege cât dăruiești —
-              restul îl zidim împreună.
+              Fiecare sumă are un chip: o cărămidă, o grindă, o fereastră. Alege cât dăruiești — restul îl zidim
+              împreună.
             </p>
           </div>
         </FadeIn>
@@ -60,8 +60,8 @@ export function LandingImpact() {
         </div>
 
         <p className="text-center text-[12px] text-ink-soft italic mt-6 max-w-2xl mx-auto">
-          Sumele și unitățile sunt orientative — fiecare donație contribuie la zidirea bisericii în
-          ansamblu, nu la un element anume.
+          Sumele și unitățile sunt orientative — fiecare donație contribuie la zidirea bisericii în ansamblu, nu la un
+          element anume.
         </p>
       </div>
     </section>

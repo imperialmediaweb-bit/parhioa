@@ -4,15 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, Trash2, Undo2 } from 'lucide-react';
 
-export function ItemActions({
-  id,
-  done,
-  adminKey = '',
-}: {
-  id: number;
-  done: boolean;
-  adminKey?: string;
-}) {
+export function ItemActions({ id, done, adminKey = '' }: { id: number; done: boolean; adminKey?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
 

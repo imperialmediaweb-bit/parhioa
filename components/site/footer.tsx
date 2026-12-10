@@ -23,13 +23,10 @@ const RESURSE = [
   { label: 'Voluntariat', href: '/contact' },
 ];
 
-const FACEBOOK_URL =
-  process.env.NEXT_PUBLIC_FACEBOOK_URL ||
-  'https://www.facebook.com/profile.php?id=61573108296072';
+const FACEBOOK_URL = process.env.NEXT_PUBLIC_FACEBOOK_URL || 'https://www.facebook.com/profile.php?id=61573108296072';
 
 const YOUTUBE_URL =
-  process.env.NEXT_PUBLIC_YOUTUBE_URL ||
-  'https://www.youtube.com/@Sf%C3%A2ntaCuvioas%C4%83TeodoradelaSihla';
+  process.env.NEXT_PUBLIC_YOUTUBE_URL || 'https://www.youtube.com/@Sf%C3%A2ntaCuvioas%C4%83TeodoradelaSihla';
 
 export function SiteFooter() {
   return (
@@ -38,8 +35,7 @@ export function SiteFooter() {
       <div
         className="absolute inset-0 -z-10"
         style={{
-          background:
-            'linear-gradient(180deg, #5a1813 0%, #3d0f0a 70%, #2a0907 100%)',
+          background: 'linear-gradient(180deg, #5a1813 0%, #3d0f0a 70%, #2a0907 100%)',
         }}
       />
       {/* Subtle gold ornamental wash (carved-wood-like) */}
@@ -62,11 +58,9 @@ export function SiteFooter() {
             <OrthodoxCross height={72} fill="#EAC784" accent="#FBF6EE" />
           </div>
           <p className="font-display text-2xl sm:text-3xl italic text-cream leading-relaxed">
-            „Casa Mea, casă de rugăciune se va chema, pentru toate neamurile."
+            „Casa Mea, casă de rugăciune se va chema, pentru toate neamurile.”
           </p>
-          <p className="mt-4 font-ceremonial uppercase text-xs tracking-[0.28em] text-gold">
-            — Isaia 56:7
-          </p>
+          <p className="mt-4 font-ceremonial uppercase text-xs tracking-[0.28em] text-gold">— Isaia 56:7</p>
         </div>
       </div>
 
@@ -76,8 +70,8 @@ export function SiteFooter() {
           <div className="space-y-5">
             <FooterLogo />
             <p className="text-[15px] text-cream/80 leading-relaxed max-w-sm font-serif">
-              O comunitate creștin-ortodoxă în formare, zidită cu credință,
-              rugăciune și dragoste frățească, sub ocrotirea Sfintei Cuvioase Teodora.
+              O comunitate creștin-ortodoxă în formare, zidită cu credință, rugăciune și dragoste frățească, sub
+              ocrotirea Sfintei Cuvioase Teodora.
             </p>
             <div className="flex gap-2.5 pt-1">
               <SocialLink href={FACEBOOK_URL} label="Facebook" external>
@@ -93,7 +87,9 @@ export function SiteFooter() {
           <div>
             <FooterHeading>Parohia</FooterHeading>
             <ul className="grid grid-cols-2 gap-y-2.5 gap-x-6">
-              {[...INFO, ...RESURSE].map((item) => <FooterLink key={item.href} {...item} />)}
+              {[...INFO, ...RESURSE].map((item) => (
+                <FooterLink key={item.href} {...item} />
+              ))}
             </ul>
           </div>
 
@@ -104,7 +100,7 @@ export function SiteFooter() {
               <ContactRow icon={MapPin}>
                 Strada Pacea, Nr. 45B, Botoșani
                 <span className="block text-[11px] text-cream/55 italic mt-0.5">
-                  Slujbele se țin la Biserica „Buna-Vestire"
+                  Slujbele se țin la Biserica „Buna-Vestire”
                 </span>
               </ContactRow>
               <ContactRow icon={Mail}>
@@ -113,7 +109,9 @@ export function SiteFooter() {
                 </a>
               </ContactRow>
               <ContactRow icon={Phone}>
-                <a href="tel:+40754857903" className="hover:text-gold transition">+40 754 857 903</a>
+                <a href="tel:+40754857903" className="hover:text-gold transition">
+                  +40 754 857 903
+                </a>
               </ContactRow>
               <ContactRow icon={User}>Pr. Cătălin Ailenei</ContactRow>
             </div>
@@ -166,9 +164,7 @@ function FooterLogo() {
         className="h-28 sm:h-32 w-auto object-contain drop-shadow-[0_4px_20px_rgba(234,199,132,0.35)] transition-transform group-hover:scale-105"
       />
       <div className="leading-[1.1]">
-        <p className="font-ecclesia text-[22px] sm:text-[26px] font-bold uppercase tracking-wider text-gold">
-          Parohia
-        </p>
+        <p className="font-ecclesia text-[22px] sm:text-[26px] font-bold uppercase tracking-wider text-gold">Parohia</p>
         <p className="font-ecclesia text-[17px] sm:text-[20px] font-bold uppercase tracking-wider text-cream">
           Sf. Cuv. Teodora
         </p>
@@ -192,9 +188,7 @@ function CrossBullet() {
 function FooterHeading({ children }: { children: React.ReactNode }) {
   return (
     <div className="mb-5">
-      <h4 className="font-ceremonial text-sm uppercase tracking-[0.22em] text-gold mb-2">
-        {children}
-      </h4>
+      <h4 className="font-ceremonial text-sm uppercase tracking-[0.22em] text-gold mb-2">{children}</h4>
       <div className="flex items-center gap-2">
         <span className="h-px w-6 bg-gold" />
         <CrossBullet />

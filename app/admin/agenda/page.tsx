@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { AgendaItem } from '@prisma/client';
 import { prisma } from '@/lib/prisma';
 import { ArrowLeft, CalendarDays, MapPin } from 'lucide-react';
 import { isAdminAuthorized } from '@/lib/admin-auth';
@@ -26,11 +27,7 @@ function fmtTime(d: Date): string {
   }).format(d);
 }
 
-export default async function AgendaPage(
-  props: {
-    searchParams: Promise<{ key?: string }>;
-  }
-) {
+export default async function AgendaPage(props: { searchParams: Promise<{ key?: string }> }) {
   const searchParams = await props.searchParams;
   const provided = searchParams.key;
   if (!(await isAdminAuthorized(provided))) {
@@ -43,25 +40,19 @@ export default async function AgendaPage(
 
   const items = await prisma.agendaItem
     .findMany({ orderBy: { startAt: 'asc' }, take: 300 })
-    .catch(() => [] as any[]);
+    .catch((): AgendaItem[] => []);
 
-  const upcoming = items.filter((i: any) => i.startAt >= todayCutoff);
-  const past = items.filter((i: any) => i.startAt < todayCutoff).reverse();
+  const upcoming = items.filter((i) => i.startAt >= todayCutoff);
+  const past = items.filter((i) => i.startAt < todayCutoff).reverse();
 
-  const Row = ({ i }: { i: any }) => (
-    <li
-      className={`flex items-start gap-3 px-4 py-3 ${i.done ? 'opacity-55' : ''}`}
-    >
+  const Row = ({ i }: { i: AgendaItem }) => (
+    <li className={`flex items-start gap-3 px-4 py-3 ${i.done ? 'opacity-55' : ''}`}>
       <div className="mt-0.5 shrink-0 text-center w-14">
         <div className="text-[11px] uppercase tracking-wide text-gold-dark leading-tight">
           {fmtDay(i.startAt).split(',')[0]}
         </div>
-        <div className="font-display text-burgundy text-sm leading-tight">
-          {fmtDay(i.startAt).split(', ')[1]}
-        </div>
-        {!i.allDay && (
-          <div className="text-[11px] text-ink-soft mt-0.5">{fmtTime(i.startAt)}</div>
-        )}
+        <div className="font-display text-burgundy text-sm leading-tight">{fmtDay(i.startAt).split(', ')[1]}</div>
+        {!i.allDay && <div className="text-[11px] text-ink-soft mt-0.5">{fmtTime(i.startAt)}</div>}
       </div>
       <div className="flex-1 min-w-0">
         <p className={`text-navy ${i.done ? 'line-through' : ''}`}>{i.title}</p>
@@ -87,9 +78,7 @@ export default async function AgendaPage(
 
       <div className="flex items-center gap-2 mb-5">
         <CalendarDays className="h-6 w-6 text-burgundy" />
-        <h1 className="font-display text-2xl sm:text-3xl text-burgundy">
-          Agenda părintelui
-        </h1>
+        <h1 className="font-display text-2xl sm:text-3xl text-burgundy">Agenda părintelui</h1>
       </div>
 
       <AgendaComposer adminKey={provided ?? ''} />
@@ -100,7 +89,7 @@ export default async function AgendaPage(
           <p className="p-5 text-sm text-ink-soft">Nimic programat momentan.</p>
         ) : (
           <ul className="divide-y divide-border">
-            {upcoming.map((i: any) => (
+            {upcoming.map((i) => (
               <Row key={i.id} i={i} />
             ))}
           </ul>
@@ -112,7 +101,7 @@ export default async function AgendaPage(
           <h2 className="font-display text-lg text-burgundy mt-8 mb-2">Trecute</h2>
           <div className="rounded-2xl border border-border bg-white overflow-hidden">
             <ul className="divide-y divide-border">
-              {past.slice(0, 40).map((i: any) => (
+              {past.slice(0, 40).map((i) => (
                 <Row key={i.id} i={i} />
               ))}
             </ul>

@@ -7,25 +7,7 @@
  * in env it wins; otherwise the hardcoded URL is used.
  */
 
-const DEFAULT_FEED_URL =
-  'https://rss.app/feeds/ZemTFxEkHGGMPWO2.xml';
-
-const CLOUDINARY_CLOUD = process.env.CLOUDINARY_CLOUD_NAME || 'dghmoelly';
-
-/**
- * Wrap an external image URL in Cloudinary's fetch delivery so the asset is
- * cached on Cloudinary's CDN. Facebook image URLs expire and rotate every
- * few days; wrapping through fetch keeps them alive on our domain.
- *
- * Requires "Fetched URLs" delivery to be allowed on the Cloudinary account
- * (Settings → Security → Allowed fetch domains, or leave open).
- */
-function cdnify(url: string | null): string | null {
-  if (!url) return null;
-  if (url.includes('res.cloudinary.com')) return url; // already on CDN
-  const encoded = encodeURIComponent(url);
-  return `https://res.cloudinary.com/${CLOUDINARY_CLOUD}/image/fetch/f_auto,q_auto,w_1200,c_limit/${encoded}`;
-}
+const DEFAULT_FEED_URL = 'https://rss.app/feeds/ZemTFxEkHGGMPWO2.xml';
 
 export interface FeedItem {
   title: string;
@@ -60,10 +42,7 @@ function stripHtml(s: string): string {
 
 function pick(xml: string, tag: string): string | null {
   // Try CDATA first
-  const cdataRe = new RegExp(
-    `<${tag}[^>]*>\\s*<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>\\s*<\\/${tag}>`,
-    'i',
-  );
+  const cdataRe = new RegExp(`<${tag}[^>]*>\\s*<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>\\s*<\\/${tag}>`, 'i');
   const cdata = cdataRe.exec(xml);
   if (cdata) return cdata[1];
 
@@ -193,11 +172,7 @@ async function fetchOgImage(url: string): Promise<string | null> {
 function inferTags(text: string): FeedItem['tags'] {
   const t = text.toLowerCase();
   const tags: FeedItem['tags'] = [];
-  if (
-    /\b(zidire|cărămid|temelie|biseric.+ constru|sfinț.+ loc|piatră de temelie|șantier|construcț)/.test(
-      t,
-    )
-  ) {
+  if (/\b(zidire|cărămid|temelie|biseric.+ constru|sfinț.+ loc|piatră de temelie|șantier|construcț)/.test(t)) {
     tags.push('zidire');
   }
   if (/\b(conferinț|întâlnire|hram|pelerinaj|seminar|simpozion|eveniment|participă)/.test(t)) {
@@ -216,8 +191,7 @@ export async function fetchFeed(): Promise<FeedItem[]> {
     const res = await fetch(url, {
       next: { revalidate: 3600 },
       headers: {
-        'User-Agent':
-          'Mozilla/5.0 (compatible; ParohiaBot/1.0; +https://parohiasfteodoradelasihla.ro)',
+        'User-Agent': 'Mozilla/5.0 (compatible; ParohiaBot/1.0; +https://parohiasfteodoradelasihla.ro)',
         Accept: 'application/rss+xml, application/xml, text/xml, */*',
       },
     });

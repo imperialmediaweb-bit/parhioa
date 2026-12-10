@@ -60,7 +60,9 @@ export function SchitaDesen() {
         />
 
         <div className="relative z-10 text-center">
-          <p className="font-ceremonial text-[11px] uppercase tracking-[0.24em] text-[#9a7432]">De la schiță la biserică</p>
+          <p className="font-ceremonial text-[11px] uppercase tracking-[0.24em] text-[#9a7432]">
+            De la schiță la biserică
+          </p>
           <h2 id="schita-titlu" className="mt-2 font-display text-3xl text-burgundy sm:text-4xl md:text-5xl">
             Totul a început cu un desen
           </h2>
@@ -92,18 +94,14 @@ export function SchitaDesen() {
           ))}
         </svg>
 
-        <motion.p
-          style={{ opacity: hintOpacity }}
-          className="relative z-10 mt-2 text-[13px] italic text-ink-muted"
-        >
+        <motion.p style={{ opacity: hintOpacity }} className="relative z-10 mt-2 text-[13px] italic text-ink-muted">
           Derulați încet — schița se desenează singură
         </motion.p>
 
-        <motion.div
-          style={{ opacity: finalOpacity, y: finalY }}
-          className="relative z-10 mt-3 text-center"
-        >
-          <p className="font-display text-2xl italic text-burgundy sm:text-3xl">…și din darul vostru devine biserică.</p>
+        <motion.div style={{ opacity: finalOpacity, y: finalY }} className="relative z-10 mt-3 text-center">
+          <p className="font-display text-2xl italic text-burgundy sm:text-3xl">
+            …și din darul vostru devine biserică.
+          </p>
           <a
             href="#biserica-3d"
             className="mt-3 inline-flex items-center gap-2 font-ceremonial text-[12px] uppercase tracking-[0.18em] text-burgundy underline-offset-4 hover:underline"

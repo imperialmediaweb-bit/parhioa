@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { Calendar, ArrowRight } from 'lucide-react';
+import type { Prisma } from '@prisma/client';
 
 interface Props {
   limit?: number;
@@ -40,7 +41,7 @@ function timeAgo(date: Date | null): string {
 }
 
 export async function AnunturiStrip({ limit = 4 }: Props) {
-  let posts: any[] = [];
+  let posts: Prisma.PostGetPayload<{ include: { featured: true; categories: true } }>[] = [];
   try {
     posts = await prisma.post.findMany({
       where: {
@@ -68,12 +69,8 @@ export async function AnunturiStrip({ limit = 4 }: Props) {
               <span className="text-gold">☩</span>
               Din viața parohiei
             </p>
-            <h2 className="font-display text-2xl sm:text-3xl text-navy">
-              Anunțuri & evenimente
-            </h2>
-            <p className="text-sm text-ink-soft mt-1">
-              Unde va participa părintele, evenimente, anunțuri importante
-            </p>
+            <h2 className="font-display text-2xl sm:text-3xl text-navy">Anunțuri & evenimente</h2>
+            <p className="text-sm text-ink-soft mt-1">Unde va participa părintele, evenimente, anunțuri importante</p>
           </div>
           <Link
             href="/blog"
@@ -128,9 +125,7 @@ export async function AnunturiStrip({ limit = 4 }: Props) {
                     {post.title}
                   </h3>
                   {post.excerpt && (
-                    <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">
-                      {post.excerpt}
-                    </p>
+                    <p className="text-xs text-ink-muted line-clamp-2 leading-relaxed">{post.excerpt}</p>
                   )}
                   <p className="text-[11px] text-burgundy font-medium mt-auto pt-1 inline-flex items-center gap-1">
                     Citește

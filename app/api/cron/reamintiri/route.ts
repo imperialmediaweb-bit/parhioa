@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
   const azi = req.nextUrl.searchParams.get('azi') === '1';
   const r = azi ? reamintirePentruAzi(specials) : reamintirePentruMaine(specials);
   if (!r) {
-    console.log(`[reamintiri] ${azi ? 'azi după-amiază' : 'mâine'} nu e nimic de anunțat`);
+    console.info(`[reamintiri] ${azi ? 'azi după-amiază' : 'mâine'} nu e nimic de anunțat`);
     return NextResponse.json({ ok: true, trimis: false, motiv: azi ? 'nimic azi după-amiază' : 'nimic mâine' });
   }
   if (req.nextUrl.searchParams.get('test') === '1') return NextResponse.json({ ok: true, test: true, ...r });
@@ -51,6 +51,6 @@ export async function GET(req: NextRequest) {
 
   const res = await sendPushToAll({ title: r.title, body: r.body, url: '/#program' });
   await prisma.reminderLog.create({ data: { key: r.key, title: r.title, sent: res.sent } }).catch(() => null);
-  console.log(`[reamintiri] ${r.title} → trimis la ${res.sent}/${res.total}`);
+  console.info(`[reamintiri] ${r.title} → trimis la ${res.sent}/${res.total}`);
   return NextResponse.json({ ok: true, trimis: true, ...r, ...res });
 }

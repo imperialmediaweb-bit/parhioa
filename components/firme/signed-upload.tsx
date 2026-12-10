@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { UploadCloud, Loader2, CheckCircle2, Camera } from 'lucide-react';
+import { errorMessage } from '@/lib/errors';
 
 /** Încărcarea contractului semnat și ștampilat (PDF sau poză de pe telefon). */
 export function SignedUpload({ token, already }: { token: string; already: boolean }) {
@@ -26,8 +27,8 @@ export function SignedUpload({ token, already }: { token: string; already: boole
       const d = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(d.error || 'Încărcarea nu a reușit.');
       setDone(true);
-    } catch (e: any) {
-      setErr(e.message);
+    } catch (e) {
+      setErr(errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -39,8 +40,14 @@ export function SignedUpload({ token, already }: { token: string; already: boole
         <p className="flex items-center gap-2 font-semibold">
           <CheckCircle2 className="h-5 w-5" /> Contractul semnat a fost primit. Mulțumim!
         </p>
-        <p className="mt-1 text-sm">Părintele a fost anunțat. Dacă e nevoie, puteți încărca din nou o variantă mai clară.</p>
-        <button type="button" onClick={() => setDone(false)} className="mt-3 text-sm font-semibold underline underline-offset-4">
+        <p className="mt-1 text-sm">
+          Părintele a fost anunțat. Dacă e nevoie, puteți încărca din nou o variantă mai clară.
+        </p>
+        <button
+          type="button"
+          onClick={() => setDone(false)}
+          className="mt-3 text-sm font-semibold underline underline-offset-4"
+        >
           Încarc altă variantă
         </button>
       </div>
@@ -72,8 +79,14 @@ export function SignedUpload({ token, already }: { token: string; already: boole
         disabled={busy}
         className="flex w-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-gold/60 bg-cream/60 px-5 py-9 text-center transition hover:border-burgundy hover:bg-white disabled:opacity-70"
       >
-        {busy ? <Loader2 className="h-9 w-9 animate-spin text-burgundy" /> : <UploadCloud className="h-9 w-9 text-burgundy" />}
-        <span className="font-display text-lg text-navy">{busy ? `Se încarcă ${name ?? ''}…` : 'Încărcați contractul semnat'}</span>
+        {busy ? (
+          <Loader2 className="h-9 w-9 animate-spin text-burgundy" />
+        ) : (
+          <UploadCloud className="h-9 w-9 text-burgundy" />
+        )}
+        <span className="font-display text-lg text-navy">
+          {busy ? `Se încarcă ${name ?? ''}…` : 'Încărcați contractul semnat'}
+        </span>
         <span className="flex items-center gap-1.5 text-[13px] text-ink-muted">
           <Camera className="h-4 w-4" /> PDF scanat sau poză clară de pe telefon · maxim 12 MB
         </span>

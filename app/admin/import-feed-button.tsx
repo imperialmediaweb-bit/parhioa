@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Loader2, Rss } from 'lucide-react';
+import { errorMessage } from '@/lib/errors';
 
 interface Result {
   total: number;
@@ -40,8 +41,8 @@ export function ImportFeedButton({ adminKey }: { adminKey?: string }) {
       } else {
         setResult(data);
       }
-    } catch (e: any) {
-      setError(e?.message || 'Eroare de rețea');
+    } catch (e) {
+      setError(errorMessage(e) || 'Eroare de rețea');
     } finally {
       setPending(false);
     }
@@ -49,18 +50,15 @@ export function ImportFeedButton({ adminKey }: { adminKey?: string }) {
 
   return (
     <div className="rounded-2xl border border-border bg-white p-5">
-      <h2 className="font-display text-xl text-burgundy mb-2">
-        Import Facebook → Blog
-      </h2>
+      <h2 className="font-display text-xl text-burgundy mb-2">Import Facebook → Blog</h2>
       <p className="text-xs text-ink-soft mb-4 leading-relaxed">
-        Citește postările noi din pagina de Facebook a parohiei (via rss.app) și
-        le salvează ca articole de blog: titlu, conținut HTML, categoria potrivită
-        (Vești / Lucrări / Evenimente / Slujbe), poza pe Cloudinary. Articolele
-        deja importate sunt sărite (dedup pe sourceGuid).
+        Citește postările noi din pagina de Facebook a parohiei (via rss.app) și le salvează ca articole de blog: titlu,
+        conținut HTML, categoria potrivită (Vești / Lucrări / Evenimente / Slujbe), poza pe Cloudinary. Articolele deja
+        importate sunt sărite (dedup pe sourceGuid).
         {result?.aiEnabled === false && (
           <span className="block mt-2 text-amber-700">
-            ⚠️ <code>OPENAI_API_KEY</code> nu e setat — articolele vor folosi textul
-            brut. Setează cheia în Railway pentru rescriere ChatGPT automată.
+            ⚠️ <code>OPENAI_API_KEY</code> nu e setat — articolele vor folosi textul brut. Setează cheia în Railway
+            pentru rescriere ChatGPT automată.
           </span>
         )}
       </p>
@@ -80,11 +78,7 @@ export function ImportFeedButton({ adminKey }: { adminKey?: string }) {
         )}
       </button>
 
-      {error && (
-        <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
-          {error}
-        </div>
-      )}
+      {error && <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">{error}</div>}
 
       {result && (
         <div className="mt-5 space-y-3">
@@ -95,14 +89,10 @@ export function ImportFeedButton({ adminKey }: { adminKey?: string }) {
             <Stat value={result.total} label="total în feed" color="blue" />
           </div>
           <p className="text-xs text-ink-soft">
-            {result.aiEnabled
-              ? '🤖 Rescriere ChatGPT activă'
-              : '✍️ Text brut (fără ChatGPT)'}
+            {result.aiEnabled ? '🤖 Rescriere ChatGPT activă' : '✍️ Text brut (fără ChatGPT)'}
           </p>
           <details className="text-xs">
-            <summary className="cursor-pointer text-burgundy hover:underline">
-              Vezi log ({result.log.length})
-            </summary>
+            <summary className="cursor-pointer text-burgundy hover:underline">Vezi log ({result.log.length})</summary>
             <div className="mt-2 p-3 bg-cream-card/60 rounded-lg font-mono text-[11px] leading-relaxed max-h-80 overflow-y-auto">
               {result.log.map((l, i) => (
                 <div key={i}>{l}</div>
@@ -115,15 +105,7 @@ export function ImportFeedButton({ adminKey }: { adminKey?: string }) {
   );
 }
 
-function Stat({
-  value,
-  label,
-  color,
-}: {
-  value: number;
-  label: string;
-  color: 'green' | 'red' | 'gray' | 'blue';
-}) {
+function Stat({ value, label, color }: { value: number; label: string; color: 'green' | 'red' | 'gray' | 'blue' }) {
   const map: Record<string, string> = {
     green: 'bg-green-50 border-green-200 text-green-700',
     red: 'bg-red-50 border-red-200 text-red-700',

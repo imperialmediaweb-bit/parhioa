@@ -36,7 +36,11 @@ export default async function CampaniiPage() {
     <>
       <Hero
         legibleTitle
-        title={<>Campaniile parohiei – <em className="font-serif italic">fapte bune care zidesc</em></>}
+        title={
+          <>
+            Campaniile parohiei – <em className="font-serif italic">fapte bune care zidesc</em>
+          </>
+        }
         subtitle="Campaniile prin care parohia sprijină zidirea bisericii, ajutorarea familiilor aflate în nevoie, susținerea celor lipsiți și alte lucrări de folos. Împreună putem duce mai departe credința prin faptă."
         breadcrumb={[{ label: 'Acasă', href: '/' }, { label: 'Campanii' }]}
       />
@@ -84,23 +88,17 @@ export default async function CampaniiPage() {
               <div className="font-display text-4xl sm:text-5xl font-bold text-burgundy">
                 <NumberTicker value={2022} />
               </div>
-              <p className="font-ceremonial text-xs uppercase tracking-wider text-ink-muted mt-2">
-                an înființare
-              </p>
+              <p className="font-ceremonial text-xs uppercase tracking-wider text-ink-muted mt-2">an înființare</p>
             </FadeIn>
             <FadeIn delay={0.1}>
               <div className="font-display text-4xl sm:text-5xl font-bold text-burgundy">
                 <NumberTicker value={1} />
               </div>
-              <p className="font-ceremonial text-xs uppercase tracking-wider text-ink-muted mt-2">
-                biserică în zidire
-              </p>
+              <p className="font-ceremonial text-xs uppercase tracking-wider text-ink-muted mt-2">biserică în zidire</p>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div className="font-display text-4xl sm:text-5xl font-bold text-burgundy">∞</div>
-              <p className="font-ceremonial text-xs uppercase tracking-wider text-ink-muted mt-2">
-                rugăciuni
-              </p>
+              <p className="font-ceremonial text-xs uppercase tracking-wider text-ink-muted mt-2">rugăciuni</p>
             </FadeIn>
           </div>
         </div>
@@ -112,14 +110,14 @@ export default async function CampaniiPage() {
           <FadeIn>
             <Quote className="h-12 w-12 text-gold/40 mx-auto mb-4" />
             <p className="font-display text-2xl sm:text-3xl italic leading-relaxed mb-8">
-              „Dăruind pentru Biserică, te faci moștenitor al comorilor veșnice."
+              „Dăruind pentru Biserică, te faci moștenitor al comorilor veșnice.”
             </p>
-            <p className="font-ceremonial text-sm uppercase tracking-[0.2em] text-gold mb-8">
-              Sfântul Ioan Damaschin
-            </p>
+            <p className="font-ceremonial text-sm uppercase tracking-[0.2em] text-gold mb-8">Sfântul Ioan Damaschin</p>
             <div className="flex flex-wrap gap-3 justify-center">
               <Link href="/redirectioneaza-3-5">
-                <Button variant="cream" size="lg">Redirecționează 3,5%</Button>
+                <Button variant="cream" size="lg">
+                  Redirecționează 3,5%
+                </Button>
               </Link>
             </div>
           </FadeIn>

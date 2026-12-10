@@ -14,15 +14,7 @@ export type VideoItem = {
  * Big cinematic video card — used by FeaturedVideo and VideoGallery.
  * Shows poster + play button until clicked; then loads the video inline.
  */
-function VideoCard({
-  item,
-  big = false,
-  showCross = false,
-}: {
-  item: VideoItem;
-  big?: boolean;
-  showCross?: boolean;
-}) {
+function VideoCard({ item, big = false, showCross = false }: { item: VideoItem; big?: boolean; showCross?: boolean }) {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -57,11 +49,7 @@ function VideoCard({
             className="absolute inset-0 w-full h-full object-cover bg-black"
           />
         ) : (
-          <button
-            onClick={play}
-            aria-label="Redă video"
-            className="group absolute inset-0 w-full h-full"
-          >
+          <button onClick={play} aria-label="Redă video" className="group absolute inset-0 w-full h-full">
             <img
               src={item.poster}
               alt={item.caption || 'Video parohie'}
@@ -77,9 +65,7 @@ function VideoCard({
 
             <div className="absolute top-5 left-5 z-10 flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy-dark/85 text-cream ring-1 ring-gold/60 backdrop-blur-sm">
               <span className="inline-flex h-1.5 w-1.5 rounded-full bg-gold animate-pulse" />
-              <span className="font-ceremonial uppercase text-[10px] tracking-[0.26em]">
-                Video
-              </span>
+              <span className="font-ceremonial uppercase text-[10px] tracking-[0.26em]">Video</span>
             </div>
 
             <div className="absolute inset-0 flex items-center justify-center">

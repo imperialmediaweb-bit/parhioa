@@ -41,15 +41,7 @@ const FEASTS: Feast[] = [
   { date: '12-27', name: 'Sf. Apostol și Întâiul Mucenic Ștefan', rank: 'polyeleos' },
 ];
 
-const DAY_NAMES_RO = [
-  'Duminică',
-  'Luni',
-  'Marți',
-  'Miercuri',
-  'Joi',
-  'Vineri',
-  'Sâmbătă',
-];
+const DAY_NAMES_RO = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
 
 const MONTHS_RO = [
   'ianuarie',
@@ -135,9 +127,7 @@ export function SarbatoareaZilei() {
                 <span className="text-base">☩</span>
                 Sărbătoarea de astăzi
               </p>
-              <p className="font-display text-lg sm:text-xl text-cream leading-snug">
-                {feast.name}
-              </p>
+              <p className="font-display text-lg sm:text-xl text-cream leading-snug">{feast.name}</p>
               {feast.rank === 'great' && (
                 <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] font-ceremonial text-burgundy-dark bg-gold px-3 py-1 rounded-full">
                   ☩ Praznic împărătesc
@@ -151,8 +141,7 @@ export function SarbatoareaZilei() {
                 Astăzi
               </p>
               <p className="font-serif italic text-cream/85 text-[15px] leading-relaxed">
-                Zi de rugăciune și liniște — bine ai venit la sfânta noastră
-                comunitate.
+                Zi de rugăciune și liniște — bine ai venit la sfânta noastră comunitate.
               </p>
             </div>
           )}
@@ -183,11 +172,9 @@ export function SarbatoareaZilei() {
         <div className="relative pt-6 mt-6 border-t border-gold/25 text-center">
           <p className="text-gold text-xl leading-none mb-2">☩</p>
           <p className="font-serif italic text-cream/75 text-[13px] leading-relaxed">
-            „Pace vouă! Precum M-a trimis pe Mine Tatăl, vă trimit și Eu pe voi."
+            „Pace vouă! Precum M-a trimis pe Mine Tatăl, vă trimit și Eu pe voi.”
           </p>
-          <p className="font-ceremonial uppercase text-[9px] tracking-[0.22em] text-gold/65 mt-2">
-            Ioan 20, 21
-          </p>
+          <p className="font-ceremonial uppercase text-[9px] tracking-[0.22em] text-gold/65 mt-2">Ioan 20, 21</p>
         </div>
       </div>
     </div>

@@ -38,17 +38,24 @@ export default async function MisiunePage() {
               Fiecare suflet e o piatră vie în <em className="italic text-burgundy">lucrarea lui Hristos</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; este o comunitate creștin-ortodoxă din
-              Botoșani care își împlinește misiunea prin rugăciune, zidirea primei sale biserici,
-              sprijinirea celor în suferință și apropierea de fiecare inimă. Fiecare gest de susținere —
-              de la o rugăciune la o donație — întărește acest drum: o comunitate vie, în slujba lui
-              Dumnezeu și a aproapelui.
+              Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; este o comunitate creștin-ortodoxă din Botoșani care
+              își împlinește misiunea prin rugăciune, zidirea primei sale biserici, sprijinirea celor în suferință și
+              apropierea de fiecare inimă. Fiecare gest de susținere — de la o rugăciune la o donație — întărește acest
+              drum: o comunitate vie, în slujba lui Dumnezeu și a aproapelui.
             </p>
-            <Link href="/contact"><Button size="lg">Implică-te</Button></Link>
+            <Link href="/contact">
+              <Button size="lg">Implică-te</Button>
+            </Link>
             <div className="flex flex-wrap gap-3 mt-6 text-sm text-ink-muted">
-              <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-burgundy" /> Rugăciune</span>
-              <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-burgundy" /> Milostenie</span>
-              <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-burgundy" /> Zidire</span>
+              <span className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-burgundy" /> Rugăciune
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-burgundy" /> Milostenie
+              </span>
+              <span className="flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-burgundy" /> Zidire
+              </span>
             </div>
           </FadeIn>
           <FadeIn delay={0.15}>
@@ -80,13 +87,16 @@ export default async function MisiunePage() {
               Rugăciune, milostenie, <em className="italic text-burgundy">iubire</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Misiunea parohiei se inspiră din viața Sfintei Cuvioase Teodora de la Sihla – o viață
-              în rugăciune, smerenie și retragere. Prin slujbe, ajutor dat celor sărmani și apropierea
-              sinceră de fiecare suflet, părintele paroh Cătălin Ailenei continuă această lucrare a
-              milei și a iubirii creștine.
+              Misiunea parohiei se inspiră din viața Sfintei Cuvioase Teodora de la Sihla – o viață în rugăciune,
+              smerenie și retragere. Prin slujbe, ajutor dat celor sărmani și apropierea sinceră de fiecare suflet,
+              părintele paroh Cătălin Ailenei continuă această lucrare a milei și a iubirii creștine.
             </p>
             <ul className="space-y-3">
-              {['Credință vie în Hristos', 'Zidire duhovnicească în fiecare om', 'Dragoste lucrătoare prin fapte bune'].map((t) => (
+              {[
+                'Credință vie în Hristos',
+                'Zidire duhovnicească în fiecare om',
+                'Dragoste lucrătoare prin fapte bune',
+              ].map((t) => (
                 <li key={t} className="flex items-center gap-3 text-ink">
                   <Check className="h-5 w-5 text-burgundy flex-shrink-0" />
                   {t}
@@ -106,15 +116,16 @@ export default async function MisiunePage() {
               Împreună în rugăciune, faptă și <em className="italic text-burgundy">cuvânt</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Prin slujbe, cateheze, activități pentru tineri și sprijin pentru cei în nevoie, viața
-              parohiei devine o lucrare vie în Hristos. Alătură-te nouă!
+              Prin slujbe, cateheze, activități pentru tineri și sprijin pentru cei în nevoie, viața parohiei devine o
+              lucrare vie în Hristos. Alătură-te nouă!
             </p>
             <ul className="space-y-3">
               <li className="flex items-center gap-3 text-ink-muted">
                 <Check className="h-5 w-5 text-burgundy flex-shrink-0" /> Cateheze și seri de rugăciune
               </li>
               <li className="flex items-center gap-3 text-ink">
-                <Check className="h-5 w-5 text-burgundy flex-shrink-0" /> <strong>Ateliere de lucru și tabere creștine</strong>
+                <Check className="h-5 w-5 text-burgundy flex-shrink-0" />{' '}
+                <strong>Ateliere de lucru și tabere creștine</strong>
               </li>
               <li className="flex items-center gap-3 text-ink">
                 <Check className="h-5 w-5 text-burgundy flex-shrink-0" /> Vecernii și Liturghii la sărbători
@@ -149,14 +160,19 @@ export default async function MisiunePage() {
               Sprijin și <em className="italic text-burgundy">solidaritate</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Alături de persoane și organizații care ne împărtășesc credința, putem face mai mult
-              pentru comunitate – sprijin în cazuri sociale, ajutor în construcție, acțiuni
-              filantropice și mângâiere pentru cei singuri.
+              Alături de persoane și organizații care ne împărtășesc credința, putem face mai mult pentru comunitate –
+              sprijin în cazuri sociale, ajutor în construcție, acțiuni filantropice și mângâiere pentru cei singuri.
             </p>
             <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-ink-muted"><Check className="h-5 w-5 text-burgundy" /> Împreună pentru lucrarea lui Dumnezeu</li>
-              <li className="flex items-center gap-3 text-ink-muted"><Check className="h-5 w-5 text-burgundy" /> Sprijin constant din partea credincioșilor</li>
-              <li className="flex items-center gap-3 text-ink-muted"><Check className="h-5 w-5 text-burgundy" /> Impact real</li>
+              <li className="flex items-center gap-3 text-ink-muted">
+                <Check className="h-5 w-5 text-burgundy" /> Împreună pentru lucrarea lui Dumnezeu
+              </li>
+              <li className="flex items-center gap-3 text-ink-muted">
+                <Check className="h-5 w-5 text-burgundy" /> Sprijin constant din partea credincioșilor
+              </li>
+              <li className="flex items-center gap-3 text-ink-muted">
+                <Check className="h-5 w-5 text-burgundy" /> Impact real
+              </li>
             </ul>
           </FadeIn>
         </div>
@@ -173,9 +189,8 @@ export default async function MisiunePage() {
               </h2>
               <Brau className="mt-5" />
               <p className="text-ink-muted mt-4 text-[17px]">
-                Nu doar donațiile financiare contează. Poți contribui cu timp, pricepere sau simplă
-                prezență. A te implica înseamnă a pune o cărămidă la zidirea unei lumi mai bune întru
-                Hristos.
+                Nu doar donațiile financiare contează. Poți contribui cu timp, pricepere sau simplă prezență. A te
+                implica înseamnă a pune o cărămidă la zidirea unei lumi mai bune întru Hristos.
               </p>
             </div>
           </FadeIn>
@@ -208,7 +223,9 @@ export default async function MisiunePage() {
                   <h3 className="font-display text-xl font-semibold text-burgundy mb-2">{p.title}</h3>
                   <p className="text-sm text-ink-muted leading-relaxed mb-5">{p.text}</p>
                   <Link href={p.cta.href}>
-                    <Button variant="default" size="sm">{p.cta.label}</Button>
+                    <Button variant="default" size="sm">
+                      {p.cta.label}
+                    </Button>
                   </Link>
                 </Card>
               </FadeIn>
@@ -226,11 +243,12 @@ export default async function MisiunePage() {
           </h2>
           <Brau className="mt-5" />
           <p className="text-ink-muted leading-relaxed text-[17px] max-w-2xl mx-auto mb-8">
-            Firmele pot susține parohia fără niciun cost, redirecționând 20% din impozitul pe profit.
-            Ajută la construirea bisericii și la sprijinirea familiilor în nevoie. E simplu. E legal.
-            E cu rost.
+            Firmele pot susține parohia fără niciun cost, redirecționând 20% din impozitul pe profit. Ajută la
+            construirea bisericii și la sprijinirea familiilor în nevoie. E simplu. E legal. E cu rost.
           </p>
-          <Link href="/firme"><Button size="lg">Completează contractul pentru firma ta</Button></Link>
+          <Link href="/firme">
+            <Button size="lg">Completează contractul pentru firma ta</Button>
+          </Link>
         </FadeIn>
       </section>
     </>

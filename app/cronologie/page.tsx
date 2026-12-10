@@ -2,15 +2,11 @@ import { Hero } from '@/components/site/hero';
 import { Brau } from '@/components/site/brau';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
-import {
-  TimelineExperience,
-  type Milestone,
-} from '@/components/site/timeline-experience';
+import { TimelineExperience, type Milestone } from '@/components/site/timeline-experience';
 
 export const metadata = {
   title: 'Cronologie',
-  description:
-    'Pașii sfintei zidiri — momentele cheie din parcursul Parohiei Sf. Cuvioasă Teodora de la Sihla.',
+  description: 'Pașii sfintei zidiri — momentele cheie din parcursul Parohiei Sf. Cuvioasă Teodora de la Sihla.',
 };
 
 const MILESTONES: Milestone[] = [
@@ -104,8 +100,8 @@ export default function CronologiePage() {
             </h2>
             <Brau className="mt-5" />
             <p className="text-ink-muted mt-5 font-serif italic text-[17px]">
-              Aici se arată drumul către zidirea Casei Domnului: de la curățirea locului, prin
-              osteneală și rugăciune, până la vremea binecuvântată a ridicării sfântului lăcaș.
+              Aici se arată drumul către zidirea Casei Domnului: de la curățirea locului, prin osteneală și rugăciune,
+              până la vremea binecuvântată a ridicării sfântului lăcaș.
             </p>
           </div>
         </FadeIn>

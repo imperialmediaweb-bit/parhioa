@@ -1,10 +1,9 @@
 import { readFileSync } from 'fs';
 import path from 'path';
-import { PDFDocument, rgb, PDFFont, PDFPage } from 'pdf-lib';
+import { PDFDocument, rgb, PDFFont, PDFImage, PDFPage } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 
-const LOGO_URL =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const LOGO_URL = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 const BURGUNDY = rgb(0.396, 0.102, 0.078); // #651a14
 const GOLD = rgb(0.788, 0.639, 0.38); // #c9a361
@@ -28,7 +27,7 @@ export async function buildAcatistPdf(
   const bold = await doc.embedFont(readFileSync(fontPath('DejaVuSerif-Bold.ttf')));
 
   // Optional logo.
-  let logo: any = null;
+  let logo: PDFImage | null = null;
   try {
     const res = await fetch(LOGO_URL);
     if (res.ok) logo = await doc.embedPng(new Uint8Array(await res.arrayBuffer()));
@@ -38,14 +37,7 @@ export async function buildAcatistPdf(
   const H = 841.89;
   const M = 50;
 
-  const center = (
-    page: PDFPage,
-    text: string,
-    y: number,
-    size: number,
-    font: PDFFont,
-    color = INK,
-  ) => {
+  const center = (page: PDFPage, text: string, y: number, size: number, font: PDFFont, color = INK) => {
     const w = font.widthOfTextAtSize(text, size);
     page.drawText(text, { x: (W - w) / 2, y, size, font, color });
   };

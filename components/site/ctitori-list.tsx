@@ -52,16 +52,10 @@ export async function CtitoriList({ campaign, limit = 24 }: Props) {
     <div className="rounded-3xl border border-gold/30 bg-gradient-to-br from-cream-card via-cream-deep/40 to-cream-card overflow-hidden shadow-lg">
       <div className="px-5 sm:px-6 py-4 border-b border-gold/20 bg-burgundy/5 flex items-baseline justify-between">
         <div>
-          <p className="font-ceremonial uppercase text-[11px] tracking-[0.22em] text-burgundy">
-            Pomelnicul
-          </p>
-          <h3 className="font-display text-xl sm:text-2xl font-semibold text-navy mt-0.5">
-            Ctitorii bisericii
-          </h3>
+          <p className="font-ceremonial uppercase text-[11px] tracking-[0.22em] text-burgundy">Pomelnicul</p>
+          <h3 className="font-display text-xl sm:text-2xl font-semibold text-navy mt-0.5">Ctitorii bisericii</h3>
         </div>
-        <span className="text-xs text-ink-soft hidden sm:block">
-          ultimii ctitori
-        </span>
+        <span className="text-xs text-ink-soft hidden sm:block">ultimii ctitori</span>
       </div>
 
       {donations.length === 0 ? (
@@ -78,11 +72,7 @@ export async function CtitoriList({ campaign, limit = 24 }: Props) {
             // (so a donor who later flips their default doesn't retroactively
             // rewrite older entries). Fall back to the donor's default only
             // for legacy rows where the flag isn't set on the donation.
-            const isAnon =
-              d.isPublic === false ||
-              !d.donor ||
-              d.donor.isPublic === false ||
-              !d.donor.name;
+            const isAnon = d.isPublic === false || !d.donor || d.donor.isPublic === false || !d.donor.name;
             const displayName = isAnon ? 'Anonim' : (d.donor!.name as string);
             const sym = symbolicLabel(d.amount);
 
@@ -99,11 +89,7 @@ export async function CtitoriList({ campaign, limit = 24 }: Props) {
                 </div>
                 <div className="flex-1 min-w-0">
                   <p
-                    className={
-                      isAnon
-                        ? 'font-medium text-ink-muted italic truncate'
-                        : 'font-medium text-ink truncate'
-                    }
+                    className={isAnon ? 'font-medium text-ink-muted italic truncate' : 'font-medium text-ink truncate'}
                   >
                     {displayName}
                   </p>
@@ -130,9 +116,7 @@ export async function CtitoriList({ campaign, limit = 24 }: Props) {
       )}
 
       <div className="px-5 sm:px-6 py-3 bg-cream-card/40 border-t border-gold/15 text-center">
-        <p className="text-[11px] text-ink-soft italic">
-          „Pomenește, Doamne, pe ctitorii sfântului acestui lăcaș."
-        </p>
+        <p className="text-[11px] text-ink-soft italic">„Pomenește, Doamne, pe ctitorii sfântului acestui lăcaș.”</p>
       </div>
     </div>
   );

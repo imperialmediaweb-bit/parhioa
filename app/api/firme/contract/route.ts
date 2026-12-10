@@ -7,6 +7,7 @@ import { buildSponsorshipContractPdf } from '@/lib/contract-sponsorizare-pdf';
 import { sendContractToFirm, notifyParishContract } from '@/lib/email';
 import { SITE_URL } from '@/lib/site';
 import { bancaDinIban } from '@/lib/banci';
+import type { JsonObject } from '@/lib/http';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -16,11 +17,14 @@ const s = (v: unknown, max = 160) => fixDiacritice(String(v ?? '')).slice(0, max
 /** POST /api/firme/contract — creează contractul firmei și întoarce linkul personal. */
 export async function POST(req: NextRequest) {
   if (!rateLimit(`contract:${clientIp(req)}`, 6, 10 * 60_000).ok) {
-    return NextResponse.json({ error: 'Prea multe contracte într-un timp scurt. Reîncercați peste câteva minute.' }, { status: 429 });
+    return NextResponse.json(
+      { error: 'Prea multe contracte într-un timp scurt. Reîncercați peste câteva minute.' },
+      { status: 429 },
+    );
   }
-  let b: any;
+  let b: JsonObject;
   try {
-    b = await req.json();
+    b = (await req.json()) as JsonObject;
   } catch {
     return NextResponse.json({ error: 'Date invalide.' }, { status: 400 });
   }
@@ -30,7 +34,13 @@ export async function POST(req: NextRequest) {
   const cif = s(b.cif, 14) || cuiDigits;
   const denumire = s(b.denumire, 200);
   const email = s(b.email, 160).toLowerCase();
-  const suma = Math.round(Number(String(b.suma ?? '').replace(/[^\d.,]/g, '').replace(',', '.')));
+  const suma = Math.round(
+    Number(
+      String(b.suma ?? '')
+        .replace(/[^\d.,]/g, '')
+        .replace(',', '.'),
+    ),
+  );
 
   const errors: string[] = [];
   if (cuiDigits.length < 2 || cuiDigits.length > 10) errors.push('CUI-ul nu este valid.');

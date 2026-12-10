@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Hero } from '@/components/site/hero';
 import { SectionEyebrow } from '@/components/site/section-eyebrow';
 import { FadeIn } from '@/components/magicui/fade-in';
@@ -21,7 +22,11 @@ export default async function ContactPage() {
     <>
       <Hero
         legibleTitle
-        title={<>Trimite un <em className="font-serif italic">gând</em> sau o întrebare</>}
+        title={
+          <>
+            Trimite un <em className="font-serif italic">gând</em> sau o întrebare
+          </>
+        }
         subtitle="Scrie-ne pentru întrebări, rugăciuni sau sprijin duhovnicesc. Suntem aproape."
         breadcrumb={[{ label: 'Acasă', href: '/' }, { label: 'Contact' }]}
       />
@@ -36,15 +41,19 @@ export default async function ContactPage() {
                 Ai un cuvânt de împărtășit sau o întrebare pe suflet?
               </h2>
               <p className="text-ink-muted leading-relaxed mb-6">
-                Scrie-ne folosind formularul de mai jos, fie pentru rugăciune, sfat duhovnicesc,
-                ori alte întrebări legate de parohie.
+                Scrie-ne folosind formularul de mai jos, fie pentru rugăciune, sfat duhovnicesc, ori alte întrebări
+                legate de parohie.
               </p>
               <ContactForm />
             </Card>
           </FadeIn>
           <FadeIn delay={0.15}>
             <div className="relative h-full min-h-[500px] rounded-3xl overflow-hidden shadow-xl">
-              <img src={IMG.priestPraying} alt="Părintele în rugăciune" className="absolute inset-0 w-full h-full object-cover" />
+              <img
+                src={IMG.priestPraying}
+                alt="Părintele în rugăciune"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-burgundy-dark/40 to-transparent" />
             </div>
           </FadeIn>
@@ -55,9 +64,21 @@ export default async function ContactPage() {
       <section className="container py-12">
         <div className="grid sm:grid-cols-3 gap-6">
           {[
-            { icon: MapPin, title: 'Vizitează-ne', text: 'Vino la slujbe, rugăciuni și întâlniri duhovnicești. Parohia este deschisă tuturor celor care caută liniște, lumină și comuniune cu Dumnezeu.' },
-            { icon: HandHeart, title: 'Implicare în parohie', text: 'Dacă dorești să ajuți, să fii de folos sau să te alături celor care slujesc cu inimă, te așteptăm. Participă la activități sau în faptele milei creștine.' },
-            { icon: HeartPulse, title: 'Dăruiește cu inimă', text: 'Susține parohia prin redirecționare de impozit, donații sau voluntariat. Fiecare gest, oricât de mic, contează în lucrarea zidirii.' },
+            {
+              icon: MapPin,
+              title: 'Vizitează-ne',
+              text: 'Vino la slujbe, rugăciuni și întâlniri duhovnicești. Parohia este deschisă tuturor celor care caută liniște, lumină și comuniune cu Dumnezeu.',
+            },
+            {
+              icon: HandHeart,
+              title: 'Implicare în parohie',
+              text: 'Dacă dorești să ajuți, să fii de folos sau să te alături celor care slujesc cu inimă, te așteptăm. Participă la activități sau în faptele milei creștine.',
+            },
+            {
+              icon: HeartPulse,
+              title: 'Dăruiește cu inimă',
+              text: 'Susține parohia prin redirecționare de impozit, donații sau voluntariat. Fiecare gest, oricât de mic, contează în lucrarea zidirii.',
+            },
           ].map((p, i) => (
             <FadeIn key={p.title} delay={i * 0.1}>
               <div className="text-center p-6">
@@ -102,7 +123,8 @@ export default async function ContactPage() {
           <FadeIn delay={0.15}>
             <SectionEyebrow>Vrei să ne vizitezi?</SectionEyebrow>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight mb-6">
-              Te așteptăm cu drag la Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; din <em className="italic text-burgundy">Botoșani</em>.
+              Te așteptăm cu drag la Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; din{' '}
+              <em className="italic text-burgundy">Botoșani</em>.
             </h2>
             <div className="space-y-4 text-ink">
               <div className="flex items-start gap-3">
@@ -118,9 +140,12 @@ export default async function ContactPage() {
                   <p className="font-semibold mb-0.5 text-burgundy">Unde se țin slujbele:</p>
                   <p className="text-ink-muted leading-relaxed">
                     Până la finalizarea bisericii proprii, slujbele se țin la{' '}
-                    <strong className="text-ink">Biserica „Buna-Vestire"</strong> — Botoșani.
-                    Programul săptămânal este afișat pe{' '}
-                    <a href="/" className="underline text-burgundy">pagina principală</a>.
+                    <strong className="text-ink">Biserica „Buna-Vestire”</strong> — Botoșani. Programul săptămânal este
+                    afișat pe{' '}
+                    <Link href="/" className="underline text-burgundy">
+                      pagina principală
+                    </Link>
+                    .
                   </p>
                 </div>
               </div>
@@ -138,7 +163,9 @@ export default async function ContactPage() {
                 <div>
                   <p className="font-semibold mb-0.5">Telefon:</p>
                   <p className="text-ink-muted">Preot paroh: Părintele Cătălin Ailenei</p>
-                  <a href="tel:+40754857903" className="text-ink-muted hover:text-burgundy">Telefon: +40 754 857 903</a>
+                  <a href="tel:+40754857903" className="text-ink-muted hover:text-burgundy">
+                    Telefon: +40 754 857 903
+                  </a>
                 </div>
               </div>
             </div>

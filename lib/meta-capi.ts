@@ -52,12 +52,15 @@ export async function trimiteDonatieLaFacebook(d: {
         },
       ],
     };
-    const r = await fetch(`https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${encodeURIComponent(TOKEN)}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(8000),
-    });
+    const r = await fetch(
+      `https://graph.facebook.com/v21.0/${PIXEL_ID}/events?access_token=${encodeURIComponent(TOKEN)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(8000),
+      },
+    );
     if (!r.ok) console.error('[meta-capi] Facebook a refuzat:', r.status, (await r.text()).slice(0, 300));
   } catch (err) {
     console.error('[meta-capi] eroare:', err);

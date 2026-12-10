@@ -3,24 +3,19 @@ import { prisma } from '@/lib/prisma';
 import { sendContactToParish } from '@/lib/email';
 import { clientIp, rateLimitMulti } from '@/lib/rate-limit';
 import { sanitizeText } from '@/lib/sanitize';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-const ALLOWED_HOST_HINTS = [
-  'parohiasfteodoradelasihla.ro',
-  '.up.railway.app',
-  'localhost',
-];
+const ALLOWED_HOST_HINTS = ['parohiasfteodoradelasihla.ro', '.up.railway.app', 'localhost'];
 
 function originAllowed(req: NextRequest): boolean {
   const origin = req.headers.get('origin') || req.headers.get('referer') || '';
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname;
-    return ALLOWED_HOST_HINTS.some((h) =>
-      h.startsWith('.') ? host.endsWith(h) : host === h,
-    );
+    return ALLOWED_HOST_HINTS.some((h) => (h.startsWith('.') ? host.endsWith(h) : host === h));
   } catch {
     return false;
   }
@@ -48,7 +43,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const body = await req.json().catch(() => ({} as any));
+  const body = await readJsonBody(req);
 
   // Honeypot — bots fill anything labelled like an extra field. The form
   // includes a hidden <input name="website"> that real users never see/touch.
@@ -58,31 +53,22 @@ export async function POST(req: NextRequest) {
   }
 
   const name = sanitizeText(String(body.name || '')).slice(0, 120);
-  const email = String(body.email || '').trim().toLowerCase();
+  const email = String(body.email || '')
+    .trim()
+    .toLowerCase();
   const phoneRaw = String(body.phone || '').trim();
-  const phone = phoneRaw
-    ? phoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 30) || null
-    : null;
+  const phone = phoneRaw ? phoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 30) || null : null;
   const subject = sanitizeText(String(body.subject || '')).slice(0, 200) || null;
   const message = sanitizeText(String(body.message || '')).slice(0, 5000);
 
   if (!name) {
-    return NextResponse.json(
-      { error: 'Vă rugăm să completați numele.' },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Vă rugăm să completați numele.' }, { status: 400 });
   }
   if (!EMAIL_RE.test(email) || email.length > 120) {
-    return NextResponse.json(
-      { error: 'Email invalid. Vă rugăm verificați adresa.' },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Email invalid. Vă rugăm verificați adresa.' }, { status: 400 });
   }
   if (message.length < 5) {
-    return NextResponse.json(
-      { error: 'Mesajul este prea scurt.' },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: 'Mesajul este prea scurt.' }, { status: 400 });
   }
 
   // Persist for audit / admin review.

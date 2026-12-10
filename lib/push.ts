@@ -1,5 +1,6 @@
 import webpush from 'web-push';
 import { prisma } from './prisma';
+import { errorField } from './errors';
 
 const PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const PRIVATE = process.env.VAPID_PRIVATE_KEY;
@@ -28,9 +29,7 @@ export interface PushPayload {
  * Send a notification to every subscriber. Dead subscriptions (410/404) are
  * pruned automatically. Returns how many were delivered / removed.
  */
-export async function sendPushToAll(
-  payload: PushPayload,
-): Promise<{ sent: number; removed: number; total: number }> {
+export async function sendPushToAll(payload: PushPayload): Promise<{ sent: number; removed: number; total: number }> {
   if (!ensure()) return { sent: 0, removed: 0, total: 0 };
 
   const subs = await prisma.pushSubscription.findMany();
@@ -46,22 +45,17 @@ export async function sendPushToAll(
   await Promise.all(
     subs.map(async (s) => {
       try {
-        await webpush.sendNotification(
-          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          data,
-        );
+        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, data);
         sent++;
-      } catch (err: any) {
-        const code = err?.statusCode;
+      } catch (err) {
+        const code = errorField(err, 'statusCode');
         if (code === 404 || code === 410) dead.push(s.id);
       }
     }),
   );
 
   if (dead.length) {
-    await prisma.pushSubscription
-      .deleteMany({ where: { id: { in: dead } } })
-      .catch(() => {});
+    await prisma.pushSubscription.deleteMany({ where: { id: { in: dead } } }).catch(() => {});
   }
 
   return { sent, removed: dead.length, total: subs.length };
@@ -72,9 +66,7 @@ export async function sendPushToAll(
  * import run: a single article when one is new, or a summary when several are.
  * Never throws — notification failure must not break the import.
  */
-export async function notifyNewPosts(
-  posts: { title: string; slug: string }[],
-): Promise<void> {
+export async function notifyNewPosts(posts: { title: string; slug: string }[]): Promise<void> {
   try {
     if (!isPushConfigured() || posts.length === 0) return;
     if (posts.length === 1) {

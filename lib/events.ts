@@ -3,9 +3,7 @@ import { stripEmoji } from './utils';
 import { romaniaWallToUtc } from './agenda';
 import { prisma } from './prisma';
 
-const client = process.env.OPENAI_API_KEY
-  ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
-  : null;
+const client = process.env.OPENAI_API_KEY ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY }) : null;
 
 const EVENT_RE =
   /(priveghere|masl[uy]|acatist|hram|liturghi|vecerni|utreni|spovedani|sf[iî]n[țt]ire|parastas|botez|cununi|aghiasm|tain[ăa]|v[ăa] invit[ăa]m|v[ăa] a[șs]tept[ăa]m|program liturgic|slujb)/i;
@@ -35,11 +33,11 @@ export interface ExtractedEvent {
  * text. Uses the post date as the anchor so any relative wording resolves. Only
  * returns events with a real calendar date. Empty array on failure.
  */
-export async function extractEvents(
-  text: string,
-  pubDate: Date | null,
-): Promise<ExtractedEvent[]> {
-  const clean = stripEmoji(text || '').replace(/\s+/g, ' ').trim().slice(0, 2000);
+export async function extractEvents(text: string, pubDate: Date | null): Promise<ExtractedEvent[]> {
+  const clean = stripEmoji(text || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 2000);
   if (!clean || !client || !isEventPost(clean)) return [];
 
   const anchor = (pubDate || new Date()).toISOString().slice(0, 10);
@@ -66,7 +64,7 @@ Include DOAR evenimente cu dată clară. Dacă sunt mai multe (ex: Vineri priveg
       response_format: { type: 'json_object' },
     });
     const parsed = JSON.parse(completion.choices[0]?.message?.content || '{}');
-    const list: any[] = Array.isArray(parsed.events) ? parsed.events : [];
+    const list: Array<Record<string, unknown>> = Array.isArray(parsed.events) ? parsed.events : [];
     const out: ExtractedEvent[] = [];
     for (const e of list) {
       const date = String(e.date || '');
@@ -76,10 +74,16 @@ Include DOAR evenimente cu dată clară. Dacă sunt mai multe (ex: Vineri priveg
       const hasTime = /^\d{2}:\d{2}$/.test(time);
       const [h, min] = hasTime ? time.split(':').map(Number) : [9, 0];
       out.push({
-        title: stripEmoji(String(e.title || 'Slujbă')).trim().slice(0, 140) || 'Slujbă',
+        title:
+          stripEmoji(String(e.title || 'Slujbă'))
+            .trim()
+            .slice(0, 140) || 'Slujbă',
         startAt: romaniaWallToUtc(y, m1, d, h, min),
         allDay: !hasTime,
-        location: (String(e.location || '').trim().slice(0, 140)) || null,
+        location:
+          String(e.location || '')
+            .trim()
+            .slice(0, 140) || null,
       });
     }
     return out;
@@ -120,4 +124,3 @@ export async function syncPostEvents(opts: {
     return 0;
   }
 }
-

@@ -9,12 +9,10 @@
  * can replace the r2.dev URL via the env var, with no code change.
  */
 export const R2_BASE = (
-  process.env.NEXT_PUBLIC_R2_URL ||
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev'
+  process.env.NEXT_PUBLIC_R2_URL || 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev'
 ).replace(/\/+$/, '');
 
-const CLD_RE =
-  /https?:\/\/res\.cloudinary\.com\/dghmoelly\/image\/upload\/([^"'\s)]+)/g;
+const CLD_RE = /https?:\/\/res\.cloudinary\.com\/dghmoelly\/image\/upload\/([^"'\s)]+)/g;
 
 // A path segment that is a Cloudinary transformation (f_auto, q_auto:best,
 // c_crop,g_north,… ) or a version (v123456) — stripped when mapping to R2,
@@ -81,9 +79,7 @@ function cldDeliver(rest: string): string {
  */
 export function cld(url: string | null | undefined, width = 1600): string {
   if (!url) return '';
-  const m = url.match(
-    /^https?:\/\/res\.cloudinary\.com\/dghmoelly\/image\/upload\/(.+)$/,
-  );
+  const m = url.match(/^https?:\/\/res\.cloudinary\.com\/dghmoelly\/image\/upload\/(.+)$/);
   if (m) return cldDeliver(m[1]);
   return opt(url, width);
 }
@@ -93,8 +89,7 @@ export function cldAll(text: string | null | undefined): string {
   if (!text) return '';
   return text
     .replace(CLD_RE, (_full, rest) => cldDeliver(rest))
-    .replace(
-      /https?:\/\/pub-[a-z0-9]+\.r2\.dev\/[^"'\s)]+\.(?:png|jpe?g|webp|gif)/gi,
-      (u) => (u.includes('wsrv.nl') ? u : opt(u)),
+    .replace(/https?:\/\/pub-[a-z0-9]+\.r2\.dev\/[^"'\s)]+\.(?:png|jpe?g|webp|gif)/gi, (u) =>
+      u.includes('wsrv.nl') ? u : opt(u),
     );
 }

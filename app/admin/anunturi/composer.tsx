@@ -2,14 +2,9 @@
 
 import { useState } from 'react';
 import { Send, Loader2, Check, BellRing } from 'lucide-react';
+import { errorMessage } from '@/lib/errors';
 
-export function AnnounceComposer({
-  adminKey = '',
-  subscriberCount,
-}: {
-  adminKey?: string;
-  subscriberCount: number;
-}) {
+export function AnnounceComposer({ adminKey = '', subscriberCount }: { adminKey?: string; subscriberCount: number }) {
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [url, setUrl] = useState('');
@@ -45,8 +40,8 @@ export function AnnounceComposer({
       setTitle('');
       setBody('');
       setUrl('');
-    } catch (e: any) {
-      setError(e.message || 'Eroare.');
+    } catch (e) {
+      setError(errorMessage(e) || 'Eroare.');
     } finally {
       setSending(false);
     }
@@ -59,8 +54,8 @@ export function AnnounceComposer({
         <h2 className="font-display text-lg text-burgundy">Trimite un anunț</h2>
       </div>
       <p className="text-xs text-ink-soft mb-4">
-        Ajunge pe telefoanele celor care au instalat aplicația și au pornit
-        anunțurile — acum <strong>{subscriberCount}</strong>.
+        Ajunge pe telefoanele celor care au instalat aplicația și au pornit anunțurile — acum{' '}
+        <strong>{subscriberCount}</strong>.
       </p>
 
       <label className="text-xs text-ink-soft">Titlu</label>
@@ -111,8 +106,7 @@ export function AnnounceComposer({
       </button>
       {subscriberCount === 0 && (
         <p className="text-[11px] text-ink-soft mt-2 text-center">
-          Încă nimeni nu s-a abonat. Spune oamenilor să instaleze aplicația și să
-          apese „Primește anunțuri”.
+          Încă nimeni nu s-a abonat. Spune oamenilor să instaleze aplicația și să apese „Primește anunțuri”.
         </p>
       )}
     </div>

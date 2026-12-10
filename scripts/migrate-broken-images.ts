@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /**
  * Find every Media row whose `url` is NOT a Cloudinary URL, then try
  * to recover the image in this order:
@@ -55,14 +54,8 @@ async function uploadToCloudinary(url: string, publicId: string): Promise<string
 }
 
 async function main() {
-  if (
-    !process.env.CLOUDINARY_CLOUD_NAME ||
-    !process.env.CLOUDINARY_API_KEY ||
-    !process.env.CLOUDINARY_API_SECRET
-  ) {
-    console.error(
-      '❌ Lipsesc CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET în env',
-    );
+  if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
+    console.error('❌ Lipsesc CLOUDINARY_CLOUD_NAME / CLOUDINARY_API_KEY / CLOUDINARY_API_SECRET în env');
     process.exit(1);
   }
 

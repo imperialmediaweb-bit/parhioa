@@ -12,19 +12,26 @@ export default async function AdminSlujbePage(props: { searchParams: Promise<{ k
   if (!(await isAdminAuthorized(searchParams.key))) return <AdminGate />;
   const azi = dataPeste(0);
   const [viitoare, ultimele] = await Promise.all([
-    prisma.specialService.findMany({ where: { date: { gte: azi } }, orderBy: [{ date: 'asc' }, { time: 'asc' }] }).catch(() => []),
+    prisma.specialService
+      .findMany({ where: { date: { gte: azi } }, orderBy: [{ date: 'asc' }, { time: 'asc' }] })
+      .catch(() => []),
     prisma.reminderLog.findMany({ orderBy: { sentAt: 'desc' }, take: 6 }).catch(() => []),
   ]);
   const maine = reamintirePentruMaine(viitoare);
   const fmt = (d: string) =>
-    new Date(`${d}T12:00:00Z`).toLocaleDateString('ro-RO', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+    new Date(`${d}T12:00:00Z`).toLocaleDateString('ro-RO', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      timeZone: 'UTC',
+    });
 
   return (
     <div className="container max-w-4xl py-10">
       <h1 className="font-display text-3xl text-burgundy">Slujbe speciale & reamintiri</h1>
       <p className="mt-1 text-sm text-ink-soft">
-        Privegheri, sărbători, hramuri. Apar în aplicație la „Următoarea slujbă”, iar cu o zi înainte, seara pe la 18:00, oamenii
-        care au aplicația primesc: „Mâine … vă așteptăm cu drag!”.
+        Privegheri, sărbători, hramuri. Apar în aplicație la „Următoarea slujbă”, iar cu o zi înainte, seara pe la
+        18:00, oamenii care au aplicația primesc: „Mâine … vă așteptăm cu drag!”.
       </p>
 
       <div className="mt-5 rounded-2xl border border-gold/40 bg-cream-card/50 p-4 text-sm">
@@ -66,7 +73,9 @@ export default async function AdminSlujbePage(props: { searchParams: Promise<{ k
       )}
 
       <h2 className="mt-8 font-display text-xl text-burgundy">Programul săptămânal</h2>
-      <p className="mt-1 text-[12px] text-ink-soft">Reamintire automată, cu o zi înainte, pentru Sfânta Liturghie și Sfântul Maslu.</p>
+      <p className="mt-1 text-[12px] text-ink-soft">
+        Reamintire automată, cu o zi înainte, pentru Sfânta Liturghie și Sfântul Maslu.
+      </p>
       <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {WEEK.map((w) => (
           <li key={w.day} className="rounded-xl border border-border bg-white px-4 py-2.5 text-sm">
@@ -82,8 +91,12 @@ export default async function AdminSlujbePage(props: { searchParams: Promise<{ k
           <ul className="mt-3 space-y-1 text-sm text-ink-muted">
             {ultimele.map((r) => (
               <li key={r.key}>
-                {r.sentAt.toLocaleString('ro-RO', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Bucharest' })} — {r.title} ·
-                la {r.sent} telefoane
+                {r.sentAt.toLocaleString('ro-RO', {
+                  dateStyle: 'medium',
+                  timeStyle: 'short',
+                  timeZone: 'Europe/Bucharest',
+                })}{' '}
+                — {r.title} · la {r.sent} telefoane
               </li>
             ))}
           </ul>

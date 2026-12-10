@@ -67,9 +67,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
       >
         {/* Header bar inside drawer */}
         <div className="flex items-center justify-between p-5 border-b border-border bg-white">
-          <span className="font-ecclesia text-sm uppercase tracking-[0.18em] text-burgundy">
-            Meniu
-          </span>
+          <span className="font-ecclesia text-sm uppercase tracking-[0.18em] text-burgundy">Meniu</span>
           <button
             type="button"
             onClick={() => setOpen(false)}
@@ -104,9 +102,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
                     href={item.href}
                     className={cn(
                       'block px-4 py-4 rounded-2xl font-display text-lg transition',
-                      active
-                        ? 'bg-burgundy text-white shadow'
-                        : 'text-navy hover:bg-cream-card',
+                      active ? 'bg-burgundy text-white shadow' : 'text-navy hover:bg-cream-card',
                     )}
                   >
                     {item.label}
@@ -122,10 +118,7 @@ export function MobileMenu({ items, onSearch }: { items: NavItem[]; onSearch?: (
           className="p-5 border-t border-border bg-white space-y-2"
           style={{ paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom, 1.25rem))' }}
         >
-          <Link
-            href="/donations/strangere-de-fonduri-pentru-construirea-bisericii"
-            className="block"
-          >
+          <Link href="/donations/strangere-de-fonduri-pentru-construirea-bisericii" className="block">
             <Button variant="default" size="lg" className="w-full">
               <Heart className="h-4 w-4 mr-2" fill="currentColor" /> Donează
             </Button>

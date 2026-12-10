@@ -3,12 +3,9 @@ import { SITE_URL } from './site';
 
 const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
-const FROM =
-  process.env.EMAIL_FROM ||
-  'Parohia Sf. Teodora <contact@parohiasfteodoradelasihla.ro>';
+const FROM = process.env.EMAIL_FROM || 'Parohia Sf. Teodora <contact@parohiasfteodoradelasihla.ro>';
 
-const LOGO_URL =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const LOGO_URL = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 /** Parohia / admin notification address. Defaults to the FROM address. */
 function adminEmail(): string {
@@ -25,7 +22,7 @@ export async function sendThankYouEmail(opts: {
   campaignTitle: string;
 }) {
   if (!resend) {
-    console.log('[email] RESEND_API_KEY missing — skipping thank-you email for', opts.to);
+    console.warn('[email] RESEND_API_KEY missing — skipping thank-you email for', opts.to);
     return;
   }
 
@@ -112,11 +109,7 @@ export async function sendThankYouEmail(opts: {
 }
 
 function escape(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 /**
@@ -132,14 +125,12 @@ export async function sendAdminPaymentFailedEmail(opts: {
 }) {
   const to = adminEmail();
   if (!resend) {
-    console.log('[email] RESEND_API_KEY missing — skipping admin notification');
+    console.warn('[email] RESEND_API_KEY missing — skipping admin notification');
     return;
   }
 
   const subject =
-    opts.reason === 'expired'
-      ? 'Donație neterminată — Parohia Sf. Teodora'
-      : 'Plată eșuată — Parohia Sf. Teodora';
+    opts.reason === 'expired' ? 'Donație neterminată — Parohia Sf. Teodora' : 'Plată eșuată — Parohia Sf. Teodora';
 
   const reasonText =
     opts.reason === 'expired'
@@ -195,13 +186,11 @@ export async function sendContactToParish(opts: {
 }) {
   const to = adminEmail();
   if (!resend) {
-    console.log('[email] RESEND_API_KEY missing — contact message not forwarded:', opts);
+    console.warn('[email] RESEND_API_KEY missing — contact message not forwarded');
     return;
   }
 
-  const subjectLine = opts.subject
-    ? `Mesaj nou de pe site — ${opts.subject}`
-    : `Mesaj nou de pe site — ${opts.name}`;
+  const subjectLine = opts.subject ? `Mesaj nou de pe site — ${opts.subject}` : `Mesaj nou de pe site — ${opts.name}`;
 
   const html = `<!doctype html><html lang="ro"><head><meta charset="utf-8"/></head>
 <body style="margin:0;padding:0;background:#f3ead8;font-family:Georgia,serif;color:#2c1810;">
@@ -245,12 +234,9 @@ Mesaj primit prin formularul de contact al parohiei
  * scheduled campaigns). The CAN-SPAM-style unsubscribe link uses the
  * subscriber id.
  */
-export async function sendNewsletterWelcome(opts: {
-  to: string;
-  unsubscribeUrl: string;
-}) {
+export async function sendNewsletterWelcome(opts: { to: string; unsubscribeUrl: string }) {
   if (!resend) {
-    console.log('[email] RESEND_API_KEY missing — newsletter welcome skipped for', opts.to);
+    console.warn('[email] RESEND_API_KEY missing — newsletter welcome skipped for', opts.to);
     return;
   }
 
@@ -319,7 +305,7 @@ type ContractEmailInfo = {
 /** Către firmă: contractul completat (PDF atașat) + linkul personal pentru încărcarea celui semnat. */
 export async function sendContractToFirm(c: ContractEmailInfo, pdf: Uint8Array, filename: string) {
   if (!resend) {
-    console.log('[email] RESEND_API_KEY missing — contract email not sent to firm', c.nr);
+    console.warn('[email] RESEND_API_KEY missing — contract email not sent to firm', c.nr);
     return;
   }
   const inner = `
@@ -356,7 +342,7 @@ export async function notifyParishContract(
   attachment?: { filename: string; content: Uint8Array },
 ) {
   if (!resend) {
-    console.log('[email] RESEND_API_KEY missing — parish contract notice not sent', kind, c.nr);
+    console.warn('[email] RESEND_API_KEY missing — parish contract notice not sent', kind, c.nr);
     return;
   }
   const title = kind === 'nou' ? 'Contract nou de sponsorizare' : 'Contract semnat primit';
@@ -382,7 +368,9 @@ ${c.telefon ? `<tr><td style="font-weight:bold;">Telefon</td><td>${escape(c.tele
       replyTo: c.email,
       subject: `${title}: ${c.denumire} — ${c.suma.toLocaleString('ro-RO')} lei (nr. ${c.nr})`,
       html: emailShell(title, inner, 'Notificare automată de pe site — pagina „Pentru firme”'),
-      attachments: attachment ? [{ filename: attachment.filename, content: Buffer.from(attachment.content) }] : undefined,
+      attachments: attachment
+        ? [{ filename: attachment.filename, content: Buffer.from(attachment.content) }]
+        : undefined,
     });
   } catch (err) {
     console.error('[email] parish contract notice failed:', err);

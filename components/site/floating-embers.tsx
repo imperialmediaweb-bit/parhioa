@@ -18,22 +18,14 @@ interface Ember {
  * a dark section. Canvas-based for performance. Drop into any container
  * that has a dark background; respects user's prefers-reduced-motion.
  */
-export function FloatingEmbers({
-  density = 28,
-  className,
-}: {
-  density?: number;
-  className?: string;
-}) {
+export function FloatingEmbers({ density = 28, className }: { density?: number; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return;
 
     const ctx = canvas.getContext('2d');
@@ -103,11 +95,7 @@ export function FloatingEmbers({
         // Fade in for first 15% of life, fade out after 70%
         const lifeRatio = e.life / e.maxLife;
         const targetAlpha =
-          lifeRatio < 0.15
-            ? lifeRatio / 0.15
-            : lifeRatio > 0.7
-              ? Math.max(0, 1 - (lifeRatio - 0.7) / 0.3)
-              : 1;
+          lifeRatio < 0.15 ? lifeRatio / 0.15 : lifeRatio > 0.7 ? Math.max(0, 1 - (lifeRatio - 0.7) / 0.3) : 1;
         e.alpha += (targetAlpha - e.alpha) * 0.08;
 
         if (e.life >= e.maxLife || e.y < -20) {
@@ -143,11 +131,5 @@ export function FloatingEmbers({
     };
   }, [density]);
 
-  return (
-    <canvas
-      ref={canvasRef}
-      className={`absolute inset-0 pointer-events-none ${className || ''}`}
-      aria-hidden
-    />
-  );
+  return <canvas ref={canvasRef} className={`absolute inset-0 pointer-events-none ${className || ''}`} aria-hidden />;
 }

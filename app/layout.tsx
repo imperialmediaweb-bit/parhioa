@@ -86,8 +86,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: 'Parohia Sf. Cuvioasă Teodora de la Sihla',
     title: 'Parohia Sf. Cuvioasă Teodora de la Sihla · Botoșani',
-    description:
-      'Vino să te rogi cu noi și să fii parte din zidirea unei biserici sub ocrotirea Cuvioasei Teodora.',
+    description: 'Vino să te rogi cu noi și să fii parte din zidirea unei biserici sub ocrotirea Cuvioasei Teodora.',
     images: [{ url: DEFAULT_OG_IMAGE, width: 512, height: 512, alt: 'Sfânta Cuvioasă Teodora de la Sihla' }],
   },
   twitter: { card: 'summary_large_image', images: [DEFAULT_OG_IMAGE] },

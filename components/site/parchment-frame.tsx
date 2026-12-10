@@ -25,8 +25,7 @@ export function ParchmentFrame({
   className?: string;
   parallax?: boolean;
 }) {
-  const aspect =
-    ratio === 'square' ? 'aspect-square' : ratio === '3/4' ? 'aspect-[3/4]' : 'aspect-[4/5]';
+  const aspect = ratio === 'square' ? 'aspect-square' : ratio === '3/4' ? 'aspect-[3/4]' : 'aspect-[4/5]';
 
   return (
     <div className={cn('relative mx-auto w-full max-w-[420px]', cross ? 'pt-12' : '', className)}>

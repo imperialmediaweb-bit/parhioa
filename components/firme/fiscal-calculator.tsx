@@ -55,11 +55,15 @@ export function FiscalCalculator() {
         </label>
       </div>
       <div className="mt-5 grid grid-cols-2 gap-3 text-center">
-        <div className={`rounded-2xl p-3 ring-1 ${a <= b ? 'bg-burgundy/5 ring-burgundy/30' : 'bg-cream/60 ring-gold/30'}`}>
+        <div
+          className={`rounded-2xl p-3 ring-1 ${a <= b ? 'bg-burgundy/5 ring-burgundy/30' : 'bg-cream/60 ring-gold/30'}`}
+        >
           <p className="text-[11px] uppercase tracking-wider text-ink-soft">0,75% din cifra de afaceri</p>
           <p className="font-display text-lg text-navy">{lei(a)}</p>
         </div>
-        <div className={`rounded-2xl p-3 ring-1 ${b < a ? 'bg-burgundy/5 ring-burgundy/30' : 'bg-cream/60 ring-gold/30'}`}>
+        <div
+          className={`rounded-2xl p-3 ring-1 ${b < a ? 'bg-burgundy/5 ring-burgundy/30' : 'bg-cream/60 ring-gold/30'}`}
+        >
           <p className="text-[11px] uppercase tracking-wider text-ink-soft">20% din impozitul pe profit</p>
           <p className="font-display text-lg text-navy">{lei(b)}</p>
         </div>
@@ -74,8 +78,9 @@ export function FiscalCalculator() {
         )}
       </div>
       <p className="mt-3 text-[11.5px] leading-relaxed text-ink-soft">
-        Regula din Codul fiscal (art. 25 alin. 4 lit. i): se scade cea mai mică dintre cele două valori. Microîntreprinderile pot
-        sponsoriza, dar din 2026 nu mai scad sponsorizarea din impozit. Calculul e orientativ — confirmați cu contabilul firmei.
+        Regula din Codul fiscal (art. 25 alin. 4 lit. i): se scade cea mai mică dintre cele două valori.
+        Microîntreprinderile pot sponsoriza, dar din 2026 nu mai scad sponsorizarea din impozit. Calculul e orientativ —
+        confirmați cu contabilul firmei.
       </p>
     </div>
   );

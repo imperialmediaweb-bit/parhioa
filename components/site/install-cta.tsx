@@ -36,12 +36,10 @@ export function InstallCTA() {
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
-    const s =
-      window.matchMedia?.('(display-mode: standalone)').matches ||
-      (window.navigator as any).standalone === true;
+    const s = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
     setStandalone(s);
     const ua = window.navigator.userAgent;
-    setIsIOS(/iPad|iPhone|iPod/.test(ua) && !(window as any).MSStream);
+    setIsIOS(/iPad|iPhone|iPod/.test(ua) && !window.MSStream);
     // deschis din WhatsApp / Facebook / Instagram: acolo nu se poate instala
     setInApp(/; wv\)|FBAN|FBAV|FB_IAB|Instagram|WhatsApp/i.test(ua));
     setIsAndroid(/android/i.test(ua));
@@ -125,8 +123,8 @@ export function InstallCTA() {
         </p>
         {done === 'instalat' && (
           <p className="mt-1.5 text-sm text-white/90">
-            Iconița „Sf. Teodora” apare în câteva secunde. Dacă nu e pe ecran, trageți în sus de jos și căutați „Teodora” în lista de
-            aplicații.
+            Iconița „Sf. Teodora” apare în câteva secunde. Dacă nu e pe ecran, trageți în sus de jos și căutați
+            „Teodora” în lista de aplicații.
           </p>
         )}
         {done === 'instalat' && faraNotif && (
@@ -141,7 +139,9 @@ export function InstallCTA() {
   if (done === 'manual' || (inApp && !isIOS && !standalone)) {
     return (
       <div className="mx-auto max-w-sm rounded-2xl border border-gold/50 bg-white p-5 text-left">
-        <p className="mb-2 font-display text-burgundy">{inApp ? 'Încă un pas: deschideți în Chrome' : 'Instalați din meniul Chrome:'}</p>
+        <p className="mb-2 font-display text-burgundy">
+          {inApp ? 'Încă un pas: deschideți în Chrome' : 'Instalați din meniul Chrome:'}
+        </p>
         <ol className="space-y-2 text-sm text-ink">
           {inApp && isAndroid && (
             <li className="pb-1">
@@ -151,28 +151,39 @@ export function InstallCTA() {
               >
                 <Download className="h-5 w-5" /> Deschide în Chrome și instalează
               </a>
-              <p className="mt-2 text-center text-[12.5px] text-ink-muted">Din Facebook sau WhatsApp nu se poate instala. Butonul vă duce în Chrome.</p>
+              <p className="mt-2 text-center text-[12.5px] text-ink-muted">
+                Din Facebook sau WhatsApp nu se poate instala. Butonul vă duce în Chrome.
+              </p>
             </li>
           )}
           {inApp && (
             <li className="flex gap-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">!</span>
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">
+                !
+              </span>
               {isAndroid
                 ? 'Dacă butonul nu merge: apăsați cele 3 puncte de sus și alegeți „Deschide în Chrome” (sau „în browserul extern”).'
                 : 'Pagina e deschisă din WhatsApp sau Facebook. Apăsați cele 3 puncte și alegeți „Deschide în browser”.'}
             </li>
           )}
           <li className="flex gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">1</span>
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">
+              1
+            </span>
             În Chrome, apăsați cele 3 puncte din dreapta sus.
           </li>
           <li className="flex gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">2</span>
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">
+              2
+            </span>
             Alegeți „Instalați aplicația” sau „Adăugați pe ecranul de pornire”.
           </li>
           <li className="flex gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">3</span>
-            Dacă scrie „Deschideți aplicația”, e deja instalată: căutați „Teodora” în lista de aplicații și trageți iconița pe ecran.
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-burgundy text-xs text-cream">
+              3
+            </span>
+            Dacă scrie „Deschideți aplicația”, e deja instalată: căutați „Teodora” în lista de aplicații și trageți
+            iconița pe ecran.
           </li>
         </ol>
       </div>
@@ -181,8 +192,10 @@ export function InstallCTA() {
 
   // iPhone/iPad: Apple nu permite instalarea dintr-un buton — arătăm pașii, mari și clari.
   if (isIOS && !standalone) {
-    const nr = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-base font-semibold text-cream';
-    const ico = 'mx-0.5 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-burgundy/30 bg-cream-card align-middle text-burgundy';
+    const nr =
+      'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-burgundy text-base font-semibold text-cream';
+    const ico =
+      'mx-0.5 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-burgundy/30 bg-cream-card align-middle text-burgundy';
     const host = typeof window !== 'undefined' ? window.location.host : 'parohiasfteodoradelasihla.ro';
     return (
       <div className="mx-auto max-w-sm rounded-3xl border border-gold/50 bg-white p-5 text-left shadow-lg">
@@ -190,7 +203,9 @@ export function InstallCTA() {
 
         {inApp && (
           <div className="mt-3 rounded-2xl bg-burgundy/5 p-3 ring-1 ring-burgundy/15">
-            <p className="text-[14px] text-ink">Ați venit de pe Facebook. Apăsați întâi butonul de mai jos, apoi urmați cei 3 pași:</p>
+            <p className="text-[14px] text-ink">
+              Ați venit de pe Facebook. Apăsați întâi butonul de mai jos, apoi urmați cei 3 pași:
+            </p>
             <a
               href={`x-safari-https://${host}/instaleaza`}
               className="mt-2 flex min-h-[50px] w-full items-center justify-center gap-2 rounded-full bg-burgundy px-5 text-base font-semibold text-cream shadow"
@@ -198,7 +213,8 @@ export function InstallCTA() {
               <Download className="h-5 w-5" /> Deschide și instalează
             </a>
             <p className="mt-2 text-[12.5px] text-ink-muted">
-              Dacă butonul nu face nimic: apăsați „···” (jos sau sus, în dreapta) și alegeți „Deschide în browserul extern”.
+              Dacă butonul nu face nimic: apăsați „···” (jos sau sus, în dreapta) și alegeți „Deschide în browserul
+              extern”.
             </p>
           </div>
         )}
@@ -212,7 +228,9 @@ export function InstallCTA() {
                 <Share className="h-4 w-4" />
               </span>
               <span className="mt-0.5 block text-[13px] text-ink-muted">
-                {isCriOS ? 'În Chrome e sus, în dreapta barei de adresă.' : 'E jos, în mijlocul ecranului. Dacă nu-l vedeți, apăsați întâi „···”.'}
+                {isCriOS
+                  ? 'În Chrome e sus, în dreapta barei de adresă.'
+                  : 'E jos, în mijlocul ecranului. Dacă nu-l vedeți, apăsați întâi „···”.'}
               </span>
             </span>
           </li>
@@ -229,16 +247,22 @@ export function InstallCTA() {
             <span className={nr}>3</span>
             <span>
               Apăsați <strong>„Adaugă”</strong>, sus în dreapta.
-              <span className="mt-0.5 block text-[13px] text-ink-muted">Iconița „Sf. Teodora” apare pe ecranul telefonului.</span>
+              <span className="mt-0.5 block text-[13px] text-ink-muted">
+                Iconița „Sf. Teodora” apare pe ecranul telefonului.
+              </span>
             </span>
           </li>
         </ol>
         <p className="mt-4 flex items-start gap-2 rounded-2xl bg-cream-card px-3 py-2.5 text-[13.5px] text-ink">
           <Bell className="mt-0.5 h-4 w-4 shrink-0 text-burgundy" />
-          La final, deschideți aplicația de pe ecran și apăsați „Primește anunțuri”, ca să primiți notificările pentru slujbe.
+          La final, deschideți aplicația de pe ecran și apăsați „Primește anunțuri”, ca să primiți notificările pentru
+          slujbe.
         </p>
         {!inApp && !isCriOS && (
-          <p aria-hidden className="mt-4 flex animate-bounce items-center justify-center gap-1.5 text-[13px] font-semibold text-burgundy">
+          <p
+            aria-hidden
+            className="mt-4 flex animate-bounce items-center justify-center gap-1.5 text-[13px] font-semibold text-burgundy"
+          >
             <ArrowDown className="h-4 w-4" /> butonul Partajează e aici, jos
           </p>
         )}

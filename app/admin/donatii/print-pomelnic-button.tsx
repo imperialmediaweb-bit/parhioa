@@ -1,7 +1,6 @@
 'use client';
 
-const LOGO =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const LOGO = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 /**
  * Opens a clean, print-ready „acatist" in a new window — the parish logo, a
@@ -26,12 +25,8 @@ export function PrintPomelnicButton({
       month: 'long',
       year: 'numeric',
     });
-    const periodHtml = periodLabel
-      ? `<p class="period">${escapeHtml(periodLabel)}</p>`
-      : '';
-    const items = names
-      .map((n) => `<li>${escapeHtml(n)}</li>`)
-      .join('');
+    const periodHtml = periodLabel ? `<p class="period">${escapeHtml(periodLabel)}</p>` : '';
+    const items = names.map((n) => `<li>${escapeHtml(n)}</li>`).join('');
     const html = `<!doctype html><html lang="ro"><head><meta charset="utf-8">
 <title>Acatist — Parohia Sf. Cuv. Teodora de la Sihla</title>
 <style>
@@ -116,9 +111,5 @@ export function PrintPomelnicButton({
 }
 
 function escapeHtml(s: string): string {
-  return s
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }

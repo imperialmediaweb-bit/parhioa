@@ -73,9 +73,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const description = stripEmoji(post.excerpt) || undefined;
   const image = post.featured?.url ? cld(post.featured.url) : DEFAULT_OG_IMAGE;
   const publishedTime =
-    post.publishedAt instanceof Date
-      ? post.publishedAt.toISOString()
-      : post.publishedAt || undefined;
+    post.publishedAt instanceof Date ? post.publishedAt.toISOString() : post.publishedAt || undefined;
 
   return {
     title,
@@ -109,7 +107,7 @@ export default async function PostPage(props: Props) {
             title: cleanTitle,
             excerpt: stripEmoji(post.excerpt),
             publishedAt: post.publishedAt,
-            updatedAt: (post as any).updatedAt ?? null,
+            updatedAt: 'updatedAt' in post ? post.updatedAt : null,
             imageUrl: post.featured?.url ?? null,
           }),
           breadcrumbJsonLd([
@@ -122,11 +120,7 @@ export default async function PostPage(props: Props) {
       <Hero
         title={cleanTitle}
         subtitle={post.publishedAt ? formatDateRo(post.publishedAt) : undefined}
-        breadcrumb={[
-          { label: 'Acasă', href: '/' },
-          { label: 'Blog', href: '/blog' },
-          { label: cleanTitle },
-        ]}
+        breadcrumb={[{ label: 'Acasă', href: '/' }, { label: 'Blog', href: '/blog' }, { label: cleanTitle }]}
       />
       <article className="container py-16 max-w-3xl">
         {post.featured?.url && (

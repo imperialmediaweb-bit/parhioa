@@ -46,18 +46,18 @@ export async function GET(req: NextRequest) {
       include: { donor: true },
       take: 2000,
     })
-    .catch(() => [] as any[]);
+    .catch(() => []);
 
   // Vii: prenumele scrise de donator; dacă nu a scris, prenumele din numele lui.
   // Adormiți: doar prenumele scrise de donator pentru cei adormiți.
   const names =
     tip === 'adormiti'
-      ? Array.from(new Set(donations.flatMap((d: any) => prenumeDinText(d.pomenireAdormiti)))).sort((a, b) =>
+      ? Array.from(new Set(donations.flatMap((d) => prenumeDinText(d.pomenireAdormiti)))).sort((a, b) =>
           a.localeCompare(b, 'ro'),
         )
       : Array.from(
           new Set(
-            donations.flatMap((d: any) =>
+            donations.flatMap((d) =>
               d.pomenireVii ? prenumeDinText(d.pomenireVii) : d.donor?.name ? uniqueFirstNames([d.donor.name]) : [],
             ),
           ),

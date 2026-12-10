@@ -49,8 +49,8 @@ function adminKeyList(): string[] {
 }
 
 /** True when ADMIN codes are configured AND the provided value matches one. */
-export function isAdminKeyValid(provided: string | null | undefined): boolean {
-  if (!provided) return false;
+export function isAdminKeyValid(provided: unknown): boolean {
+  if (typeof provided !== 'string' || !provided) return false;
   const keys = adminKeyList();
   if (keys.length === 0) return false; // fail closed
   // Check every candidate (no early return) to keep timing uniform.
@@ -109,6 +109,6 @@ export async function isAdminCookieAuthed(): Promise<boolean> {
  * cookie is present OR a valid ?key is provided (kept as a fallback so a direct
  * keyed link still works and never locks the operator out).
  */
-export async function isAdminAuthorized(providedKey?: string | null): Promise<boolean> {
+export async function isAdminAuthorized(providedKey?: unknown): Promise<boolean> {
   return isAdminKeyValid(providedKey) || (await isAdminCookieAuthed());
 }

@@ -76,15 +76,10 @@ export function DonationProgress({
           <span className="font-display text-3xl sm:text-4xl text-burgundy-dark">
             {animatedRaised.toLocaleString('ro-RO')}
           </span>
-          <span className="font-ceremonial uppercase text-xs tracking-[0.18em] text-burgundy-dark/70">
-            RON strânși
-          </span>
+          <span className="font-ceremonial uppercase text-xs tracking-[0.18em] text-burgundy-dark/70">RON strânși</span>
         </div>
         <p className="text-sm text-burgundy/65 font-serif italic mb-5">
-          din ținta de{' '}
-          <strong className="not-italic text-burgundy-dark">
-            {goal.toLocaleString('ro-RO')} RON
-          </strong>
+          din ținta de <strong className="not-italic text-burgundy-dark">{goal.toLocaleString('ro-RO')} RON</strong>
         </p>
 
         {/* Progress bar — golden bricks filling burgundy track */}
@@ -93,8 +88,7 @@ export function DonationProgress({
             className="absolute inset-y-0 left-0 transition-[width] duration-700 ease-out rounded-full shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]"
             style={{
               width: `${animatedPercent}%`,
-              background:
-                'linear-gradient(90deg, #c9a361 0%, #EAC784 50%, #f4dfb3 100%)',
+              background: 'linear-gradient(90deg, #c9a361 0%, #EAC784 50%, #f4dfb3 100%)',
             }}
           />
           {/* Brick texture overlay */}
@@ -112,23 +106,9 @@ export function DonationProgress({
 
         {/* Stats trio */}
         <div className="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-gold/30">
-          <Stat
-            value={bricks.toLocaleString('ro-RO')}
-            label="Cărămizi puse"
-            symbol="🧱"
-          />
-          {donors !== undefined && (
-            <Stat
-              value={animatedDonors.toLocaleString('ro-RO')}
-              label="Ctitori"
-              symbol="☩"
-            />
-          )}
-          <Stat
-            value={`${Math.max(0, goal - raised).toLocaleString('ro-RO')}`}
-            label="RON până la țintă"
-            symbol="🛐"
-          />
+          <Stat value={bricks.toLocaleString('ro-RO')} label="Cărămizi puse" symbol="🧱" />
+          {donors !== undefined && <Stat value={animatedDonors.toLocaleString('ro-RO')} label="Ctitori" symbol="☩" />}
+          <Stat value={`${Math.max(0, goal - raised).toLocaleString('ro-RO')}`} label="RON până la țintă" symbol="🛐" />
         </div>
       </div>
     </div>
@@ -140,9 +120,7 @@ function Stat({ value, label, symbol }: { value: string; label: string; symbol: 
     <div className="text-center">
       <p className="text-lg leading-none mb-1">{symbol}</p>
       <p className="font-display text-lg sm:text-xl text-burgundy-dark leading-tight">{value}</p>
-      <p className="font-ceremonial uppercase text-[9px] tracking-[0.18em] text-burgundy/65 mt-1">
-        {label}
-      </p>
+      <p className="font-ceremonial uppercase text-[9px] tracking-[0.18em] text-burgundy/65 mt-1">{label}</p>
     </div>
   );
 }

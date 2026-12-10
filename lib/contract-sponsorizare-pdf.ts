@@ -1,6 +1,6 @@
 import { readFileSync } from 'fs';
 import path from 'path';
-import { PDFDocument, rgb, PDFFont, PDFPage, degrees, type RGB } from 'pdf-lib';
+import { PDFDocument, rgb, PDFFont, PDFImage, PDFPage, degrees, type RGB } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 
 /*
@@ -10,8 +10,7 @@ import fontkit from '@pdf-lib/fontkit';
  * Câmpurile lipsă rămân linie punctată, de completat de mână.
  */
 
-const LOGO_URL =
-  'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const LOGO_URL = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
 
 const BURGUNDY = rgb(0.47, 0.1, 0.08);
 const GOLD = rgb(0.72, 0.56, 0.3);
@@ -56,7 +55,10 @@ function titlu(x: string): string {
 export function adresaFirma(F: ContractFirma): string {
   const parts: string[] = [];
   // „Șos.”, „Bd.”, „Calea”… au deja tipul străzii — nu mai punem „str.” în față
-  const areTip = /^(șos|sos|șoseaua|soseaua|bd|b-dul|bulevardul|calea|aleea|al\.|piața|piata|p-ța|splaiul|intr|intrarea|drumul|str)\b/i.test(F.strada || '');
+  const areTip =
+    /^(șos|sos|șoseaua|soseaua|bd|b-dul|bulevardul|calea|aleea|al\.|piața|piata|p-ța|splaiul|intr|intrarea|drumul|str)\b/i.test(
+      F.strada || '',
+    );
   if (F.strada) parts.push(areTip ? F.strada : `str. ${F.strada}`);
   if (F.numar) parts.push(`nr. ${F.numar}`);
   if (F.localitate) parts.push(F.localitate);
@@ -70,7 +72,12 @@ export function formatLei(n: number): string {
   return `${new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 }).format(n)} lei`;
 }
 export function formatData(d: Date): string {
-  return d.toLocaleDateString('ro-RO', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Bucharest' });
+  return d.toLocaleDateString('ro-RO', {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'Europe/Bucharest',
+  });
 }
 
 type Fonts = { reg: PDFFont; bold: PDFFont; ital: PDFFont; cz: PDFFont; czb: PDFFont; corm: PDFFont };
@@ -98,7 +105,8 @@ function diamond(page: PDFPage, x: number, y: number, r: number, color: RGB) {
 /** Romb „cusut” (ca la ie): romb plin + romb mic în mijloc. */
 function rhomb(page: PDFPage, x: number, y: number, r: number, color: RGB, inner?: RGB) {
   page.drawSvgPath(`M0 ${-r} L${r} 0 L0 ${r} L${-r} 0 Z`, { x, y, color });
-  if (inner) page.drawSvgPath(`M0 ${-r * 0.42} L${r * 0.42} 0 L0 ${r * 0.42} L${-r * 0.42} 0 Z`, { x, y, color: inner });
+  if (inner)
+    page.drawSvgPath(`M0 ${-r * 0.42} L${r * 0.42} 0 L0 ${r * 0.42} L${-r * 0.42} 0 Z`, { x, y, color: inner });
 }
 
 /** „Dinții lupului”: triunghiuri mici, motiv vechi românesc de margine. */
@@ -131,8 +139,18 @@ function brau(page: PDFPage, cx: number, y: number, width: number, r = 3.4) {
   const step = r * 2.6;
   const n = Math.floor(width / step);
   const x0 = cx - ((n - 1) * step) / 2;
-  page.drawLine({ start: { x: x0 - step / 2, y: y + r + 2.2 }, end: { x: x0 + (n - 0.5) * step, y: y + r + 2.2 }, thickness: 0.6, color: GOLD });
-  page.drawLine({ start: { x: x0 - step / 2, y: y - r - 2.2 }, end: { x: x0 + (n - 0.5) * step, y: y - r - 2.2 }, thickness: 0.6, color: GOLD });
+  page.drawLine({
+    start: { x: x0 - step / 2, y: y + r + 2.2 },
+    end: { x: x0 + (n - 0.5) * step, y: y + r + 2.2 },
+    thickness: 0.6,
+    color: GOLD,
+  });
+  page.drawLine({
+    start: { x: x0 - step / 2, y: y - r - 2.2 },
+    end: { x: x0 + (n - 0.5) * step, y: y - r - 2.2 },
+    thickness: 0.6,
+    color: GOLD,
+  });
   for (let k = 0; k < n; k++) {
     const x = x0 + k * step;
     if (k % 2 === 0) rhomb(page, x, y, r, BURGUNDY, GOLD_SOFT);
@@ -147,8 +165,10 @@ function brau(page: PDFPage, cx: number, y: number, width: number, r = 3.4) {
 function frame(page: PDFPage) {
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: PAPER });
   const o = 16; // linia exterioară
-  const b0 = 19, b1 = 35; // banda cu motive
-  const inner = 38, inner2 = 42;
+  const b0 = 19,
+    b1 = 35; // banda cu motive
+  const inner = 38,
+    inner2 = 42;
   page.drawRectangle({ x: o, y: o, width: W - 2 * o, height: H - 2 * o, borderColor: GOLD, borderWidth: 2 });
   // fundalul benzii (crem mai închis)
   const band = rgb(0.965, 0.93, 0.85);
@@ -156,8 +176,22 @@ function frame(page: PDFPage) {
   page.drawRectangle({ x: b0, y: H - b1, width: W - 2 * b0, height: b1 - b0, color: band });
   page.drawRectangle({ x: b0, y: b0, width: b1 - b0, height: H - 2 * b0, color: band });
   page.drawRectangle({ x: W - b1, y: b0, width: b1 - b0, height: H - 2 * b0, color: band });
-  page.drawRectangle({ x: inner, y: inner, width: W - 2 * inner, height: H - 2 * inner, borderColor: BURGUNDY, borderWidth: 0.9 });
-  page.drawRectangle({ x: inner2, y: inner2, width: W - 2 * inner2, height: H - 2 * inner2, borderColor: GOLD_SOFT, borderWidth: 0.5 });
+  page.drawRectangle({
+    x: inner,
+    y: inner,
+    width: W - 2 * inner,
+    height: H - 2 * inner,
+    borderColor: BURGUNDY,
+    borderWidth: 0.9,
+  });
+  page.drawRectangle({
+    x: inner2,
+    y: inner2,
+    width: W - 2 * inner2,
+    height: H - 2 * inner2,
+    borderColor: GOLD_SOFT,
+    borderWidth: 0.5,
+  });
   // dinții lupului pe marginea interioară (sus și jos)
   teeth(page, 60, W - 60, inner + 0.5, 3.2, true, GOLD_SOFT);
   teeth(page, 60, W - 60, H - inner - 0.5, 3.2, false, GOLD_SOFT);
@@ -194,8 +228,23 @@ function frame(page: PDFPage) {
     [b0 + 8, H - b0 - 8],
     [W - b0 - 8, H - b0 - 8],
   ]) {
-    page.drawRectangle({ x: cx - cs / 2, y: cy - cs / 2, width: cs, height: cs, color: PAPER, borderColor: GOLD, borderWidth: 1.4 });
-    page.drawRectangle({ x: cx - cs / 2 + 3, y: cy - cs / 2 + 3, width: cs - 6, height: cs - 6, borderColor: BURGUNDY, borderWidth: 0.5 });
+    page.drawRectangle({
+      x: cx - cs / 2,
+      y: cy - cs / 2,
+      width: cs,
+      height: cs,
+      color: PAPER,
+      borderColor: GOLD,
+      borderWidth: 1.4,
+    });
+    page.drawRectangle({
+      x: cx - cs / 2 + 3,
+      y: cy - cs / 2 + 3,
+      width: cs - 6,
+      height: cs - 6,
+      borderColor: BURGUNDY,
+      borderWidth: 0.5,
+    });
     rosette(page, cx, cy, 11);
   }
   // cruci la mijlocul laturilor
@@ -233,7 +282,6 @@ function center(page: PDFPage, text: string, y: number, font: PDFFont, size: num
 }
 
 // ── Text cu valori completate, pe rânduri, aliniat stânga-dreapta ───────────
-const DOTS = '..............................';
 
 function layoutParagraph(
   page: PDFPage,
@@ -270,7 +318,14 @@ function layoutParagraph(
       const CH = 3;
       for (let k = 0; k < n; k += CH) {
         const piece = '.'.repeat(Math.min(CH, n - k));
-        words.push({ t: piece, v: false, w: f.reg.widthOfTextAtSize(piece, size), font: f.reg, glue: k > 0, dot: true });
+        words.push({
+          t: piece,
+          v: false,
+          w: f.reg.widthOfTextAtSize(piece, size),
+          font: f.reg,
+          glue: k > 0,
+          dot: true,
+        });
       }
       continue;
     }
@@ -350,7 +405,12 @@ function layoutParagraph(
 function sectionTitle(page: PDFPage, text: string, f: Fonts, x: number, y: number): number {
   page.drawText(text, { x, y, size: 11, font: f.czb, color: BURGUNDY });
   const w = f.czb.widthOfTextAtSize(text, 11);
-  page.drawLine({ start: { x: x + w + 8, y: y + 3.5 }, end: { x: W - 64, y: y + 3.5 }, thickness: 0.5, color: GOLD_SOFT });
+  page.drawLine({
+    start: { x: x + w + 8, y: y + 3.5 },
+    end: { x: W - 64, y: y + 3.5 },
+    thickness: 0.5,
+    color: GOLD_SOFT,
+  });
   return y - 18;
 }
 
@@ -374,7 +434,7 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     czb: await emb('Kurale-Regular.ttf'),
     corm: await emb('OldStandardTT-Italic.ttf'),
   };
-  let logo: any = null;
+  let logo: PDFImage | null = null;
   try {
     const res = await fetch(LOGO_URL);
     if (res.ok) logo = await doc.embedPng(new Uint8Array(await res.arrayBuffer()));
@@ -407,7 +467,14 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   y -= 34;
   center(p1, 'CONTRACT DE SPONSORIZARE', y, f.czb, 21, BURGUNDY, 1.2);
   y -= 22;
-  center(p1, d.gol ? 'Nr. ............ din ............................' : `Nr. ${d.nr} din ${dataStr}`, y, f.corm, 14, INK);
+  center(
+    p1,
+    d.gol ? 'Nr. ............ din ............................' : `Nr. ${d.nr} din ${dataStr}`,
+    y,
+    f.corm,
+    14,
+    INK,
+  );
   y -= 22;
   brau(p1, W / 2, y, 250);
   y -= 26;
@@ -418,7 +485,9 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   y = layoutParagraph(
     p1,
     [
-      { t: '1. PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI, situată în str. Pacea, nr. 45B, mun. Botoșani, județ Botoșani, cod de înregistrare fiscală (C.I.F.): 48801453, având contul bancar: RO13CECEB00030RON2913441, deschis la CEC Bank, e-mail: parohiasfantateodora@gmail.com, reprezentată legal prin pr. Ailenei Cătălin (paroh), numită în continuare ' },
+      {
+        t: '1. PAROHIA „SFÂNTA CUVIOASĂ TEODORA DE LA SIHLA”- BOTOȘANI, situată în str. Pacea, nr. 45B, mun. Botoșani, județ Botoșani, cod de înregistrare fiscală (C.I.F.): 48801453, având contul bancar: RO13CECEB00030RON2913441, deschis la CEC Bank, e-mail: parohiasfantateodora@gmail.com, reprezentată legal prin pr. Ailenei Cătălin (paroh), numită în continuare ',
+      },
       { t: 'BENEFICIAR,' },
     ],
     f,
@@ -466,9 +535,13 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   y = layoutParagraph(
     p1,
     [
-      { t: 'Prezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de ' },
+      {
+        t: 'Prezentul contract are drept obiect sponsorizarea Parohiei „Sfânta Cuvioasă Teodora de la Sihla” – Botoșani cu suma de ',
+      },
       { t: suma, v: true, n: 40 },
-      { t: ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.' },
+      {
+        t: ' în vederea susținerii activității religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
+      },
     ],
     f,
     X,
@@ -504,7 +577,11 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     yy = sectionTitle(pg, 'IV. OBLIGAȚIILE PĂRȚILOR:', f, X, yy);
     return layoutParagraph(
       pg,
-      [{ t: 'a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de ' }, { t: suma, v: true, n: 22 }, { t: '.' }],
+      [
+        { t: 'a. SPONSORUL se obligă să contribuie cu mijloace financiare în sumă de ' },
+        { t: suma, v: true, n: 22 },
+        { t: '.' },
+      ],
       f,
       X + 10,
       yy,
@@ -534,12 +611,32 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
     y -= 6;
   }
   const items: Run[][] = [
-    [{ t: 'b. BENEFICIARUL va prezenta SPONSORULUI un raport de activitate și/sau documente justificative referitoare la obiectul contractului, în termen de 30 de zile de la utilizarea sumei ce face obiectul sponsorizării.' }],
-    [{ t: 'c. BENEFICIARUL se obligă să facă public sponsorizarea, prin orice formă legală, enoriașilor și locuitorilor municipiului Botoșani, precum și prin alte mijloace oficiale de promovare ale parohiei (rețele de socializare).' }],
-    [{ t: 'd. BENEFICIARUL se angajează să folosească sprijinul financiar obținut în activitățile religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.' }],
+    [
+      {
+        t: 'b. BENEFICIARUL va prezenta SPONSORULUI un raport de activitate și/sau documente justificative referitoare la obiectul contractului, în termen de 30 de zile de la utilizarea sumei ce face obiectul sponsorizării.',
+      },
+    ],
+    [
+      {
+        t: 'c. BENEFICIARUL se obligă să facă public sponsorizarea, prin orice formă legală, enoriașilor și locuitorilor municipiului Botoșani, precum și prin alte mijloace oficiale de promovare ale parohiei (rețele de socializare).',
+      },
+    ],
+    [
+      {
+        t: 'd. BENEFICIARUL se angajează să folosească sprijinul financiar obținut în activitățile religioase, sociale, filantropice și în special pentru achiziționarea materialelor de construcție necesare la construirea bisericii parohiale.',
+      },
+    ],
     [{ t: 'e. Contractul de față întră în vigoare din momentul semnării celor în drept.' }],
-    [{ t: 'f. Sponsorizarea se face în temeiul Legii nr. 32/1994 și a Instrucțiunilor pentru aplicare aprobate de Ministerul Finanțelor prin ordinal nr. 994/1994, precum şi cu prevederile Legii nr. 571/2003 cu modificările și completările la zi (Codul Fiscal în vigoare).' }],
-    [{ t: 'g. Ambele părți contractante (SPONSOR și BENEFICIAR) sunt obligate să consemneze în evidențele lor contabile suma de bani ce formează obiectul prezentului contract.' }],
+    [
+      {
+        t: 'f. Sponsorizarea se face în temeiul Legii nr. 32/1994 și a Instrucțiunilor pentru aplicare aprobate de Ministerul Finanțelor prin ordinal nr. 994/1994, precum şi cu prevederile Legii nr. 571/2003 cu modificările și completările la zi (Codul Fiscal în vigoare).',
+      },
+    ],
+    [
+      {
+        t: 'g. Ambele părți contractante (SPONSOR și BENEFICIAR) sunt obligate să consemneze în evidențele lor contabile suma de bani ce formează obiectul prezentului contract.',
+      },
+    ],
   ];
   for (const it of items) {
     y = layoutParagraph(p2, it, f, X + 10, y, MAXW - 10, SZ, LEAD);
@@ -609,8 +706,19 @@ export async function buildSponsorshipContractPdf(d: ContractData): Promise<Uint
   cols.forEach((cx) => {
     const mid = cx + colW / 2;
     // caseta se micșorează dacă pagina e plină (contract de completat de mână)
-    const bx = cx + 8, bw = colW - 16, bh = Math.max(60, Math.min(96, top - 74)), by = top - bh;
-    p2.drawRectangle({ x: bx, y: by, width: bw, height: bh, borderColor: GOLD, borderWidth: 0.8, borderDashArray: [3, 3] });
+    const bx = cx + 8,
+      bw = colW - 16,
+      bh = Math.max(60, Math.min(96, top - 74)),
+      by = top - bh;
+    p2.drawRectangle({
+      x: bx,
+      y: by,
+      width: bw,
+      height: bh,
+      borderColor: GOLD,
+      borderWidth: 0.8,
+      borderDashArray: [3, 3],
+    });
     const lab = 'semnătura și ștampila';
     const lw2 = f.corm.widthOfTextAtSize(lab, 11);
     p2.drawText(lab, { x: mid - lw2 / 2, y: by + 8, size: 11, font: f.corm, color: GOLD });

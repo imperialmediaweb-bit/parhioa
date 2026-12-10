@@ -17,7 +17,15 @@ export type PaginaTaina = {
   /** pașii slujbei, în ordine */
   pasi: { titlu: string; text: string }[];
   /** a doua secțiune cu poză (ex. nașii) */
-  alDoilea: { eyebrow: string; titlu: string; paragrafe: string[]; img: string; alt: string; ratio?: number; flacari?: Flacara[] };
+  alDoilea: {
+    eyebrow: string;
+    titlu: string;
+    paragrafe: string[];
+    img: string;
+    alt: string;
+    ratio?: number;
+    flacari?: Flacara[];
+  };
   /** poza lată dintre secțiuni */
   pozaLata?: { img: string; alt: string };
   gand: { titlu: string; text: string };
@@ -79,7 +87,13 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
       img: '/taine/botez-nasi.webp',
       alt: 'Nașii cu pruncul botezat și lumânarea aprinsă, în fața catapetesmei',
       ratio: 0.6667,
-      flacari: [[25, 22.3, 2.6], [81.8, 51.3, 1.8], [85.5, 51.3, 1.8], [89.5, 51.3, 1.8], [65.8, 6.7, 1.6]],
+      flacari: [
+        [25, 22.3, 2.6],
+        [81.8, 51.3, 1.8],
+        [85.5, 51.3, 1.8],
+        [89.5, 51.3, 1.8],
+        [65.8, 6.7, 1.6],
+      ],
     },
     pozaLata: { img: '/taine/botez-mir.webp', alt: 'Mirungerea: preotul îl unge pe prunc cu Sfântul Mir' },
     gand: {
@@ -121,12 +135,30 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     },
     citat: { text: 'Ce a împreunat Dumnezeu, omul să nu despartă.', sursa: 'Matei 19, 6' },
     pasi: [
-      { titlu: 'Logodna', text: 'Preotul binecuvântează verighetele și le așază în degetele mirilor, ca semn al făgăduinței pe care și-o fac.' },
-      { titlu: 'Lumânările aprinse', text: 'Nașii țin lumânările aprinse alături de miri: lumina lui Hristos, care le va călăuzi casa.' },
-      { titlu: 'Punerea cununiilor', text: '„Se cunună robul lui Dumnezeu cu roaba lui Dumnezeu, în numele Tatălui și al Fiului și al Sfântului Duh.”' },
-      { titlu: 'Apostolul și Evanghelia', text: 'Se citește despre nunta din Cana Galileii, unde Hristos a binecuvântat bucuria mirilor.' },
-      { titlu: 'Paharul de obște', text: 'Mirii gustă din același pahar: de acum împart toate, și bucuriile, și greutățile.' },
-      { titlu: '„Isaie, dănțuiește”', text: 'Mirii și nașii înconjoară de trei ori masa împreună cu preotul: bucuria celor care pornesc împreună la drum.' },
+      {
+        titlu: 'Logodna',
+        text: 'Preotul binecuvântează verighetele și le așază în degetele mirilor, ca semn al făgăduinței pe care și-o fac.',
+      },
+      {
+        titlu: 'Lumânările aprinse',
+        text: 'Nașii țin lumânările aprinse alături de miri: lumina lui Hristos, care le va călăuzi casa.',
+      },
+      {
+        titlu: 'Punerea cununiilor',
+        text: '„Se cunună robul lui Dumnezeu cu roaba lui Dumnezeu, în numele Tatălui și al Fiului și al Sfântului Duh.”',
+      },
+      {
+        titlu: 'Apostolul și Evanghelia',
+        text: 'Se citește despre nunta din Cana Galileii, unde Hristos a binecuvântat bucuria mirilor.',
+      },
+      {
+        titlu: 'Paharul de obște',
+        text: 'Mirii gustă din același pahar: de acum împart toate, și bucuriile, și greutățile.',
+      },
+      {
+        titlu: '„Isaie, dănțuiește”',
+        text: 'Mirii și nașii înconjoară de trei ori masa împreună cu preotul: bucuria celor care pornesc împreună la drum.',
+      },
     ],
     pozaLata: { img: '/taine/cununie-pahar.webp', alt: 'Paharul de obște, din care gustă mirii' },
     alDoilea: {
@@ -145,9 +177,18 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
       text: 'O căsnicie nu se clădește într-o zi, ci în fiecare zi. Veniți la cununie cu emoție, dar mai ales cu hotărârea de a vă ierta și de a vă ruga unul pentru altul.',
     },
     intrebari: [
-      { q: 'Când nu se fac cununii?', a: 'În posturi și în anumite zile de sărbătoare nu se săvârșesc cununii. Întrebați-l din timp pe părinte ce zile sunt libere.' },
-      { q: 'Trebuie să ne spovedim înainte?', a: 'Da. Mirii se pregătesc pentru cununie prin spovedanie și împărtășanie.' },
-      { q: 'Cununia civilă se face înainte?', a: 'Da. Cununia religioasă se face după cea civilă; aduceți certificatul de căsătorie în copie.' },
+      {
+        q: 'Când nu se fac cununii?',
+        a: 'În posturi și în anumite zile de sărbătoare nu se săvârșesc cununii. Întrebați-l din timp pe părinte ce zile sunt libere.',
+      },
+      {
+        q: 'Trebuie să ne spovedim înainte?',
+        a: 'Da. Mirii se pregătesc pentru cununie prin spovedanie și împărtășanie.',
+      },
+      {
+        q: 'Cununia civilă se face înainte?',
+        a: 'Da. Cununia religioasă se face după cea civilă; aduceți certificatul de căsătorie în copie.',
+      },
       { q: 'Cât durează slujba?', a: 'De obicei, mai puțin de o oră.' },
     ],
   },
@@ -173,10 +214,19 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     pasiEyebrow: 'Fără teamă',
     pasiTitlu: 'Cum vă pregătiți',
     pasi: [
-      { titlu: 'Cercetarea conștiinței', text: 'Cu o zi înainte, gândiți-vă în liniște la ce v-a îndepărtat de Dumnezeu și de oameni. Puteți nota pe o hârtie, ca să nu uitați.' },
+      {
+        titlu: 'Cercetarea conștiinței',
+        text: 'Cu o zi înainte, gândiți-vă în liniște la ce v-a îndepărtat de Dumnezeu și de oameni. Puteți nota pe o hârtie, ca să nu uitați.',
+      },
       { titlu: 'Împăcarea', text: 'Pe cât ține de dumneavoastră, împăcați-vă cu cei cu care sunteți certați.' },
-      { titlu: 'Mărturisirea', text: 'Spuneți simplu și sincer, fără ocolișuri și fără a da vina pe alții. Părintele vă ajută cu întrebări.' },
-      { titlu: 'Sfatul duhovnicului', text: 'Primiți un cuvânt de îndrumare și, uneori, un canon: nu o pedeapsă, ci un leac.' },
+      {
+        titlu: 'Mărturisirea',
+        text: 'Spuneți simplu și sincer, fără ocolișuri și fără a da vina pe alții. Părintele vă ajută cu întrebări.',
+      },
+      {
+        titlu: 'Sfatul duhovnicului',
+        text: 'Primiți un cuvânt de îndrumare și, uneori, un canon: nu o pedeapsă, ci un leac.',
+      },
       { titlu: 'Dezlegarea', text: 'Preotul vă așază epitrahilul pe cap și citește rugăciunea de iertare.' },
       { titlu: 'Sfânta Împărtășanie', text: 'Cu binecuvântarea duhovnicului, vă împărtășiți la Sfânta Liturghie.' },
     ],
@@ -196,10 +246,22 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
       text: 'Nu vă temeți și nu vă rușinați. Nu există păcat mai mare decât mila lui Dumnezeu. Veniți așa cum sunteți: primul pas e cel mai greu, iar după el vine ușurarea.',
     },
     intrebari: [
-      { q: 'Când și unde se spovedește?', a: 'Joi, vineri și sâmbătă, de la ora 16:00, în casa de prăznuire din curtea Bisericii „Buna-Vestire”.' },
-      { q: 'Cât de des e bine să mă spovedesc?', a: 'Măcar în cele patru posturi de peste an. Mai des, după sfatul duhovnicului.' },
-      { q: 'Nu știu ce să spun. Ce fac?', a: 'Spuneți-i părintelui că este prima dată sau că nu știți cum să începeți. Vă ajută el, cu întrebări.' },
-      { q: 'Se spovedesc și copiii?', a: 'Da, de obicei de pe la 7 ani. Până atunci, copiii se împărtășesc fără spovedanie.' },
+      {
+        q: 'Când și unde se spovedește?',
+        a: 'Joi, vineri și sâmbătă, de la ora 16:00, în casa de prăznuire din curtea Bisericii „Buna-Vestire”.',
+      },
+      {
+        q: 'Cât de des e bine să mă spovedesc?',
+        a: 'Măcar în cele patru posturi de peste an. Mai des, după sfatul duhovnicului.',
+      },
+      {
+        q: 'Nu știu ce să spun. Ce fac?',
+        a: 'Spuneți-i părintelui că este prima dată sau că nu știți cum să începeți. Vă ajută el, cu întrebări.',
+      },
+      {
+        q: 'Se spovedesc și copiii?',
+        a: 'Da, de obicei de pe la 7 ani. Până atunci, copiii se împărtășesc fără spovedanie.',
+      },
     ],
   },
 
@@ -224,10 +286,19 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     pasi: [
       { titlu: 'Aghiasma Mică', text: 'La noi, slujba începe cu sfințirea apei.' },
       { titlu: 'Pomelnicele', text: 'Se citesc numele celor pentru care ne rugăm.' },
-      { titlu: 'Apostolul și Evanghelia', text: 'Se citesc șapte pericope din Apostol și șapte din Evanghelie, despre vindecare și iertare.' },
-      { titlu: 'Sfințirea untdelemnului', text: 'Preotul se roagă ca untdelemnul să fie spre tămăduirea celor ce se vor unge cu el.' },
+      {
+        titlu: 'Apostolul și Evanghelia',
+        text: 'Se citesc șapte pericope din Apostol și șapte din Evanghelie, despre vindecare și iertare.',
+      },
+      {
+        titlu: 'Sfințirea untdelemnului',
+        text: 'Preotul se roagă ca untdelemnul să fie spre tămăduirea celor ce se vor unge cu el.',
+      },
       { titlu: 'Ungerea', text: 'Credincioșii sunt unși cu untdelemnul sfințit.' },
-      { titlu: 'Sfânta Evanghelie', text: 'La sfârșit, Sfânta Evanghelie este ținută deschisă deasupra capetelor celor de față.' },
+      {
+        titlu: 'Sfânta Evanghelie',
+        text: 'La sfârșit, Sfânta Evanghelie este ținută deschisă deasupra capetelor celor de față.',
+      },
     ],
     alDoilea: {
       eyebrow: 'Pentru cei care nu pot veni',
@@ -245,7 +316,10 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
       text: 'Boala nu este semn că Dumnezeu v-a părăsit. Uneori El vindecă trupul, alteori dă putere și pace. Întotdeauna însă rămâne lângă cel care Îl cheamă.',
     },
     intrebari: [
-      { q: 'Când se face Maslul?', a: 'În fiecare vineri, de la ora 8:30, la Biserica „Buna-Vestire”, împreună cu slujba Aghiasmei Mici.' },
+      {
+        q: 'Când se face Maslul?',
+        a: 'În fiecare vineri, de la ora 8:30, la Biserica „Buna-Vestire”, împreună cu slujba Aghiasmei Mici.',
+      },
       { q: 'Ce aduc?', a: 'Un pomelnic cu numele celor vii. După obicei, puteți aduce ulei, făină și o lumânare.' },
       { q: 'Pot veni dacă nu sunt bolnav?', a: 'Da. Ne rugăm și pentru cei dragi, și pentru sănătatea sufletului.' },
       { q: 'Vine părintele și acasă?', a: 'Da, pentru bolnavii care nu se pot deplasa. Sunați-l și stabiliți ziua.' },
@@ -266,7 +340,10 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
         'Coliva de grâu este mărturisirea credinței în Înviere: așa cum bobul îngropat în pământ răsare, și trupurile noastre vor învia.',
       ],
     },
-    citat: { text: 'Eu sunt învierea și viața; cel ce crede în Mine, chiar dacă va muri, va trăi.', sursa: 'Ioan 11, 25' },
+    citat: {
+      text: 'Eu sunt învierea și viața; cel ce crede în Mine, chiar dacă va muri, va trăi.',
+      sursa: 'Ioan 11, 25',
+    },
     pasiEyebrow: 'După rânduială',
     pasiTitlu: 'Când se fac pomenirile',
     pasi: [
@@ -294,8 +371,14 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     intrebari: [
       { q: 'Când este slujba de pomenire?', a: 'Sâmbăta, la ora 9:30, la Biserica „Buna-Vestire”.' },
       { q: 'Ce aduc la parastas?', a: 'Pomelnicul, coliva și lumânările, vinul și prescurile.' },
-      { q: 'Pot trimite pomelnicul fără să vin?', a: 'Da. Pe site, la donații, puteți scrie prenumele celor adormiți; sunt pomeniți la Sfânta Liturghie.' },
-      { q: 'Se poate face parastas și în altă zi?', a: 'Da, cu programare. Sunați-l pe părinte și stabiliți împreună.' },
+      {
+        q: 'Pot trimite pomelnicul fără să vin?',
+        a: 'Da. Pe site, la donații, puteți scrie prenumele celor adormiți; sunt pomeniți la Sfânta Liturghie.',
+      },
+      {
+        q: 'Se poate face parastas și în altă zi?',
+        a: 'Da, cu programare. Sunați-l pe părinte și stabiliți împreună.',
+      },
     ],
   },
 
@@ -321,8 +404,14 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     pasiTitlu: 'Ce aveți de făcut',
     pasi: [
       { titlu: 'Sunați-l pe părinte', text: 'Cât mai repede, ca să stabiliți împreună ziua și ora slujbei.' },
-      { titlu: 'Priveghiul', text: 'În serile dinaintea înmormântării, familia și apropiații se roagă la căpătâiul celui adormit.' },
-      { titlu: 'Slujba înmormântării', text: 'Se săvârșește în ziua stabilită, cu toți cei care vor să-și ia rămas-bun.' },
+      {
+        titlu: 'Priveghiul',
+        text: 'În serile dinaintea înmormântării, familia și apropiații se roagă la căpătâiul celui adormit.',
+      },
+      {
+        titlu: 'Slujba înmormântării',
+        text: 'Se săvârșește în ziua stabilită, cu toți cei care vor să-și ia rămas-bun.',
+      },
       { titlu: 'Drumul spre cimitir', text: 'Cel adormit este petrecut cu rugăciune până la locul de veci.' },
       { titlu: 'La mormânt', text: 'Preotul rostește rugăciunea de la urmă și se cântă „Veșnica pomenire”.' },
       { titlu: 'Pomenirile', text: 'Urmează parastasele: la trei, la nouă și la patruzeci de zile.' },
@@ -343,9 +432,18 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
     },
     intrebari: [
       { q: 'Ce acte trebuie?', a: 'Certificatul de deces.' },
-      { q: 'Când îl sun pe părinte?', a: 'Cât mai repede după ce s-a întâmplat. Stabiliți împreună ziua și ora și vă spune ce aveți de pregătit.' },
-      { q: 'Ce trebuie să pregătim?', a: 'Părintele vă spune exact, la telefon, ce se pregătește pentru slujbă și pentru pomenire.' },
-      { q: 'Când se fac pomenirile?', a: 'La trei, la nouă și la patruzeci de zile, apoi după rânduială. Găsiți amănunte pe pagina „Parastase și pomeniri”.' },
+      {
+        q: 'Când îl sun pe părinte?',
+        a: 'Cât mai repede după ce s-a întâmplat. Stabiliți împreună ziua și ora și vă spune ce aveți de pregătit.',
+      },
+      {
+        q: 'Ce trebuie să pregătim?',
+        a: 'Părintele vă spune exact, la telefon, ce se pregătește pentru slujbă și pentru pomenire.',
+      },
+      {
+        q: 'Când se fac pomenirile?',
+        a: 'La trei, la nouă și la patruzeci de zile, apoi după rânduială. Găsiți amănunte pe pagina „Parastase și pomeniri”.',
+      },
     ],
   },
 
@@ -374,7 +472,10 @@ export const PAGINI_TAINE: Record<string, PaginaTaina> = {
       { titlu: 'Pomelnicul familiei', text: 'Numele celor din casă, pentru care se face rugăciunea.' },
       { titlu: 'Toți ai casei', text: 'E bine ca toată familia să fie de față la rugăciune.' },
     ],
-    pozaLata: { img: '/taine/sfestanie-masa.webp', alt: 'Masa pregătită pentru sfeștanie: apă, busuioc, icoană și lumânare' },
+    pozaLata: {
+      img: '/taine/sfestanie-masa.webp',
+      alt: 'Masa pregătită pentru sfeștanie: apă, busuioc, icoană și lumânare',
+    },
     alDoilea: {
       eyebrow: 'La cerere',
       titlu: 'Și alte binecuvântări',

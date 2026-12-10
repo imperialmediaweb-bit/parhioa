@@ -37,16 +37,14 @@ export function SantierShowcase({
       <div
         className="absolute inset-0 -z-10"
         style={{
-          background:
-            'radial-gradient(120% 90% at 50% 0%, #3a1512 0%, #230b09 45%, #150605 100%)',
+          background: 'radial-gradient(120% 90% at 50% 0%, #3a1512 0%, #230b09 45%, #150605 100%)',
         }}
       />
       {/* Gold glow top */}
       <div
         className="absolute inset-x-0 top-0 h-40 -z-10 opacity-60 pointer-events-none"
         style={{
-          background:
-            'radial-gradient(60% 100% at 50% 0%, rgba(234,199,132,0.28), transparent 70%)',
+          background: 'radial-gradient(60% 100% at 50% 0%, rgba(234,199,132,0.28), transparent 70%)',
         }}
       />
       {/* Grain */}
@@ -75,13 +73,11 @@ export function SantierShowcase({
             A început zidirea bisericii
           </p>
           <h2 className="font-display text-[28px] sm:text-4xl md:text-5xl font-semibold leading-tight !text-cream">
-            Biserica prinde viață,{' '}
-            <em className="italic text-gold">piatră cu piatră</em>
+            Biserica prinde viață, <em className="italic text-gold">piatră cu piatră</em>
           </h2>
           <p className="mt-4 max-w-2xl mx-auto text-cream/80 leading-relaxed text-[16px] sm:text-[17px] font-serif">
-            Cu ajutorul lui Dumnezeu și al ctitorilor, lucrările au început pe
-            șantier. Iată primele imagini — fundația pe care se va înălța lăcașul
-            Cuvioasei Teodora de la Sihla.
+            Cu ajutorul lui Dumnezeu și al ctitorilor, lucrările au început pe șantier. Iată primele imagini — fundația
+            pe care se va înălța lăcașul Cuvioasei Teodora de la Sihla.
           </p>
         </motion.div>
 
@@ -156,9 +152,7 @@ export function SantierShowcase({
               key={s.k}
               className="rounded-xl border border-gold/25 bg-white/5 backdrop-blur-sm px-4 py-3 text-center"
             >
-              <p className="font-ceremonial uppercase tracking-[0.2em] text-[10px] text-gold/80">
-                {s.k}
-              </p>
+              <p className="font-ceremonial uppercase tracking-[0.2em] text-[10px] text-gold/80">{s.k}</p>
               <p className="font-display text-[15px] sm:text-base text-cream mt-0.5">{s.v}</p>
             </div>
           ))}
@@ -176,7 +170,9 @@ export function SantierShowcase({
             >
               ✛ Așa va arăta biserica
             </motion.p>
-            <div className={`grid gap-5 sm:gap-6 ${renders.length === 1 ? 'grid-cols-1 max-w-3xl mx-auto' : 'sm:grid-cols-2'}`}>
+            <div
+              className={`grid gap-5 sm:gap-6 ${renders.length === 1 ? 'grid-cols-1 max-w-3xl mx-auto' : 'sm:grid-cols-2'}`}
+            >
               {renders.map((r, i) => (
                 <motion.figure
                   key={r.src}
@@ -210,8 +206,8 @@ export function SantierShowcase({
           className="mt-12 sm:mt-14 text-center"
         >
           <p className="text-cream/85 font-serif text-[16px] sm:text-[17px] mb-5 max-w-xl mx-auto">
-            Fiecare dar adus cu inimă curată devine o cărămidă vie în acest lăcaș
-            al harului. Alătură-te ctitorilor bisericii.
+            Fiecare dar adus cu inimă curată devine o cărămidă vie în acest lăcaș al harului. Alătură-te ctitorilor
+            bisericii.
           </p>
           <Link
             href={donateHref}

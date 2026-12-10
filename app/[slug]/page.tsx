@@ -77,10 +77,7 @@ export default async function DynamicPage(props: Props) {
               className="rounded-2xl w-full max-h-[480px] object-cover mb-10 shadow-sm"
             />
           )}
-          <div
-            className="wp-content"
-            dangerouslySetInnerHTML={{ __html: cldAll(sanitizePostHtml(page.content)) }}
-          />
+          <div className="wp-content" dangerouslySetInnerHTML={{ __html: cldAll(sanitizePostHtml(page.content)) }} />
         </article>
       </>
     );

@@ -25,7 +25,6 @@ export const metadata: Metadata = {
   },
 };
 
-
 const FAQ_ITEMS = [
   {
     q: 'Cum fac programarea pentru botez sau cununie?',
@@ -53,10 +52,22 @@ const NUMERE = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
 const MARI = TAINE.slice(0, 4);
 const ALTE = TAINE.slice(4);
 
-function Lista({ titlu, icon: Icon, items, dark }: { titlu: string; icon: typeof FileText; items: string[]; dark?: boolean }) {
+function Lista({
+  titlu,
+  icon: Icon,
+  items,
+  dark,
+}: {
+  titlu: string;
+  icon: typeof FileText;
+  items: string[];
+  dark?: boolean;
+}) {
   return (
     <div className="mt-5">
-      <p className={`flex items-center gap-1.5 font-ceremonial text-[11.5px] uppercase tracking-[0.18em] ${dark ? 'text-gold' : 'text-burgundy'}`}>
+      <p
+        className={`flex items-center gap-1.5 font-ceremonial text-[11.5px] uppercase tracking-[0.18em] ${dark ? 'text-gold' : 'text-burgundy'}`}
+      >
         <Icon className="h-4 w-4" /> {titlu}
       </p>
       <ul className={`mt-2.5 space-y-2 text-[15px] ${dark ? 'text-cream/90' : 'text-ink'}`}>
@@ -77,7 +88,9 @@ function Butoane({ t, dark }: { t: Taina; dark?: boolean }) {
       <a
         href={`tel:${TEL}`}
         className={`inline-flex min-h-[48px] items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-lg sm:px-6 transition hover:-translate-y-0.5 ${
-          dark ? 'bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] text-burgundy-dark' : 'bg-gradient-to-r from-burgundy to-burgundy-light text-cream'
+          dark
+            ? 'bg-gradient-to-r from-[#EAC784] via-[#f5dca6] to-[#c9a361] text-burgundy-dark'
+            : 'bg-gradient-to-r from-burgundy to-burgundy-light text-cream'
         }`}
       >
         <Phone className="h-4 w-4" /> Programare
@@ -100,7 +113,11 @@ export default async function SfinteleTainePage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    mainEntity: FAQ_ITEMS.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
   };
 
   return (
@@ -110,16 +127,33 @@ export default async function SfinteleTainePage() {
       <PortalHero tel={TEL} wa={WA('Bună ziua, părinte!')} />
 
       {/* cuprins: fiecare taină, cu poza ei */}
-      <nav aria-label="Sfintele Taine" className="relative z-10 border-y border-gold/30 bg-gradient-to-b from-cream-card to-cream">
+      <nav
+        aria-label="Sfintele Taine"
+        className="relative z-10 border-y border-gold/30 bg-gradient-to-b from-cream-card to-cream"
+      >
         <div className="container flex max-w-6xl gap-3 overflow-x-auto py-5 [scrollbar-width:none] sm:justify-center [&::-webkit-scrollbar]:hidden">
           {TAINE.map((t) => (
-            <a key={t.id} href={`#${t.id}`} className="group flex w-[86px] shrink-0 flex-col items-center gap-2 text-center sm:w-[104px]">
+            <a
+              key={t.id}
+              href={`#${t.id}`}
+              className="group flex w-[86px] shrink-0 flex-col items-center gap-2 text-center sm:w-[104px]"
+            >
               <span className="block h-[70px] w-[70px] rounded-full bg-gradient-to-b from-[#f5dca6] to-[#b88a2e] p-[2.5px] shadow-md transition group-hover:scale-105 sm:h-[84px] sm:w-[84px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={t.img} alt="" loading="lazy" className="h-full w-full rounded-full border-2 border-cream object-cover" />
+                <img
+                  src={t.img}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full rounded-full border-2 border-cream object-cover"
+                />
               </span>
               <span className="font-ceremonial text-[10.5px] uppercase leading-tight tracking-[0.08em] text-burgundy sm:text-[11.5px]">
-                {t.titlu.replace('Sfântul ', '').replace('Taina ', '').replace('Slujba ', '').replace(' și Împărtășania', '').replace(' și pomeniri', '').replace(' și binecuvântări', '')}
+                {t.titlu
+                  .replace('Sfântul ', '')
+                  .replace('Taina ', '')
+                  .replace('Slujba ', '')
+                  .replace(' și Împărtășania', '')
+                  .replace(' și pomeniri', '')
+                  .replace(' și binecuvântări', '')}
               </span>
             </a>
           ))}
@@ -145,22 +179,42 @@ export default async function SfinteleTainePage() {
             </span>
             <div className="container relative grid max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
               <div className={flip ? 'md:order-2' : ''}>
-                <ArchImage src={t.img} alt={t.alt} detail={t.detail} detailAlt={t.detailAlt} dark={dark} flip={flip} ratio={t.ratio} flacari={t.flacari} />
+                <ArchImage
+                  src={t.img}
+                  alt={t.alt}
+                  detail={t.detail}
+                  detailAlt={t.detailAlt}
+                  dark={dark}
+                  flip={flip}
+                  ratio={t.ratio}
+                  flacari={t.flacari}
+                />
               </div>
               <div className={`${flip ? 'md:order-1' : ''} pt-4 md:pt-0`}>
                 <FadeIn>
-                  <p className={`flex items-center gap-2.5 font-ceremonial text-[11.5px] uppercase tracking-[0.24em] ${dark ? 'text-gold' : 'text-burgundy/80'}`}>
+                  <p
+                    className={`flex items-center gap-2.5 font-ceremonial text-[11.5px] uppercase tracking-[0.24em] ${dark ? 'text-gold' : 'text-burgundy/80'}`}
+                  >
                     <Cruce className="h-5 w-4" /> {t.subtitlu}
                   </p>
                 </FadeIn>
-                <TitluViu text={t.titlu} className={`mt-3 font-display text-4xl leading-[1.08] sm:text-5xl ${dark ? '!text-cream' : 'text-burgundy'}`} />
+                <TitluViu
+                  text={t.titlu}
+                  className={`mt-3 font-display text-4xl leading-[1.08] sm:text-5xl ${dark ? '!text-cream' : 'text-burgundy'}`}
+                />
                 <FadeIn delay={0.1}>
                   <Brau dark={dark} className="mt-5 justify-start" />
-                  <p className={`mt-5 whitespace-pre-line text-[16.5px] leading-relaxed ${dark ? 'text-cream/85' : 'text-ink-muted'}`}>{t.text}</p>
+                  <p
+                    className={`mt-5 whitespace-pre-line text-[16.5px] leading-relaxed ${dark ? 'text-cream/85' : 'text-ink-muted'}`}
+                  >
+                    {t.text}
+                  </p>
                   {t.cand && (
                     <p
                       className={`mt-5 inline-flex items-start gap-2 rounded-2xl px-4 py-3 text-[15px] font-semibold ${
-                        dark ? 'bg-gold/15 text-gold ring-1 ring-gold/40' : 'bg-burgundy/5 text-burgundy ring-1 ring-burgundy/15'
+                        dark
+                          ? 'bg-gold/15 text-gold ring-1 ring-gold/40'
+                          : 'bg-burgundy/5 text-burgundy ring-1 ring-burgundy/15'
                       }`}
                     >
                       <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" /> {t.cand}
@@ -188,7 +242,9 @@ export default async function SfinteleTainePage() {
       <section className="relative bg-gradient-to-b from-cream-card/60 to-cream py-16 sm:py-24">
         <div className="container max-w-6xl">
           <div className="text-center">
-            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">Alături de dumneavoastră</p>
+            <p className="font-ceremonial text-[11.5px] uppercase tracking-[0.24em] text-burgundy/80">
+              Alături de dumneavoastră
+            </p>
             <TitluViu text="În toate clipele vieții" className="mt-3 font-display text-3xl text-burgundy sm:text-5xl" />
             <Brau className="mt-5" />
           </div>
@@ -200,7 +256,6 @@ export default async function SfinteleTainePage() {
                   className="group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-b-3xl rounded-t-[220px] border border-gold/40 bg-white shadow-[0_40px_80px_-50px_rgba(101,26,20,0.7)] transition duration-500 hover:-translate-y-1.5"
                 >
                   <div className="relative m-2 aspect-[5/4] overflow-hidden rounded-b-2xl rounded-t-[212px]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <div className="absolute left-1/2 top-0 aspect-[3/2] h-full -translate-x-1/2 transition duration-[1400ms] group-hover:scale-110">
                       <img src={t.img} alt={t.alt} loading="lazy" className="h-full w-full object-cover" />
                       <Flacari puncte={t.flacari} />
@@ -208,7 +263,9 @@ export default async function SfinteleTainePage() {
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/55 to-transparent" />
                   </div>
                   <div className="flex flex-1 flex-col px-6 pb-7 pt-4">
-                    <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy/70">{t.subtitlu}</p>
+                    <p className="font-ceremonial text-[11px] uppercase tracking-[0.2em] text-burgundy/70">
+                      {t.subtitlu}
+                    </p>
                     <h3 className="mt-1.5 font-display text-2xl text-burgundy">{t.titlu}</h3>
                     <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{t.text}</p>
                     {t.cand && (
@@ -221,7 +278,10 @@ export default async function SfinteleTainePage() {
                     <div className="mt-auto">
                       <Butoane t={t} />
                       {PAGINI_TAINE[t.id] && (
-                        <Link href={`/sfintele-taine/${t.id}`} className="mt-4 inline-flex font-ceremonial text-[12px] uppercase tracking-[0.14em] text-burgundy underline-offset-4 hover:underline">
+                        <Link
+                          href={`/sfintele-taine/${t.id}`}
+                          className="mt-4 inline-flex font-ceremonial text-[12px] uppercase tracking-[0.14em] text-burgundy underline-offset-4 hover:underline"
+                        >
                           Citiți mai mult&nbsp;→
                         </Link>
                       )}
@@ -239,15 +299,22 @@ export default async function SfinteleTainePage() {
 
       {/* chemarea de la final, peste poza Sfântului Potir */}
       <section className="relative isolate overflow-hidden bg-[#1c0705] py-20 text-center text-cream sm:py-28">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/taine/impartasanie.webp" alt="" aria-hidden loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50" />
+        <img
+          src="/taine/impartasanie.webp"
+          alt=""
+          aria-hidden
+          loading="lazy"
+          className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50"
+        />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1c0705] via-[#1c0705]/60 to-[#1c0705]" />
         <div className="container max-w-3xl">
           <Cruce className="mx-auto h-10 w-8 text-gold" />
           <TitluViu text="Vă așteptăm cu drag" className="mt-4 font-display text-4xl !text-cream sm:text-6xl" />
           <Brau dark className="mt-5" />
           <p className="mt-5 font-display text-xl !text-cream sm:text-2xl">{LOC_SLUJBE.nume}</p>
-          <p className="mt-1 text-cream/80">{LOC_SLUJBE.adresa} · spovedania, în casa de prăznuire din curtea bisericii</p>
+          <p className="mt-1 text-cream/80">
+            {LOC_SLUJBE.adresa} · spovedania, în casa de prăznuire din curtea bisericii
+          </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <a
               href={`tel:${TEL}`}

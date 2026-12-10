@@ -3,6 +3,7 @@ import { stripe } from '@/lib/stripe';
 import { findCampaign } from '@/lib/campaigns';
 import { clientIp, rateLimitMulti } from '@/lib/rate-limit';
 import { sanitizeShortText } from '@/lib/sanitize';
+import { readJsonBody } from '@/lib/http';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,20 +19,14 @@ export const dynamic = 'force-dynamic';
  *   - Campaign slug must exist in lib/campaigns.
  */
 
-const ALLOWED_HOST_HINTS = [
-  'parohiasfteodoradelasihla.ro',
-  '.up.railway.app',
-  'localhost',
-];
+const ALLOWED_HOST_HINTS = ['parohiasfteodoradelasihla.ro', '.up.railway.app', 'localhost'];
 
 function originAllowed(req: NextRequest): boolean {
   const origin = req.headers.get('origin') || req.headers.get('referer') || '';
   if (!origin) return false;
   try {
     const host = new URL(origin).hostname;
-    return ALLOWED_HOST_HINTS.some((h) =>
-      h.startsWith('.') ? host.endsWith(h) : host === h,
-    );
+    return ALLOWED_HOST_HINTS.some((h) => (h.startsWith('.') ? host.endsWith(h) : host === h));
   } catch {
     return false;
   }
@@ -64,25 +59,23 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const body = await req.json().catch(() => ({} as any));
+    const body = await readJsonBody(req);
     const amountNum = Number(body.amount);
     const recurring = !!body.recurring;
-    const campaign = sanitizeShortText(String(body.campaign || ''), 80) ||
-      'zidirea-bisericii';
+    const campaign = sanitizeShortText(String(body.campaign || ''), 80) || 'zidirea-bisericii';
 
     if (!findCampaign(campaign)) {
       return NextResponse.json({ error: 'Campanie inexistentă.' }, { status: 400 });
     }
 
     if (!Number.isFinite(amountNum) || amountNum < 5 || amountNum > 100_000) {
-      return NextResponse.json(
-        { error: 'Suma trebuie să fie între 5 și 100.000 RON.' },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: 'Suma trebuie să fie între 5 și 100.000 RON.' }, { status: 400 });
     }
     const amount = Math.round(amountNum); // integer RON; consistent with bank-pledge
 
-    const donorEmail = String(body.donorEmail || '').trim().toLowerCase();
+    const donorEmail = String(body.donorEmail || '')
+      .trim()
+      .toLowerCase();
     if (!EMAIL_RE.test(donorEmail) || donorEmail.length > 120) {
       return NextResponse.json(
         { error: 'Email invalid. Avem nevoie de un email valid pentru confirmare.' },
@@ -92,9 +85,7 @@ export async function POST(req: NextRequest) {
 
     const donorName = sanitizeShortText(String(body.donorName || ''), 80);
     const donorPhoneRaw = String(body.donorPhone || '').trim();
-    const donorPhone = donorPhoneRaw
-      ? donorPhoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 20)
-      : '';
+    const donorPhone = donorPhoneRaw ? donorPhoneRaw.replace(/[^\d+\-\s()]/g, '').slice(0, 20) : '';
     const isPublic = body.isPublic !== false;
     // prenumele pentru pomenire la Sfânta Liturghie (Stripe: max. 500 caractere/câmp)
     const pomenireVii = sanitizeShortText(String(body.pomenireVii || ''), 300);
@@ -169,7 +160,7 @@ export async function POST(req: NextRequest) {
     });
 
     return NextResponse.json({ url: session.url });
-  } catch (err: any) {
+  } catch (err) {
     console.error('[checkout] failed:', err);
     return NextResponse.json(
       { error: 'A apărut o eroare la inițierea plății. Vă rugăm încercați din nou.' },

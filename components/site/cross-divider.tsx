@@ -20,17 +20,11 @@ export function CrossDivider({
   // Cross stands alone at the top of a section — no horizontal rule lines.
   // Two tiny gold diamonds underneath act as a subtle "footer" instead.
   return (
-    <div
-      className={cn('flex flex-col items-center select-none mt-2 mb-10 sm:mb-14', className)}
-      aria-hidden
-    >
+    <div className={cn('flex flex-col items-center select-none mt-2 mb-10 sm:mb-14', className)} aria-hidden>
       <OrthodoxCross height={h} fill={palette.cross} accent={palette.inner} />
       <div className="mt-3 flex items-center gap-2 opacity-70">
         <Diamond className="h-1.5 w-1.5" style={{ color: palette.inner }} />
-        <span
-          className="h-px w-12 bg-current opacity-50"
-          style={{ color: palette.cross }}
-        />
+        <span className="h-px w-12 bg-current opacity-50" style={{ color: palette.cross }} />
         <Diamond className="h-1.5 w-1.5" style={{ color: palette.inner }} />
       </div>
     </div>
@@ -58,7 +52,7 @@ export function OrthodoxCross({
     <img
       src="https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/cruce-ortodoxa.png"
       alt="Cruce ortodoxă — Răstignirea Domnului"
-      style={{ height, width: "auto" }}
+      style={{ height, width: 'auto' }}
       className={className}
       loading="lazy"
       decoding="async"

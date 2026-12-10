@@ -13,8 +13,7 @@ export function MobileDonateCta() {
   // there it would just link back to the same page and scroll to the top,
   // which is confusing. Keep it everywhere else (home, blog, despre…) where
   // it's a useful shortcut to give.
-  const onDonatePage =
-    pathname === '/doneaza' || pathname.startsWith('/donations');
+  const onDonatePage = pathname === '/doneaza' || pathname.startsWith('/donations');
 
   useEffect(() => {
     if (onDonatePage) {

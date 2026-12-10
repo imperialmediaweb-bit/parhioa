@@ -19,9 +19,7 @@ function toAbsolute(u: string): string {
  * Submit up to 10,000 URLs to IndexNow. Never throws — a failed ping must not
  * break the publishing flow; it just returns ok:false.
  */
-export async function submitToIndexNow(
-  urls: string[],
-): Promise<{ ok: boolean; status: number; submitted: number }> {
+export async function submitToIndexNow(urls: string[]): Promise<{ ok: boolean; status: number; submitted: number }> {
   const urlList = Array.from(new Set(urls.map(toAbsolute))).slice(0, 10000);
   if (urlList.length === 0) return { ok: true, status: 0, submitted: 0 };
   const host = new URL(SITE_URL).host;

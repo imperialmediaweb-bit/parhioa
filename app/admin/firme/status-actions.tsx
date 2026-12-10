@@ -3,7 +3,9 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-const NEXT: Record<string, { label: string; status: string; extra?: any }[]> = {
+type StatusExtra = { sursaSemnat?: string };
+
+const NEXT: Record<string, { label: string; status: string; extra?: StatusExtra }[]> = {
   generat: [
     { label: 'Primit pe WhatsApp', status: 'semnat', extra: { sursaSemnat: 'whatsapp' } },
     { label: 'Primit pe e-mail', status: 'semnat', extra: { sursaSemnat: 'email' } },
@@ -22,7 +24,7 @@ const NEXT: Record<string, { label: string; status: string; extra?: any }[]> = {
 export function StatusActions({ id, status, adminKey }: { id: number; status: string; adminKey?: string }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
-  const go = async (st: string, extra?: any) => {
+  const go = async (st: string, extra?: StatusExtra) => {
     if (st === 'anulat' && !confirm('Sigur anulați acest contract?')) return;
     setBusy(true);
     const q = adminKey ? `?key=${encodeURIComponent(adminKey)}` : '';
