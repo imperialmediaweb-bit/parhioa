@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
@@ -9,7 +9,8 @@ import { Button } from '@/components/ui/button';
 import { ShimmerButton } from '@/components/magicui/shimmer-button';
 import { cn } from '@/lib/utils';
 
-export type SlideMedia = { type: 'image'; src: string; alt?: string } | { type: 'video'; src: string; poster?: string };
+export type SlideMedia =
+  { type: 'image'; src: string; alt?: string } | { type: 'video'; src: string; srcMobile?: string; poster?: string };
 
 export interface HeroSlide {
   media: SlideMedia;
@@ -107,6 +108,44 @@ export function HeroSlider({ slides, autoplayMs = 6500 }: { slides: HeroSlide[];
   );
 }
 
+/**
+ * Background video that starts downloading only after the page has loaded, so it
+ * never competes with critical resources. The poster is shown until then; phones
+ * get a lighter encode.
+ */
+function DeferredVideo({ src, srcMobile, poster }: { src: string; srcMobile?: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    const start = () => {
+      video.src = srcMobile && window.matchMedia('(max-width: 767px)').matches ? srcMobile : src;
+      video.play().catch(() => {});
+    };
+    if (document.readyState === 'complete') {
+      const id = window.setTimeout(start, 300);
+      return () => window.clearTimeout(id);
+    }
+    window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
+  }, [src, srcMobile]);
+
+  return (
+    <video
+      ref={ref}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="none"
+      poster={poster}
+      className="absolute inset-0 h-full w-full object-cover"
+      aria-hidden
+    />
+  );
+}
+
 function SlideContent({ slide, active, index }: { slide: HeroSlide; active: boolean; index: number }) {
   // Only the first slide carries the page's single <h1>; the others use a
   // visually identical <p> so the carousel never ships multiple H1s.
@@ -115,20 +154,11 @@ function SlideContent({ slide, active, index }: { slide: HeroSlide; active: bool
     <div className="relative h-[78vh] min-h-[480px] max-h-[640px] sm:h-[760px] sm:min-h-[640px] sm:max-h-[820px] lg:h-[88vh] lg:min-h-[760px] lg:max-h-[920px] w-full overflow-hidden bg-navy-dark">
       {/* Media */}
       {slide.media.type === 'video' ? (
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={slide.media.poster}
-          className="absolute inset-0 h-full w-full object-cover"
-          aria-hidden
-        >
-          <source src={slide.media.src} type="video/mp4" />
-        </video>
+        <DeferredVideo src={slide.media.src} srcMobile={slide.media.srcMobile} poster={slide.media.poster} />
       ) : (
         <img
+          loading={index === 0 ? 'eager' : 'lazy'}
+          decoding="async"
           src={slide.media.src}
           alt={slide.media.alt || ''}
           className={cn(

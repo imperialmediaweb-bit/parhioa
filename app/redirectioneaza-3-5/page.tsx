@@ -66,6 +66,8 @@ export default async function Redirect35Page() {
           <FadeIn>
             <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg">
               <img
+                loading="lazy"
+                decoding="async"
                 src={IMG.donationFamily}
                 alt="Cărămizi pentru zidirea bisericii"
                 className="w-full h-full object-cover"
@@ -198,6 +200,8 @@ export default async function Redirect35Page() {
                 <h3 className="font-display text-2xl font-semibold mb-5">Descarcă formularul</h3>
                 <div className="relative mx-auto max-w-[300px] mb-6">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={IMG.redirectForm}
                     alt="Formular 230 ANAF — preview"
                     className="w-full rounded-lg shadow-md"

@@ -51,6 +51,8 @@ function VideoCard({ item, big = false, showCross = false }: { item: VideoItem; 
         ) : (
           <button onClick={play} aria-label="Redă video" className="group absolute inset-0 w-full h-full">
             <img
+              loading="lazy"
+              decoding="async"
               src={item.poster}
               alt={item.caption || 'Video parohie'}
               className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"

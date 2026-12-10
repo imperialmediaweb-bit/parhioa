@@ -22,7 +22,13 @@ export function VideoSection({ poster, videoSrc, youtubeId, className }: VideoSe
           className="group absolute inset-0 w-full h-full"
           aria-label="Redă video-ul"
         >
-          <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img
+            loading="lazy"
+            decoding="async"
+            src={poster}
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
           <div className="absolute inset-0 bg-burgundy-dark/30 group-hover:bg-burgundy-dark/45 transition-colors" />
           <div className="absolute inset-0 flex items-center justify-center">
             <span className="relative flex items-center justify-center">

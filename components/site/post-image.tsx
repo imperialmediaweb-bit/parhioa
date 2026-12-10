@@ -9,7 +9,7 @@ interface Props {
   className?: string;
 }
 
-const ICON_URL = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png';
+const ICON_URL = '/brand/sf-teodora-384.webp';
 
 function PlaceholderArt({ alt, className }: { alt: string; className?: string }) {
   return (
@@ -39,6 +39,8 @@ function PlaceholderArt({ alt, className }: { alt: string; className?: string })
       <div className="absolute inset-4 rounded-[10px] border border-gold/15 pointer-events-none" />
 
       <img
+        loading="lazy"
+        decoding="async"
         src={ICON_URL}
         alt={alt}
         className="relative h-20 w-20 sm:h-24 sm:w-24 object-contain drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)]"

@@ -90,7 +90,7 @@ export function ArchImage({
                     }
               }
             >
-              <img src={src} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+              <img src={src} alt={alt} loading="lazy" fetchPriority="low" className="h-full w-full object-cover" />
               <Flacari puncte={flacari} />
             </motion.div>
             <div
@@ -125,6 +125,7 @@ export function ArchImage({
               src={detail}
               alt={detailAlt}
               loading="lazy"
+              fetchPriority="low"
               className={`h-full w-full rounded-full border-4 object-cover ${dark ? 'border-[#2a0b08]' : 'border-cream'}`}
             />
           </motion.div>

@@ -50,7 +50,9 @@ export function OrthodoxCross({
 }) {
   return (
     <img
-      src="https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/cruce-ortodoxa.png"
+      src="/brand/cruce-ortodoxa.webp"
+      width={150}
+      height={199}
       alt="Cruce ortodoxă — Răstignirea Domnului"
       style={{ height, width: 'auto' }}
       className={className}

@@ -14,6 +14,8 @@ interface LogoProps {
 // Responsive sizes: [mobile, sm, lg]. Bumped mobile values so the icon
 // reads clearly on phones — the icon is the parish's visual anchor and was
 // too small on small screens.
+const DEFAULT_ICON = '/brand/sf-teodora-384.webp';
+
 const SIZE_CLASSES: Record<NonNullable<LogoProps['size']>, string> = {
   sm: 'w-14 h-14 sm:w-16 sm:h-16',
   // Balanced with the 3-line wordmark next to it in the header.
@@ -26,12 +28,17 @@ export function Logo({
   className,
   showText = true,
   size = 'default',
-  iconSrc = 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png',
+  iconSrc = DEFAULT_ICON,
   framed = false,
 }: LogoProps) {
   const iconImg = (
     <img
       src={opt(iconSrc, 400)}
+      srcSet={iconSrc === DEFAULT_ICON ? '/brand/sf-teodora-192.webp 192w, /brand/sf-teodora-384.webp 384w' : undefined}
+      sizes="(min-width: 1024px) 88px, (min-width: 640px) 80px, 72px"
+      width={384}
+      height={344}
+      fetchPriority="high"
       alt="Icoană Sfânta Cuvioasă Teodora de la Sihla"
       className={cn(
         'object-contain flex-shrink-0 transition-transform group-hover:scale-[1.04] drop-shadow-sm',

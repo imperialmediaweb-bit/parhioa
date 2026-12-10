@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { dataPeste } from '@/lib/program-slujbe';
 import { AppHome } from '@/components/site/app-home';
 import { FirmeBanner } from '@/components/site/firme-banner';
@@ -125,6 +126,9 @@ async function getHomeData() {
 }
 
 export default async function HomePage() {
+  // Poster of the hero video is the largest above-the-fold image.
+  preload('/santier/hero-poster.jpg', { as: 'image', fetchPriority: 'high' });
+
   // slujbe speciale (privegheri, sărbători) pentru „Următoarea slujbă” din aplicație
   const specials = await prisma.specialService
     .findMany({
@@ -210,7 +214,8 @@ export default async function HomePage() {
       // same logo already sits in the header. Served from /public.
       media: {
         type: 'video',
-        src: '/santier/hero-clean.mp4',
+        src: '/santier/hero-720.mp4',
+        srcMobile: '/santier/hero-480.mp4',
         poster: '/santier/hero-poster.jpg',
       },
       eyebrow: 'Binecuvântare și chemare',
@@ -338,6 +343,8 @@ export default async function HomePage() {
                 <div className="absolute inset-2 rounded-[22px] border border-gold/60 pointer-events-none" />
                 <div className="absolute inset-3 rounded-[19px] border border-burgundy/25 pointer-events-none" />
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={IMG.parishIcon}
                   alt="Sfânta Cuvioasă Teodora de la Sihla"
                   className="absolute inset-[18px] w-[calc(100%-36px)] h-[calc(100%-36px)] object-contain"

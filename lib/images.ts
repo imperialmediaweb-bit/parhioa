@@ -42,7 +42,7 @@ const IMAGE_MAP = {
   parishIcon: {
     // No DB lookup — pin to the Cloudinary image the user wants used for the parish icon.
     matches: ['__never_match__'],
-    fallback: 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png',
+    fallback: '/brand/sf-teodora-384.webp',
   },
 
   // ===== Section: Fii ctitor — community photo =====
@@ -108,7 +108,7 @@ const IMAGE_MAP = {
   // ===== Other useful images (preserved from earlier extraction) =====
   iconTeodora: {
     matches: ['screenshot_80', 'screenshot_82'],
-    fallback: 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png',
+    fallback: '/brand/sf-teodora-384.webp',
   },
   redirectChurch: {
     matches: ['screenshot_59'],

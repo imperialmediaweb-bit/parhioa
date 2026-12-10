@@ -52,7 +52,13 @@ export default async function CampaniiPage() {
             <Card key={c.slug} className="overflow-hidden bg-cream-card border-0 max-w-3xl mx-auto">
               <div className="grid md:grid-cols-2">
                 <div className="aspect-[4/5] md:aspect-auto overflow-hidden">
-                  <img src={c.image} alt={c.title} className="w-full h-full object-cover" />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={c.image}
+                    alt={c.title}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="p-8 self-center">
                   <Building2 className="h-8 w-8 text-burgundy mb-4" />

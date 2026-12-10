@@ -30,7 +30,7 @@ export function PostCard({
     <Card className="group overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <Link href={url} className="block overflow-hidden">
         <PostImage
-          src={featuredUrl || 'https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png'}
+          src={featuredUrl || '/brand/sf-teodora-384.webp'}
           alt={featuredAlt || stripEmoji(title)}
           className="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />

@@ -107,6 +107,8 @@ export function SantierShowcase({
               className="group relative block w-full aspect-video overflow-hidden"
             >
               <img
+                loading="lazy"
+                decoding="async"
                 src={poster}
                 alt="Șantierul noii biserici — fundația"
                 className="absolute inset-0 h-full w-full object-cover transition-transform [transition-duration:1200ms] group-hover:scale-105"

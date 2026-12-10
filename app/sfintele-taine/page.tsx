@@ -143,6 +143,7 @@ export default async function SfinteleTainePage() {
                   src={t.img}
                   alt=""
                   loading="lazy"
+                  fetchPriority="low"
                   className="h-full w-full rounded-full border-2 border-cream object-cover"
                 />
               </span>
@@ -257,7 +258,13 @@ export default async function SfinteleTainePage() {
                 >
                   <div className="relative m-2 aspect-[5/4] overflow-hidden rounded-b-2xl rounded-t-[212px]">
                     <div className="absolute left-1/2 top-0 aspect-[3/2] h-full -translate-x-1/2 transition duration-[1400ms] group-hover:scale-110">
-                      <img src={t.img} alt={t.alt} loading="lazy" className="h-full w-full object-cover" />
+                      <img
+                        src={t.img}
+                        alt={t.alt}
+                        loading="lazy"
+                        fetchPriority="low"
+                        className="h-full w-full object-cover"
+                      />
                       <Flacari puncte={t.flacari} />
                     </div>
                     <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#2a0b08]/55 to-transparent" />
@@ -304,6 +311,7 @@ export default async function SfinteleTainePage() {
           alt=""
           aria-hidden
           loading="lazy"
+          fetchPriority="low"
           className="absolute inset-0 -z-20 h-full w-full object-cover opacity-50"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1c0705] via-[#1c0705]/60 to-[#1c0705]" />

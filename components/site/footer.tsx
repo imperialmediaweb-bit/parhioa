@@ -163,7 +163,11 @@ function FooterLogo() {
   return (
     <Link href="/" className="group inline-flex flex-col gap-3" aria-label="Acasă">
       <img
-        src="https://pub-49f4280024fa4ca2b8a4f6323442efe8.r2.dev/sf_theodora_de_la_sihla_ri9rz2.png"
+        src="/brand/sf-teodora-384.webp"
+        width={384}
+        height={344}
+        loading="lazy"
+        decoding="async"
         alt="Parohia Sf. Cuvioasă Teodora de la Sihla"
         className="h-28 sm:h-32 w-auto object-contain drop-shadow-[0_4px_20px_rgba(234,199,132,0.35)] transition-transform group-hover:scale-105"
       />

@@ -30,7 +30,7 @@ const lora = Lora({
 const cinzelDecorative = Cinzel_Decorative({
   subsets: ['latin'],
   variable: '--font-cinzel-decorative',
-  weight: ['400', '700', '900'],
+  weight: ['400', '700'],
   display: 'swap',
 });
 
@@ -48,7 +48,7 @@ const marcellusSC = Marcellus_SC({
 const cinzel = Cinzel({
   subsets: ['latin', 'latin-ext'],
   variable: '--font-cinzel',
-  weight: ['400', '500', '600', '700'],
+  weight: ['500'],
   display: 'swap',
 });
 
