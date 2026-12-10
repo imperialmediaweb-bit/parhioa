@@ -2,13 +2,14 @@
 
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { CONSENT_EVENT, readConsent } from '@/lib/consent';
 
 /*
-  16.11.2026 — pixelul Facebook (reclama de donații pentru construirea bisericii).
-  PageView pe fiecare pagină + „Donate" pe pagina de mulțumire (vezi PixelDonatie).
-  Pixelul e cel din contul de reclame care promovează parohia; se schimbă din
-  NEXT_PUBLIC_META_PIXEL_ID, fără cod.
+  Pixelul Facebook (reclama de donații pentru construirea bisericii): PageView pe
+  fiecare pagină și „Donate” pe pagina de mulțumire (vezi PixelDonatie).
+  Se încarcă doar după acordul vizitatorului (bannerul de cookie-uri).
+  ID-ul se schimbă din NEXT_PUBLIC_META_PIXEL_ID, fără cod.
 */
 export const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1329741987573453';
 
@@ -22,6 +23,15 @@ declare global {
 export function MetaPixel({ nonce }: { nonce?: string }) {
   const pathname = usePathname();
   const prima = useRef(true);
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setAllowed(readConsent() === 'granted');
+    sync();
+    window.addEventListener(CONSENT_EVENT, sync);
+    return () => window.removeEventListener(CONSENT_EVENT, sync);
+  }, []);
+
   useEffect(() => {
     if (prima.current) {
       prima.current = false;
@@ -30,7 +40,7 @@ export function MetaPixel({ nonce }: { nonce?: string }) {
     window.fbq?.('track', 'PageView');
   }, [pathname]);
 
-  if (!PIXEL_ID) return null;
+  if (!PIXEL_ID || !allowed) return null;
   return (
     <Script id="meta-pixel" strategy="afterInteractive" nonce={nonce}>
       {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${PIXEL_ID}');fbq('track','PageView');`}

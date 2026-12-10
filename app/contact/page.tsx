@@ -124,7 +124,7 @@ export default async function ContactPage() {
           <FadeIn delay={0.15}>
             <SectionEyebrow>Vrei să ne vizitezi?</SectionEyebrow>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight mb-6">
-              Te așteptăm cu drag la Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; din{' '}
+              Te așteptăm cu drag la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din{' '}
               <em className="italic text-burgundy">Botoșani</em>.
             </h2>
             <div className="space-y-4 text-ink">

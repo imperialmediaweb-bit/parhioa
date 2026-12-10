@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { headers } from 'next/headers';
 import { MetaPixel } from '@/components/meta-pixel';
+import { CookieConsent } from '@/components/cookie-consent';
 import { Lora, Cinzel_Decorative, Marcellus_SC, Cinzel } from 'next/font/google';
 import { SiteHeader } from '@/components/site/header';
 import { SiteFooter } from '@/components/site/footer';
@@ -127,6 +128,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <MobileDonateCta />
         <PwaInstall />
         <MetaPixel nonce={nonce} />
+        <CookieConsent />
       </body>
     </html>
   );

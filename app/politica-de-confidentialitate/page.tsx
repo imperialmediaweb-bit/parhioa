@@ -107,6 +107,13 @@ export default function PrivacyPage() {
                   <strong>Railway</strong> — găzduire aplicație și bază de date.
                 </li>
                 <li>
+                  <strong>Cloudflare</strong> — livrarea securizată a site-ului (rețea și protecție).
+                </li>
+                <li>
+                  <strong>Meta Platforms</strong> (Facebook) — măsurarea anunțurilor parohiei, numai cu acordul
+                  dumneavoastră (vezi secțiunea Cookie-uri).
+                </li>
+                <li>
                   <strong>OpenAI</strong> — rescriere editorială articole importate de pe Facebook (doar textul postării
                   publice, fără date personale).
                 </li>
@@ -185,8 +192,13 @@ export default function PrivacyPage() {
             .
           </p>
           <p>
-            Nu folosim cookie-uri de marketing, retargeting sau analytics agresive (Google Analytics, Facebook Pixel
-            etc.).
+            Cu acordul dumneavoastră, dat din bannerul de cookie-uri, folosim pixelul Facebook (Meta) ca să vedem dacă
+            anunțurile parohiei ajung la oameni și câte donații vin din ele. Fără acord, pixelul nu se încarcă deloc,
+            iar datele unei donații nu se trimit la Facebook.
+          </p>
+          <p>
+            Vă puteți schimba oricând alegerea din linkul „Preferințe cookie-uri” din subsolul paginii. Nu folosim
+            Google Analytics sau alte instrumente de urmărire.
           </p>
         </Section>
 

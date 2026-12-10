@@ -3,6 +3,7 @@ import { MapPin, Mail, Phone, User } from 'lucide-react';
 import { FacebookIcon, YoutubeIcon } from '@/components/icons/brand';
 import { OrthodoxCross } from './cross-divider';
 import { EmailLink } from '@/components/site/email-link';
+import { CookieSettingsLink } from '@/components/cookie-consent';
 
 const INFO = [
   { label: 'Despre', href: '/despre' },
@@ -128,15 +129,16 @@ export function SiteFooter() {
         <div className="mt-12 pt-6 border-t border-gold/20 flex flex-wrap items-center justify-between gap-3 text-xs text-cream/55">
           <span className="flex items-center gap-2">
             <span className="text-gold text-base">☩</span>
-            Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; · {new Date().getFullYear()}
+            Parohia „Sfânta Cuvioasă Teodora de la Sihla” · {new Date().getFullYear()}
           </span>
-          <div className="flex gap-5">
+          <div className="flex flex-wrap justify-center gap-x-5 gap-y-2">
             <Link href="/termeni-si-conditii" className="hover:text-gold transition-colors">
               Termeni și Condiții
             </Link>
             <Link href="/politica-de-confidentialitate" className="hover:text-gold transition-colors">
               Politică de Confidențialitate
             </Link>
+            <CookieSettingsLink className="hover:text-gold transition-colors" />
           </div>
         </div>
 

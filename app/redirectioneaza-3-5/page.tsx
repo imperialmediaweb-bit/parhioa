@@ -305,7 +305,7 @@ export default async function Redirect35Page() {
                 </h3>
                 <ul className="space-y-2 text-ink-muted text-sm">
                   <li>
-                    <strong className="text-ink">Denumire:</strong> Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; –
+                    <strong className="text-ink">Denumire:</strong> Parohia „Sfânta Cuvioasă Teodora de la Sihla” –
                     Botoșani
                   </li>
                   <li>

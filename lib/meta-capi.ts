@@ -4,9 +4,8 @@ import crypto from 'crypto';
 const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || '1329741987573453';
 
 /*
-  21.11.2026 — donația trimisă la Facebook direct de pe server (Conversions API).
-  Pixelul din browser pleacă, dar Facebook nu-l înregistra; evenimentele de pe
-  server ajung. Același event_id ca pixelul (don_<sesiunea Stripe>), deci Facebook
+  Donația trimisă la Facebook direct de pe server (Conversions API), doar dacă
+  donatorul a acceptat cookie-urile de marketing. Același event_id ca pixelul (don_<sesiunea Stripe>), deci Facebook
   le numără o singură dată. Fără META_CAPI_TOKEN nu se trimite nimic.
   Un eșec aici nu atinge niciodată înregistrarea donației.
 */

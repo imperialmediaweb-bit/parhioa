@@ -38,8 +38,8 @@ export default async function MisiunePage() {
               Fiecare suflet e o piatră vie în <em className="italic text-burgundy">lucrarea lui Hristos</em>
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-6">
-              Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; este o comunitate creștin-ortodoxă din Botoșani care
-              își împlinește misiunea prin rugăciune, zidirea primei sale biserici, sprijinirea celor în suferință și
+              Parohia „Sfânta Cuvioasă Teodora de la Sihla” este o comunitate creștin-ortodoxă din Botoșani care își
+              împlinește misiunea prin rugăciune, zidirea primei sale biserici, sprijinirea celor în suferință și
               apropierea de fiecare inimă. Fiecare gest de susținere — de la o rugăciune la o donație — întărește acest
               drum: o comunitate vie, în slujba lui Dumnezeu și a aproapelui.
             </p>

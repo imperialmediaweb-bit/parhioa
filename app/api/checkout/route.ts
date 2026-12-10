@@ -4,6 +4,7 @@ import { findCampaign } from '@/lib/campaigns';
 import { clientIp, rateLimitMulti } from '@/lib/rate-limit';
 import { sanitizeShortText } from '@/lib/sanitize';
 import { readJsonBody } from '@/lib/http';
+import { CONSENT_COOKIE } from '@/lib/consent';
 
 export const dynamic = 'force-dynamic';
 
@@ -60,6 +61,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const body = await readJsonBody(req);
+    const marketingConsent = req.cookies.get(CONSENT_COOKIE)?.value === 'granted';
     const amountNum = Number(body.amount);
     const recurring = !!body.recurring;
     const campaign = sanitizeShortText(String(body.campaign || ''), 80) || 'zidirea-bisericii';
@@ -135,11 +137,16 @@ export async function POST(req: NextRequest) {
         pomenireVii,
         pomenireAdormiti,
         source,
-        // 21.11.2026 — pentru donația trimisă la Facebook de pe server (lib/meta-capi.ts)
-        fbp: (req.cookies.get('_fbp')?.value || '').slice(0, 200),
-        fbc: (req.cookies.get('_fbc')?.value || '').slice(0, 300),
-        ip: (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 60),
-        ua: (req.headers.get('user-agent') || '').slice(0, 450),
+        // Server-side conversion (lib/meta-capi.ts) only with marketing consent.
+        ...(marketingConsent
+          ? {
+              consent: '1',
+              fbp: (req.cookies.get('_fbp')?.value || '').slice(0, 200),
+              fbc: (req.cookies.get('_fbc')?.value || '').slice(0, 300),
+              ip: (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 60),
+              ua: (req.headers.get('user-agent') || '').slice(0, 450),
+            }
+          : {}),
       },
       ...(recurring
         ? {

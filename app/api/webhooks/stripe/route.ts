@@ -107,8 +107,12 @@ async function recordDonation(session: Stripe.Checkout.Session) {
 
   const phone = donorPhone || fallbackPhone || null;
 
-  // Donația și la Facebook, de pe server (pixelul din browser nu era înregistrat).
-  if ((session.payment_status === 'paid' || session.payment_status === 'no_payment_required') && amountRon > 0) {
+  // Donația și la Facebook, de pe server — doar cu acordul donatorului pentru cookie-uri de marketing.
+  if (
+    meta.consent === '1' &&
+    (session.payment_status === 'paid' || session.payment_status === 'no_payment_required') &&
+    amountRon > 0
+  ) {
     await trimiteDonatieLaFacebook({
       sessionId,
       valoare: amountRon,

@@ -81,14 +81,14 @@ export default async function DesprePage() {
             <SectionEyebrow>Părintele paroh</SectionEyebrow>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight mb-2">Pr. Cătălin Ailenei</h2>
             <p className="font-serif italic text-burgundy text-lg mb-5">
-              Preot paroh la Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot;
+              Preot paroh la Parohia „Sfânta Cuvioasă Teodora de la Sihla”
             </p>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
-              Preot slujitor la Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; din Botoșani, cu râvnă în slujire și
+              Preot slujitor la Parohia „Sfânta Cuvioasă Teodora de la Sihla” din Botoșani, cu râvnă în slujire și
               dragoste pentru aproapele. A slujit la Poiana și a fost călăuză tinerilor în cadrul Asociației Ortodoxe.
             </p>
             <p className="text-ink-muted leading-relaxed text-[17px]">
-              Și-a desăvârșit studiile la Facultatea de Teologie „Dumitru Stăniloae&quot; din Iași.
+              Și-a desăvârșit studiile la Facultatea de Teologie „Dumitru Stăniloae” din Iași.
             </p>
           </FadeIn>
         </div>
@@ -167,8 +167,8 @@ export default async function DesprePage() {
               „Domnul a zidit <em className="italic text-burgundy">casa aceasta</em>…”
             </h2>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
-              Cu mila Domnului și cu rânduială de Sus, Parohia „Sfânta Cuvioasă Teodora de la Sihla&quot; s-a întemeiat
-              ca semn de binecuvântare și mângâiere pentru sufletele credincioșilor din Botoșani.
+              Cu mila Domnului și cu rânduială de Sus, Parohia „Sfânta Cuvioasă Teodora de la Sihla” s-a întemeiat ca
+              semn de binecuvântare și mângâiere pentru sufletele credincioșilor din Botoșani.
             </p>
             <p className="text-ink-muted leading-relaxed text-[17px] mb-4">
               Deși lăcaș de închinare încă nu este zidit, cu ajutorul Bunului Dumnezeu și cu sprijinul celor cu inimă
