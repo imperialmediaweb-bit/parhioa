@@ -1,6 +1,6 @@
 import webpush from 'web-push';
 import { prisma } from './prisma';
-import { errorField } from './errors';
+import { errorField, errorMessage } from './errors';
 
 const PUBLIC = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
 const PRIVATE = process.env.VAPID_PRIVATE_KEY;
@@ -13,6 +13,15 @@ function ensure(): boolean {
   webpush.setVapidDetails(SUBJECT, PUBLIC, PRIVATE);
   configured = true;
   return true;
+}
+
+/** Push service host only (fcm.googleapis.com = Chrome/Android); the full endpoint is a credential. */
+function pushService(endpoint: string): string {
+  try {
+    return new URL(endpoint).host;
+  } catch {
+    return 'endpoint invalid';
+  }
 }
 
 export function isPushConfigured(): boolean {
@@ -41,6 +50,7 @@ export async function sendPushToAll(payload: PushPayload): Promise<{ sent: numbe
 
   let sent = 0;
   const dead: number[] = [];
+  const failed: string[] = [];
 
   await Promise.all(
     subs.map(async (s) => {
@@ -50,9 +60,16 @@ export async function sendPushToAll(payload: PushPayload): Promise<{ sent: numbe
       } catch (err) {
         const code = errorField(err, 'statusCode');
         if (code === 404 || code === 410) dead.push(s.id);
+        else
+          failed.push(
+            `#${s.id} ${pushService(s.endpoint)} ${code ?? '-'} ${String(errorField(err, 'body') ?? errorMessage(err)).slice(0, 160)}`,
+          );
       }
     }),
   );
+
+  if (failed.length) console.warn(`[push] ${failed.length} notificări nelivrate:\n${failed.join('\n')}`);
+  if (dead.length) console.info(`[push] ${dead.length} abonamente expirate, șterse: #${dead.join(', #')}`);
 
   if (dead.length) {
     await prisma.pushSubscription.deleteMany({ where: { id: { in: dead } } }).catch(() => {});
