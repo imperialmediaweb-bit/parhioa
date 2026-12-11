@@ -4,7 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { isAdminKeyValid } from '@/lib/admin-auth';
 import { sendPushToAll, isPushConfigured } from '@/lib/push';
 import { reamintirePentruMaine, reamintirePentruAzi, dataPeste } from '@/lib/program-slujbe';
-import { ajunulAzi, ajunulMaine } from '@/lib/ajunul';
+import { ajunulAzi, ajunulMaine, anuntAjunul } from '@/lib/ajunul';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
   const azi = req.nextUrl.searchParams.get('azi') === '1';
   const slujbe = azi ? reamintirePentruAzi(specials) : reamintirePentruMaine(specials);
   const ajunul = azi ? ajunulAzi() : ajunulMaine();
-  const reamintiri = [slujbe && { ...slujbe, url: '/#program' }, ajunul].filter((r) => r !== null);
+  const reamintiri = [slujbe && { ...slujbe, url: '/#program' }, ajunul, anuntAjunul()].filter((r) => r !== null);
 
   if (!reamintiri.length) {
     console.info(`[reamintiri] ${azi ? 'azi' : 'mâine'} nu e nimic de anunțat`);

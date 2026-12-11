@@ -71,3 +71,14 @@ export function ajunulAzi(now = new Date()) {
     url: URL,
   };
 }
+
+/** Anunțul că programul e pe site: pleacă o singură dată, cu prima rulare a reamintirilor. */
+export function anuntAjunul(now = new Date()) {
+  if (!ajunulInDesfasurare(now)) return null;
+  return {
+    key: `ajunul-${AJUNUL_AN}-anunt`,
+    title: 'Părintele vine cu Ajunul',
+    body: 'Programul cu Ajunul Nașterii Domnului e în aplicație. Căutați-vă strada și vedeți ziua și ora la care vine părintele. Hristos Se naște! ☩',
+    url: URL,
+  };
+}
