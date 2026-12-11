@@ -58,7 +58,15 @@ const BUTOANE = [
  * Ecranul de start al aplicației: următoarea slujbă (cu cât mai e), ultimul
  * anunț și butoane mari. Pe site-ul obișnuit nu apare.
  */
-export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Special[] }) {
+export function AppHome({
+  anunt,
+  specials = [],
+  ajunul = false,
+}: {
+  anunt: Anunt;
+  specials?: Special[];
+  ajunul?: boolean;
+}) {
   const [show, setShow] = useState(false);
   const [next, setNext] = useState<NextService | null>(null);
   const [notif, setNotif] = useState<StareNotificari | null>(null);
@@ -88,6 +96,21 @@ export function AppHome({ anunt, specials = [] }: { anunt: Anunt; specials?: Spe
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#1f0906]/70 via-[#2a0b08]/55 to-[#2a0b08]/85" />
       <div className="mx-auto max-w-xl">
+        {ajunul && (
+          <Link
+            href="/ajunul"
+            className="mb-3 flex items-center gap-3 rounded-2xl border border-gold/60 bg-burgundy/80 p-3.5 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-xl transition active:scale-[0.98]"
+          >
+            <CalendarDays className="h-6 w-6 shrink-0 text-gold" />
+            <span className="flex-1">
+              <span className="block text-[15px] font-semibold text-cream">Părintele vine cu Ajunul</span>
+              <span className="block text-[13px] text-cream/80">Căutați-vă strada: ziua și ora la care ajunge.</span>
+            </span>
+            <span aria-hidden className="text-xl text-gold">
+              →
+            </span>
+          </Link>
+        )}
         {next && (
           <div className="relative overflow-hidden rounded-[28px] border border-white/25 bg-white/10 p-5 text-center shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl">
             <span

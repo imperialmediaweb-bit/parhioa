@@ -249,20 +249,18 @@ export default async function HomePage() {
   return (
     <>
       {/* ============= 0. ECRANUL APLICAȚIEI (doar în aplicația instalată) ============= */}
-      <AppHome anunt={posts?.[0] ? { title: posts[0].title, slug: posts[0].slug } : null} specials={specials} />
+      <AppHome
+        anunt={posts?.[0] ? { title: posts[0].title, slug: posts[0].slug } : null}
+        specials={specials}
+        ajunul={ajunulInDesfasurare()}
+      />
 
-      {/* ============= 1. HERO SLIDER ============= */}
-      <HeroSlider slides={HERO_SLIDES} />
-
-      {/* ============= 1b. NEWS TICKER — Facebook announcements ============= */}
-      <NewsTicker />
-
-      {/* ============= 2. PROGRAM SLUJBE + SĂRBĂTOAREA ZILEI ============= */}
-      <section id="program" className="container py-10 sm:py-14 scroll-mt-28">
-        {ajunulInDesfasurare() && (
+      {/* ============= 1a. AJUNUL (doar în zilele dinainte de Crăciun) ============= */}
+      {ajunulInDesfasurare() && (
+        <div className="container pt-4 sm:pt-6 pb-4 sm:pb-6 [@media(display-mode:standalone)]:hidden">
           <Link
             href="/ajunul"
-            className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-gold/40 bg-burgundy px-5 py-4 text-white shadow-sm hover:bg-burgundy/90"
+            className="flex items-center justify-between gap-4 rounded-xl border border-gold/40 bg-burgundy px-5 py-4 text-white shadow-sm hover:bg-burgundy/90"
           >
             <span>
               <strong className="block font-display text-lg">Părintele vine cu Ajunul</strong>
@@ -272,7 +270,17 @@ export default async function HomePage() {
               →
             </span>
           </Link>
-        )}
+        </div>
+      )}
+
+      {/* ============= 1. HERO SLIDER ============= */}
+      <HeroSlider slides={HERO_SLIDES} />
+
+      {/* ============= 1b. NEWS TICKER — Facebook announcements ============= */}
+      <NewsTicker />
+
+      {/* ============= 2. PROGRAM SLUJBE + SĂRBĂTOAREA ZILEI ============= */}
+      <section id="program" className="container py-10 sm:py-14 scroll-mt-28">
         <div className="grid lg:grid-cols-3 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-2">
             <ProgramSlujbe />
