@@ -69,6 +69,15 @@ export function PwaInstall() {
           const reg = await navigator.serviceWorker.ready;
           const s = await reg.pushManager.getSubscription();
           alreadySub = !!s;
+          // The server may have lost this subscription (failed first save, or pruned as
+          // expired). Re-sending it on every visit is idempotent: the route upserts by endpoint.
+          if (s && 'Notification' in window && Notification.permission === 'granted') {
+            void fetch('/api/push/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ subscription: s }),
+            }).catch(() => {});
+          }
         } catch {}
       }
       setSubscribed(alreadySub);

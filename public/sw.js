@@ -51,6 +51,30 @@ self.addEventListener('push', (event) => {
   event.waitUntil(Promise.all(jobs));
 });
 
+// The browser rotated or revoked the subscription (e.g. after an update):
+// subscribe again with the same key and hand the new one to the server.
+self.addEventListener('pushsubscriptionchange', (event) => {
+  const key = event.oldSubscription && event.oldSubscription.options.applicationServerKey;
+  event.waitUntil(
+    (event.newSubscription
+      ? Promise.resolve(event.newSubscription)
+      : key
+        ? self.registration.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key })
+        : Promise.resolve(null)
+    )
+      .then((sub) =>
+        sub
+          ? fetch('/api/push/subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ subscription: sub }),
+            })
+          : null,
+      )
+      .catch(() => {}),
+  );
+});
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   if (self.navigator && self.navigator.clearAppBadge) {
