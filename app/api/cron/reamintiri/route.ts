@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma';
 import { isAdminKeyValid } from '@/lib/admin-auth';
 import { sendPushToAll, isPushConfigured } from '@/lib/push';
 import { reamintirePentruMaine, reamintirePentruAzi, dataPeste } from '@/lib/program-slujbe';
+import { ajunulAzi, ajunulMaine } from '@/lib/ajunul';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -30,6 +31,7 @@ function isAuthorized(req: NextRequest): boolean {
  * Maslul sau o slujbă specială (priveghere, sărbătoare), trimite o singură
  * notificare „Mâine… vă așteptăm”. Nu trimite de două ori pentru aceeași zi.
  * ?azi=1 → notificarea de dimineață pentru tot ce e azi după ora 12 (spovedanie, slujbe speciale).
+ * Când părintele umblă cu Ajunul pleacă în plus, separat, străzile și orele (mâine / azi).
  * ?test=1 → arată doar ce s-ar trimite, fără să trimită.
  */
 export async function GET(req: NextRequest) {
@@ -38,19 +40,28 @@ export async function GET(req: NextRequest) {
     .findMany({ where: { date: { gte: dataPeste(0), lte: dataPeste(2) } } })
     .catch(() => []);
   const azi = req.nextUrl.searchParams.get('azi') === '1';
-  const r = azi ? reamintirePentruAzi(specials) : reamintirePentruMaine(specials);
-  if (!r) {
-    console.info(`[reamintiri] ${azi ? 'azi după-amiază' : 'mâine'} nu e nimic de anunțat`);
-    return NextResponse.json({ ok: true, trimis: false, motiv: azi ? 'nimic azi după-amiază' : 'nimic mâine' });
-  }
-  if (req.nextUrl.searchParams.get('test') === '1') return NextResponse.json({ ok: true, test: true, ...r });
+  const slujbe = azi ? reamintirePentruAzi(specials) : reamintirePentruMaine(specials);
+  const ajunul = azi ? ajunulAzi() : ajunulMaine();
+  const reamintiri = [slujbe && { ...slujbe, url: '/#program' }, ajunul].filter((r) => r !== null);
 
-  const deja = await prisma.reminderLog.findUnique({ where: { key: r.key } }).catch(() => null);
-  if (deja) return NextResponse.json({ ok: true, trimis: false, motiv: 'deja trimis', ...r });
+  if (!reamintiri.length) {
+    console.info(`[reamintiri] ${azi ? 'azi' : 'mâine'} nu e nimic de anunțat`);
+    return NextResponse.json({ ok: true, trimis: false, motiv: azi ? 'nimic azi' : 'nimic mâine' });
+  }
+  if (req.nextUrl.searchParams.get('test') === '1') return NextResponse.json({ ok: true, test: true, reamintiri });
   if (!isPushConfigured()) return NextResponse.json({ ok: false, motiv: 'notificările nu sunt configurate' });
 
-  const res = await sendPushToAll({ title: r.title, body: r.body, url: '/#program' });
-  await prisma.reminderLog.create({ data: { key: r.key, title: r.title, sent: res.sent } }).catch(() => null);
-  console.info(`[reamintiri] ${r.title} → trimis la ${res.sent}/${res.total}`);
-  return NextResponse.json({ ok: true, trimis: true, ...r, ...res });
+  const rezultate = [];
+  for (const r of reamintiri) {
+    const deja = await prisma.reminderLog.findUnique({ where: { key: r.key } }).catch(() => null);
+    if (deja) {
+      rezultate.push({ key: r.key, trimis: false, motiv: 'deja trimis' });
+      continue;
+    }
+    const res = await sendPushToAll({ title: r.title, body: r.body, url: r.url });
+    await prisma.reminderLog.create({ data: { key: r.key, title: r.title, sent: res.sent } }).catch(() => null);
+    console.info(`[reamintiri] ${r.title} → trimis la ${res.sent}/${res.total}`);
+    rezultate.push({ key: r.key, trimis: true, title: r.title, ...res });
+  }
+  return NextResponse.json({ ok: true, rezultate });
 }

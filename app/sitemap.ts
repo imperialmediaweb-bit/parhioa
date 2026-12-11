@@ -19,6 +19,7 @@ type Freq = MetadataRoute.Sitemap[number]['changeFrequency'];
 const EVERGREEN_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq }> = [
   { path: '/despre', priority: 0.7, changeFreq: 'monthly' },
   { path: '/misiune', priority: 0.6, changeFreq: 'monthly' },
+  { path: '/ajunul', priority: 0.8, changeFreq: 'weekly' },
   { path: '/cronologie', priority: 0.5, changeFreq: 'monthly' },
   { path: '/contact', priority: 0.6, changeFreq: 'yearly' },
   { path: '/instaleaza', priority: 0.4, changeFreq: 'yearly' },

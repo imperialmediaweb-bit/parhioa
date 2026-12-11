@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ajunulInDesfasurare } from '@/lib/ajunul';
 import Link from 'next/link';
 import { preload } from 'react-dom';
 import { dataPeste } from '@/lib/program-slujbe';
@@ -258,6 +259,20 @@ export default async function HomePage() {
 
       {/* ============= 2. PROGRAM SLUJBE + SĂRBĂTOAREA ZILEI ============= */}
       <section id="program" className="container py-10 sm:py-14 scroll-mt-28">
+        {ajunulInDesfasurare() && (
+          <Link
+            href="/ajunul"
+            className="mb-6 flex items-center justify-between gap-4 rounded-xl border border-gold/40 bg-burgundy px-5 py-4 text-white shadow-sm hover:bg-burgundy/90"
+          >
+            <span>
+              <strong className="block font-display text-lg">Părintele vine cu Ajunul</strong>
+              <span className="text-white/85">Vedeți în ce zi și la ce oră ajunge pe strada dumneavoastră.</span>
+            </span>
+            <span aria-hidden="true" className="text-2xl">
+              →
+            </span>
+          </Link>
+        )}
         <div className="grid lg:grid-cols-3 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-2">
             <ProgramSlujbe />
