@@ -21,7 +21,7 @@ export interface AnuntPost {
 }
 
 export const ANUNT_POST: AnuntPost = {
-  active: true,
+  active: false,
   until: '2026-12-26',
   eyebrow: 'Postul Nașterii Domnului',
   title: 'Program de spovedit',

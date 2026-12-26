@@ -4,28 +4,21 @@
  */
 export type Service = { time: string; name: string; place?: string };
 
-const SPOVEDANIE: Service = {
-  time: '16:00',
-  name: 'Taina Sfintei Spovedanii',
-  place: 'Casa de prăznuire din curtea Bisericii „Buna-Vestire”',
-};
-
 /** Programul săptămânal din decembrie, dat de părintele Cătălin (luni–miercuri: fără slujbe). */
 export const WEEK: { day: string; services: Service[] }[] = [
   { day: 'Luni', services: [] },
   { day: 'Marți', services: [] },
   { day: 'Miercuri', services: [] },
-  { day: 'Joi', services: [SPOVEDANIE] },
+  { day: 'Joi', services: [] },
   {
     day: 'Vineri',
-    services: [{ time: '08:30', name: 'Aghiasma Mică și Sfântul Maslu' }, SPOVEDANIE],
+    services: [{ time: '08:30', name: 'Aghiasma Mică și Sfântul Maslu' }],
   },
   {
     day: 'Sâmbătă',
     services: [
       { time: '07:30', name: 'Sfânta Liturghie' },
       { time: '09:30', name: 'Pomenirea celor adormiți' },
-      SPOVEDANIE,
     ],
   },
   { day: 'Duminică', services: [{ time: '08:00', name: 'Utrenia și Sfânta Liturghie' }] },
