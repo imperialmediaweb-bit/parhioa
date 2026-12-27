@@ -56,8 +56,8 @@ export default function Formular230Page() {
           <li>3. Semnați jos, la „Semnătură contribuabil”.</li>
           <li>
             4. Trimiteți-l la{' '}
-            <EmailLink address="contact@parohiasfteodoradelasihla.ro" className="text-burgundy underline" /> sau
-            aduceți-l la biserică. Îl depunem noi la ANAF pentru dumneavoastră.
+            <EmailLink address="contact@parohiasfteodoradelasihla.ro" className="text-burgundy underline" /> sau dați-l
+            personal la biserică.
           </li>
         </ol>
 

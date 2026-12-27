@@ -222,9 +222,9 @@ export default async function Redirect35Page() {
                   Descarcă formular 230 / 2026 (PDF)
                 </a>
                 <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-                  Se deschide formularul precompletat. Îl completați acasă cu pixul sau electronic, apoi îl trimiteți la
-                  ANAF sau direct nouă la <EmailLink address={CONTACT_EMAIL} className="text-burgundy underline" /> — îl
-                  depunem noi pentru dumneavoastră.
+                  Se descarcă formularul precompletat. Îl completați cu pixul sau electronic, îl semnați și ni-l dați
+                  personal la biserică sau ni-l trimiteți la{' '}
+                  <EmailLink address={CONTACT_EMAIL} className="text-burgundy underline" /> ori pe WhatsApp.
                 </p>
               </div>
             </Card>
