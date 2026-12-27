@@ -24,6 +24,7 @@ const EVERGREEN_ROUTES: Array<{ path: string; priority: number; changeFreq: Freq
   { path: '/contact', priority: 0.6, changeFreq: 'yearly' },
   { path: '/instaleaza', priority: 0.4, changeFreq: 'yearly' },
   { path: '/redirectioneaza-3-5', priority: 0.5, changeFreq: 'yearly' },
+  { path: '/formular-230', priority: 0.5, changeFreq: 'yearly' },
   { path: '/firme', priority: 0.8, changeFreq: 'monthly' },
   { path: '/sfintele-taine', priority: 0.8, changeFreq: 'monthly' },
   { path: '/sfintele-taine/botez', priority: 0.7, changeFreq: 'monthly' },

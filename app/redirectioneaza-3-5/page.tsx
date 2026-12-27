@@ -16,10 +16,10 @@ export const metadata = pageMetadata({
     'Redirecționează 3,5% din impozit către Parohia „Sfânta Cuvioasă Teodora” din Botoșani. Completezi formularul 230 și sprijini zidirea bisericii.',
 });
 
-// Official ANAF form 230, hosted on the Romanian National Tax Authority's
-// portal. Stable URL. The parish CIF the donor needs (48801453) is
+// Form 230 for 2026, pre-filled with the parish data (CIF, IBAN, 3.5%).
+// The parish CIF (48801453) is also
 // pre-printed in the "Susține parohia" sub-section just below.
-const ANAF_230_PDF_URL = 'https://static.anaf.ro/static/10/Anaf/formulare/Anexa_1_OPANAF_15_2021_an2023.pdf';
+const ANAF_230_PDF_URL = '/formular-230-2026.pdf';
 const WHATSAPP_PHONE = '40754857903';
 const WHATSAPP_DISPLAY = '+40 754 857 903';
 const CONTACT_EMAIL = 'contact@parohiasfteodoradelasihla.ro';
@@ -202,15 +202,15 @@ export default async function Redirect35Page() {
                   <img
                     loading="lazy"
                     decoding="async"
-                    src={IMG.redirectForm}
-                    alt="Formular 230 ANAF — preview"
+                    src="/formular-230-2026.jpg"
+                    alt="Formular 230 pe anul 2026, precompletat cu datele parohiei"
                     className="w-full rounded-lg shadow-md"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-burgundy/10 to-transparent rounded-lg pointer-events-none" />
                 </div>
                 <p className="text-sm text-ink-muted mb-6">
-                  Descarcă PDF-ul oficial al Formularului 230 — completează manual sau electronic și trimite-l către
-                  parohie.
+                  Formularul 230 pe anul 2026, deja completat cu datele parohiei (CIF, IBAN, 3,5%). Completați doar
+                  datele dumneavoastră și semnați.
                 </p>
                 <a
                   href={ANAF_230_PDF_URL}
@@ -219,10 +219,10 @@ export default async function Redirect35Page() {
                   className="inline-flex items-center gap-2 bg-burgundy hover:bg-burgundy-dark text-white font-semibold px-7 py-4 rounded-full transition shadow-lg hover:shadow-xl text-base"
                 >
                   <Download className="h-5 w-5" />
-                  Descarcă formular 230 (PDF)
+                  Descarcă formular 230 / 2026 (PDF)
                 </a>
                 <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-                  Se deschide PDF-ul oficial al ANAF. Îl completați acasă cu pixul sau electronic, apoi îl trimiteți la
+                  Se deschide formularul precompletat. Îl completați acasă cu pixul sau electronic, apoi îl trimiteți la
                   ANAF sau direct nouă la <EmailLink address={CONTACT_EMAIL} className="text-burgundy underline" /> — îl
                   depunem noi pentru dumneavoastră.
                 </p>
