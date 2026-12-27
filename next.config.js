@@ -30,7 +30,7 @@ const nextConfig = {
       // Phones must see a new service worker right away, not after an edge cache expires.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
       {
-        source: '/formular-230-2026.pdf',
+        source: '/:file(formular-230-2026.pdf|formular-230.pdf)',
         headers: [
           {
             key: 'Content-Disposition',

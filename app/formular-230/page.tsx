@@ -4,7 +4,7 @@ import { Hero } from '@/components/site/hero';
 import { EmailLink } from '@/components/site/email-link';
 import { absoluteUrl, pageMetadata } from '@/lib/site';
 
-const PDF = '/formular-230-2026.pdf';
+const PDF = '/formular-230.pdf';
 const OG = '/og/formular-230.jpg';
 const DESCRIERE =
   'Formularul 230 pe anul 2026, deja completat cu datele parohiei. Descărcați-l, completați-vă datele, semnați și redirecționați 3,5% din impozit pentru zidirea bisericii.';

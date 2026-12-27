@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 // Form 230 for 2026, pre-filled with the parish data (CIF, IBAN, 3.5%).
 // The parish CIF (48801453) is also
 // pre-printed in the "Susține parohia" sub-section just below.
-const ANAF_230_PDF_URL = '/formular-230-2026.pdf';
+const ANAF_230_PDF_URL = '/formular-230.pdf';
 const WHATSAPP_PHONE = '40754857903';
 const WHATSAPP_DISPLAY = '+40 754 857 903';
 const CONTACT_EMAIL = 'contact@parohiasfteodoradelasihla.ro';
