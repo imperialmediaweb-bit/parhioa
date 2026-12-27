@@ -29,6 +29,15 @@ const nextConfig = {
       { source: '/api/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
       // Phones must see a new service worker right away, not after an edge cache expires.
       { source: '/sw.js', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
+      {
+        source: '/formular-230-2026.pdf',
+        headers: [
+          {
+            key: 'Content-Disposition',
+            value: 'attachment; filename="Formular-230-2026-Parohia-Sf-Teodora-de-la-Sihla.pdf"',
+          },
+        ],
+      },
     ];
   },
 
