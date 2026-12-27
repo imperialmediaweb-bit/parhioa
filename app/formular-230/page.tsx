@@ -55,7 +55,11 @@ export default function Formular230Page() {
           <li>2. Scrieți numele, CNP-ul și adresa dumneavoastră la punctul I.</li>
           <li>3. Semnați jos, la „Semnătură contribuabil”.</li>
           <li>
-            4. Trimiteți-l la{' '}
+            4. Trimiteți o poză clară cu el pe WhatsApp la părintele, la{' '}
+            <a href="https://wa.me/40754857903" className="text-burgundy underline">
+              0754 857 903
+            </a>
+            , pe e-mail la{' '}
             <EmailLink address="contact@parohiasfteodoradelasihla.ro" className="text-burgundy underline" /> sau dați-l
             personal la biserică.
           </li>

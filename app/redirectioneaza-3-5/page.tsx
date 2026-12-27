@@ -222,9 +222,13 @@ export default async function Redirect35Page() {
                   Descarcă formular 230 / 2026 (PDF)
                 </a>
                 <p className="text-xs text-ink-soft mt-4 leading-relaxed">
-                  Se descarcă formularul precompletat. Îl completați cu pixul sau electronic, îl semnați și ni-l dați
-                  personal la biserică sau ni-l trimiteți la{' '}
-                  <EmailLink address={CONTACT_EMAIL} className="text-burgundy underline" /> ori pe WhatsApp.
+                  Se descarcă formularul precompletat. Îl completați și îl semnați, apoi trimiteți o poză clară cu el pe
+                  WhatsApp la părintele, la{' '}
+                  <a href={`https://wa.me/${WHATSAPP_PHONE}`} className="text-burgundy underline">
+                    0754 857 903
+                  </a>
+                  , pe e-mail la <EmailLink address={CONTACT_EMAIL} className="text-burgundy underline" /> sau îl dați
+                  personal la biserică.
                 </p>
               </div>
             </Card>
