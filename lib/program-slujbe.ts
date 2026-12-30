@@ -86,18 +86,31 @@ export type NextService = {
 
 const ZILE = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
 
+/** Zile în care nu se ține programul săptămânal (ex. 1 ianuarie: fără Maslu). */
+const FARA_PROGRAM = new Set(['2027-01-01']);
+
+/** Slujbe speciale anunțate de părinte, pe lângă cele puse în admin. */
+const SPECIALE_FIXE: Special[] = [
+  { date: '2026-12-31', time: '22:00', name: 'Slujba trecerii dintre ani' },
+  { date: '2027-01-01', time: '08:00', name: 'Utrenia și Sfânta și Dumnezeiasca Liturghie' },
+];
+
 /** Slujbele unei zile: cele din programul săptămânal + cele speciale din ziua aceea (ordonate după oră). */
 export function slujbeleZilei(add: number, specials: Special[] = [], now = new Date()) {
   const { wd } = nowInRomania(now);
   const d = (wd + add) % 7;
   const date = dataPeste(add, now);
-  const fixe = (WEEK.find((w) => DAY_INDEX[w.day] === d)?.services || []).map((s) => ({
+  const fixe = (FARA_PROGRAM.has(date) ? [] : WEEK.find((w) => DAY_INDEX[w.day] === d)?.services || []).map((s) => ({
     time: s.time,
     name: s.name,
     place: (s.place || null) as string | null,
     speciala: false,
   }));
-  const spec = specials
+  const toate = [
+    ...specials,
+    ...SPECIALE_FIXE.filter((f) => !specials.some((s) => s.date === f.date && s.time === f.time)),
+  ];
+  const spec = toate
     .filter((s) => s.date === date)
     .map((s) => ({ time: s.time, name: s.name, place: s.place || null, speciala: true }));
   return { day: ZILE[d], date, list: [...spec, ...fixe].sort((a, b) => a.time.localeCompare(b.time)) };
